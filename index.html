@@ -2756,7 +2756,7 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
 </script>
 
 <script>
-const APP_VERSION = "2026-11-30.3";
+const APP_VERSION = "2026-11-30.4";
 const QA_DIRECT_KEY = "study-qa-direct-v1";
 const QA_DIRECT_PROVIDERS = [
   ["deepseek", "DeepSeek"],
@@ -9042,14 +9042,13 @@ function renderStepsChunk(root, meta) {
       latestTry,
       onAnswer: (id, choice) => submitAnswer(app.derived.questionById.get(id), choice),
       loadImage: path => loadStudyBlobUrl(path, path),
-      // 提问用本块教材里步骤页引用的那几页，再附上步骤文字，让回答的模型也看到这一页讲了什么。
+      // 提问用本块教材里步骤页引用的那几页。不能塞自造的块：提问服务要求每段都有真实的「书:页:段号」锚点。
       mountQa(slot) {
         kickChunkBody(meta);
         const pages = new Set(data.pages.map(page => page.page));
         const blocks = (app.study.bodies[meta.id]?.blocks || []).filter(block => pages.has(block.page));
         if (!blocks.length) return null;
-        const md = [data.title, ...data.steps].join("\n").replace(/<[^>]+>/g, "");
-        return mountFlowQa(slot, meta, [...blocks, { id: "steps", page: blocks[0].page, kind: "para", md }], null);
+        return mountFlowQa(slot, meta, blocks, null);
       },
       onFinish() {
         if (!chunkDone(meta.id)) completeLearnChunk(meta);
