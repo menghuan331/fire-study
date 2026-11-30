@@ -68,6 +68,9 @@ study-steps :is([data-finish], [data-submit], [data-retry]) { padding: 8px 14px;
 .steps-table th, .steps-table .g td { background: var(--panel); font-weight: bold; }
 /* 缩放：页宽 = 容器宽 × --zoom，容器横竖都能滚；框按百分比定位，自动跟着放大。 */
 .steps-content[data-pane="source"] { overflow: auto; touch-action: pan-x pan-y; }
+/* 提问页：面板占满页签，输入框留在底部，对话自己滚动。 */
+.steps-content[data-pane="ask"] { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+.steps-content[data-pane="ask"] .qa-panel { flex: 1; min-height: 0; overflow: hidden; margin: 0; padding: 0; }
 .steps-page { width: calc(100% * var(--zoom, 1)); }
 .steps-page + .steps-page { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
 .steps-paper { position: relative; isolation: isolate; aspect-ratio: 1600 / 2310; }

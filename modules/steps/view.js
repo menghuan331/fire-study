@@ -26,7 +26,7 @@ function pagesHtml(pages) {
 }
 
 function tabButtons() {
-  return '<button type="button" data-tab="steps">步骤</button><button type="button" data-tab="source">原文</button>';
+  return '<button type="button" data-tab="steps">步骤</button><button type="button" data-tab="source">原文</button><button type="button" data-tab="ask">问一下</button>';
 }
 
 class StepsPage extends HTMLElement {
@@ -53,6 +53,7 @@ class StepsPage extends HTMLElement {
           ${data.table ? `<div class="steps-table">${data.table}</div>` : ""}
           ${data.tableNote ? `<p class="steps-meta">${data.tableNote}</p>` : ""}</div>
         <div class="steps-content" data-pane="source" hidden>${pagesHtml(data.pages)}</div>
+        <div class="steps-content" data-pane="ask" hidden></div>
       </aside></div><div class="steps-bar">${tabButtons()}</div>`;
     this.source = this.querySelector('[data-pane="source"]');
     this.pageNodes = [...this.source.querySelectorAll(".steps-page")];
@@ -95,6 +96,7 @@ class StepsPage extends HTMLElement {
     this.tab = tab;
     this.opened = true;
     this.updatePanel();
+    if (tab === "ask") this.mountAsk();
     if (tab !== "source") return;
     const openAt = this.data.openAt;
     let target;
@@ -115,6 +117,11 @@ class StepsPage extends HTMLElement {
       this.source.scrollTop += rect.top + rect.height * fraction - this.source.getBoundingClientRect().top - 8;
     }
     this.sourceVisited = true;
+  }
+
+  // 提问面板只在第一次打开时挂载，之后切页签对话不动；教材还没读到时下次刷新再试。
+  mountAsk() {
+    this.qa ||= this.model.mountQa(this.querySelector('[data-pane="ask"]'));
   }
 
   // 书页缩放：zoom 写进 CSS 变量（页宽 = 容器宽 × zoom）；(cx, cy) 是屏幕坐标，其下的内容留在原处。
@@ -201,6 +208,7 @@ class StepsPage extends HTMLElement {
 
   updateAnswers(model) {
     this.model = model;
+    if (this.tab === "ask" && this.opened) this.mountAsk();
     let complete = true;
     this.querySelectorAll(".steps-question").forEach((node, index) => {
       const q = this.data.questions[index];
