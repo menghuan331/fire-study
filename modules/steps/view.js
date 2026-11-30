@@ -56,6 +56,8 @@ class StepsPage extends HTMLElement {
       </aside></div><div class="steps-bar">${tabButtons()}</div>`;
     this.source = this.querySelector('[data-pane="source"]');
     this.pageNodes = [...this.source.querySelectorAll(".steps-page")];
+    this.zoom = 1;
+    this.bindZoom();
     this.observer = new IntersectionObserver(entries => {
       if (this.source.hidden || !(this.wide.matches || this.opened)) return;
       for (const entry of entries) {
@@ -113,6 +115,57 @@ class StepsPage extends HTMLElement {
       this.source.scrollTop += rect.top + rect.height * fraction - this.source.getBoundingClientRect().top - 8;
     }
     this.sourceVisited = true;
+  }
+
+  // 书页缩放：zoom 写进 CSS 变量（页宽 = 容器宽 × zoom）；(cx, cy) 是屏幕坐标，其下的内容留在原处。
+  setZoom(z, cx, cy) {
+    const s = this.source;
+    z = Math.min(3, Math.max(1, z));
+    const r = z / this.zoom;
+    if (r === 1) return;
+    const box = s.getBoundingClientRect(), x = cx - box.left, y = cy - box.top;
+    const left = (s.scrollLeft + x) * r - x, top = (s.scrollTop + y) * r - y;
+    this.zoom = z;
+    s.style.setProperty("--zoom", z);
+    s.scrollLeft = left;
+    s.scrollTop = top;
+  }
+
+  bindZoom() {
+    const s = this.source;
+    const gap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    let pinch = 0, tap = null, last = 0;
+    const toggle = (x, y) => this.setZoom(this.zoom > 1 ? 1 : 2, x, y);
+    s.addEventListener("touchstart", e => {
+      pinch = e.touches.length === 2 ? gap(e.touches) : 0;
+      const t = e.touches[0];
+      tap = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+    }, { passive: true });
+    s.addEventListener("touchmove", e => {
+      if (e.touches.length !== 2 || !pinch) return;
+      e.preventDefault();
+      const [a, b] = e.touches, d = gap(e.touches);
+      this.setZoom(this.zoom * d / pinch, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      pinch = d;
+    }, { passive: false });
+    // 手机上手动判断双击（300ms 内两次轻点），并拦掉后续 dblclick，避免切换两次。
+    s.addEventListener("touchend", e => {
+      pinch = 0;
+      const t = e.changedTouches[0];
+      if (!tap || e.touches.length || e.target.closest("button") || Math.hypot(t.clientX - tap.x, t.clientY - tap.y) > 10) return;
+      const now = Date.now();
+      if (now - last < 300) { e.preventDefault(); last = 0; toggle(t.clientX, t.clientY); } else last = now;
+    });
+    s.addEventListener("touchcancel", () => { pinch = 0; tap = null; });
+    s.addEventListener("dblclick", e => toggle(e.clientX, e.clientY));
+    // 电脑：ctrl+滚轮（触控板捏合同此事件）。
+    s.addEventListener("wheel", e => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      this.setZoom(this.zoom * Math.exp(-e.deltaY / 100), e.clientX, e.clientY);
+    }, { passive: false });
+    // 拦掉 Safari 的整页捏合放大。
+    for (const name of ["gesturestart", "gesturechange"]) s.addEventListener(name, e => e.preventDefault());
   }
 
   async loadPage(node) {
