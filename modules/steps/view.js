@@ -1,0 +1,225 @@
+function quotesHtml(quotes = []) {
+  return quotes.map(quote => `<details><summary>原句${quote.title ? `（${quote.title}）` : ""}</summary>
+    ${quote.text.map(line => `<div class="steps-quote">${line}</div>`).join("")}</details>`).join("");
+}
+
+function questionHtml(question, index) {
+  const options = Object.entries(question.options).map(([key, text]) =>
+    `<button type="button" data-choice="${key}">${key}　${text}</button>`).join("");
+  return `<section class="steps-question" data-question="${question.id}">
+    <div class="steps-meta">${index + 1} · ${question.label}
+      ${question.regions?.length ? '<button type="button" data-source>原文</button>' : ""}</div>
+    <p>${question.stem}</p><div class="steps-options">${options}</div>
+    ${question.answer.length > 1 ? '<button type="button" data-submit disabled>提交答案</button>' : ""}
+    <div class="steps-result" hidden><strong></strong><p>${question.why}</p>${quotesHtml(question.quotes)}</div>
+  </section>`;
+}
+
+function pagesHtml(pages) {
+  return pages.map(page => {
+    const regions = page.regions.map(r => `<div class="steps-region" data-region="${r.id}"
+      style="top:${r.top}%;height:${r.bottom - r.top}%"><span>${r.step}</span></div>`).join("");
+    return `<section class="steps-page" data-page="${page.page}"><div class="steps-meta">${page.label}</div>
+      <div class="steps-paper"><img alt="${page.label}">${regions}</div>
+      <button type="button" data-retry hidden>重新加载此页</button></section>`;
+  }).join("");
+}
+
+function tabButtons() {
+  return '<button type="button" data-tab="steps">步骤</button><button type="button" data-tab="source">原文</button>';
+}
+
+class StepsPage extends HTMLElement {
+  mount(data, model) {
+    this.data = data;
+    this.model = model;
+    this.tab = "steps";
+    this.opened = false;
+    this.localChoices = new Map();
+    this.wide = matchMedia("(min-width:900px)");
+    const example = data.example;
+    this.innerHTML = `<header class="flow-top"><button type="button" class="flow-ask" id="flow-menu-open">菜单</button></header>
+      <div class="steps-layout"><article class="steps-article"><h1>${data.title}</h1>
+        <div class="steps-intro">${data.intro.map(s => `<p>${s}</p>`).join("")}</div>
+        ${example?.stem ? `<h2>例题</h2><p>${example.stem}</p>
+          ${example.walk.map((s, i) => `<p><b class="steps-number">${i + 1}</b> ${s}</p>`).join("")}
+          ${quotesHtml(example.quotes)}` : ""}
+        ${data.questions.length ? "<h2>练习</h2>" + data.questions.map(questionHtml).join("") : ""}
+        ${data.extras.length ? `<h2>没考到的细节</h2><ul class="steps-extras">${data.extras.map(s => `<li>${s}</li>`).join("")}</ul>` : ""}
+        <button type="button" data-finish hidden>学完这一块</button>
+      </article><aside class="steps-side" aria-label="学习参考">
+        <div class="steps-tabs">${tabButtons()}<button type="button" data-close>收回</button></div>
+        <div class="steps-content" data-pane="steps"><ol>${data.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+          ${data.table ? `<div class="steps-table">${data.table}</div>` : ""}
+          ${data.tableNote ? `<p class="steps-meta">${data.tableNote}</p>` : ""}</div>
+        <div class="steps-content" data-pane="source" hidden>${pagesHtml(data.pages)}</div>
+      </aside></div><div class="steps-bar">${tabButtons()}</div>`;
+    this.source = this.querySelector('[data-pane="source"]');
+    this.pageNodes = [...this.source.querySelectorAll(".steps-page")];
+    this.observer = new IntersectionObserver(entries => {
+      if (this.source.hidden || !(this.wide.matches || this.opened)) return;
+      for (const entry of entries) {
+        if (entry.isIntersecting) this.loadPage(entry.target);
+      }
+    }, { root: this.source, rootMargin: "240px 0px" });
+    this.handleResize = () => this.updatePanel();
+    this.wide.addEventListener("change", this.handleResize);
+    this.addEventListener("click", this.handleClick);
+    this.updatePanel();
+  }
+
+  disconnectedCallback() {
+    this.observer?.disconnect();
+    this.wide?.removeEventListener("change", this.handleResize);
+  }
+
+  updatePanel() {
+    const visible = this.opened || this.wide.matches;
+    this.querySelector(".steps-side").inert = !visible;
+    this.classList.toggle("panel-open", this.opened);
+    for (const button of this.querySelectorAll("[data-tab]")) {
+      button.setAttribute("aria-pressed", String(visible && button.dataset.tab === this.tab));
+    }
+    for (const pane of this.querySelectorAll("[data-pane]")) pane.hidden = pane.dataset.pane !== this.tab;
+    this.observer.disconnect();
+    if (this.tab === "source" && visible) {
+      for (const node of this.pageNodes) {
+        if (!node.querySelector("img").hasAttribute("src")) this.observer.observe(node);
+      }
+    }
+  }
+
+  openTab(tab, regions) {
+    this.tab = tab;
+    this.opened = true;
+    this.updatePanel();
+    if (tab !== "source") return;
+    const openAt = this.data.openAt;
+    let target;
+    let fraction = 0;
+    if (regions?.length) {
+      const marks = [...this.source.querySelectorAll("[data-region]")];
+      for (const mark of marks) mark.classList.toggle("highlight", regions.includes(mark.dataset.region));
+      for (const id of regions) {
+        target = marks.find(mark => mark.dataset.region === id);
+        if (target) break;
+      }
+    } else if (!this.sourceVisited && openAt) {
+      target = this.pageNodes.find(node => Number(node.dataset.page) === openAt.page)?.querySelector(".steps-paper");
+      fraction = openAt.top / 100;
+    }
+    if (target) {
+      const rect = target.getBoundingClientRect();
+      this.source.scrollTop += rect.top + rect.height * fraction - this.source.getBoundingClientRect().top - 8;
+    }
+    this.sourceVisited = true;
+  }
+
+  async loadPage(node) {
+    const img = node.querySelector("img");
+    if (node.dataset.loading || img.hasAttribute("src")) return;
+    node.dataset.loading = "true";
+    const page = this.data.pages[this.pageNodes.indexOf(node)];
+    const path = `教材/原页/${page.book}/${String(page.page).padStart(4, "0")}.webp`;
+    const retry = node.querySelector("[data-retry]");
+    retry.hidden = true;
+    try {
+      img.src = await this.model.loadImage(path);
+      await img.decode();
+      // 首次定位靠占位的整页高度，图到达后按原图比例叠框。
+      img.parentElement.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      this.observer.unobserve(node);
+    } catch {
+      img.removeAttribute("src");
+      retry.hidden = false;
+    } finally {
+      delete node.dataset.loading;
+    }
+  }
+
+  answerFor(q) {
+    if (!q.self) return this.model.latestTry(q.id) || this.localChoices.get(q.id);
+    let choice = this.localChoices.get(q.id)?.choice;
+    if (!choice) {
+      try { choice = localStorage.getItem(`study-steps:${q.id}`); } catch {}
+    }
+    return choice && { choice, ok: choice === q.answer };
+  }
+
+  updateAnswers(model) {
+    this.model = model;
+    let complete = true;
+    this.querySelectorAll(".steps-question").forEach((node, index) => {
+      const q = this.data.questions[index];
+      const attempt = this.answerFor(q);
+      if (!attempt) complete = false;
+      const result = node.querySelector(".steps-result");
+      result.hidden = !attempt;
+      for (const button of node.querySelectorAll("[data-choice]")) {
+        const key = button.dataset.choice;
+        button.disabled = !!attempt;
+        button.classList.toggle("correct", !!attempt && q.answer.includes(key));
+        button.classList.toggle("wrong", !!attempt && attempt.choice.includes(key) && !q.answer.includes(key));
+      }
+      const submit = node.querySelector("[data-submit]");
+      if (submit) submit.hidden = !!attempt;
+      if (attempt) result.querySelector("strong").textContent =
+        `${attempt.ok ? "对。" : `错，你选了 ${attempt.choice}。`}答案 ${q.answer}`;
+    });
+    const finish = this.querySelector("[data-finish]");
+    finish.hidden = !(complete || model.done);
+    finish.textContent = model.done ? "返回学习流程" : "学完这一块";
+  }
+
+  handleClick(event) {
+    const button = event.target.closest("button");
+    if (!button || button.disabled) return;
+    const { tab, choice } = button.dataset;
+    if (button.id === "flow-menu-open") return this.model.onMenu();
+    if (button.hasAttribute("data-finish")) return this.model.onFinish();
+    if (button.hasAttribute("data-close") || (tab === this.tab && this.opened && !this.wide.matches)) {
+      this.opened = false;
+      this.updatePanel();
+      return;
+    }
+    if (tab) return this.openTab(tab);
+    if (button.hasAttribute("data-retry")) return this.loadPage(button.closest(".steps-page"));
+    const node = button.closest(".steps-question");
+    if (!node) return;
+    const q = this.data.questions.find(item => item.id === node.dataset.question);
+    if (button.hasAttribute("data-source")) return this.openTab("source", q.regions);
+    if (this.answerFor(q)) return;
+    const submit = node.querySelector("[data-submit]");
+    if (submit && choice) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+      submit.disabled = !node.querySelector('[data-choice][aria-pressed="true"]');
+      return;
+    }
+    const selected = choice || [...node.querySelectorAll('[data-choice][aria-pressed="true"]')]
+      .map(option => option.dataset.choice).sort().join("");
+    if (!selected) return;
+    if (!q.self && !this.model.done) {
+      this.model.onAnswer(q.id, selected);
+    } else {
+      this.localChoices.set(q.id, { choice: selected, ok: selected === q.answer });
+      if (q.self && !this.model.done) {
+        try { localStorage.setItem(`study-steps:${q.id}`, selected); } catch {}
+      }
+    }
+    this.updateAnswers(this.model);
+  }
+}
+
+customElements.define("study-steps", StepsPage);
+
+export function renderSteps(root, data, model) {
+  let page = root.querySelector("study-steps");
+  if (page?.data !== data) {
+    page = document.createElement("study-steps");
+    root.replaceChildren(page);
+    root.dataset.chunk = data.chunk;
+    root.dataset.mode = "steps";
+    page.mount(data, model);
+  }
+  page.updateAnswers(model);
+}

@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="modules/qa/panel.css">
 <link rel="stylesheet" href="modules/flow/flow.css">
+<link rel="stylesheet" href="modules/steps/steps.css">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#c4271d">
 <style>
@@ -2755,7 +2756,7 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
 </script>
 
 <script>
-const APP_VERSION = "2026-11-27.2";
+const APP_VERSION = "2026-11-30.1";
 const QA_DIRECT_KEY = "study-qa-direct-v1";
 const QA_DIRECT_PROVIDERS = [
   ["deepseek", "DeepSeek"],
@@ -3011,6 +3012,7 @@ const app = {
   study: {
     indexes: {},
     bodies: {},
+    steps: {},
     imageUrls: {},
     indexState: {},
     bodyState: {},
@@ -4940,6 +4942,12 @@ async function fetchStudyResponse(repoPath) {
 }
 
 function ingestStudyText(repoPath, text) {
+  const stepsMatch = /^教材\/[^/]+\/steps\/([^/]+)\.json$/.exec(repoPath || "");
+  if (stepsMatch) {
+    const data = safeParse(text);
+    if (data?.chunk === stepsMatch[1]) app.study.steps[data.chunk] = data;
+    return;
+  }
   const rhythmMatch = /^教材\/([^/]+)\/rhythm\.json$/.exec(repoPath || "");
   if (rhythmMatch) {
     try {
@@ -9021,6 +9029,49 @@ function flowBodyStatus(meta) {
   return "ready";
 }
 
+let stepsView;
+const stepsLoadState = new Map();
+
+function renderStepsChunk(root, meta) {
+  const data = app.study.steps[meta.id];
+  if (data && stepsView) {
+    renderWeekProgress(meta);
+    stepsView.renderSteps(root, data, {
+      done: chunkDone(meta.id),
+      onMenu: openFlowMenu,
+      latestTry,
+      onAnswer: (id, choice) => submitAnswer(app.derived.questionById.get(id), choice),
+      loadImage: path => loadStudyBlobUrl(path, path),
+      onFinish() {
+        if (!chunkDone(meta.id)) completeLearnChunk(meta);
+        const next = flowNextChunk(meta);
+        if (next) openFlow(next.id);
+        else location.hash = "#today";
+      }
+    });
+    return;
+  }
+  const failed = stepsLoadState.get(meta.id) === "error";
+  flowModules.view.renderFlow(root, {
+    chunkId: meta.id, status: failed ? "missing" : "loading",
+    message: failed ? "步骤页暂时没读到。" : "正在读取步骤页…", onMenu: openFlowMenu
+  });
+  if (failed) {
+    const retry = document.createElement("button");
+    retry.textContent = "重新读取步骤页";
+    retry.onclick = () => { stepsLoadState.delete(meta.id); render(); };
+    root.querySelector("#flow-copy").append(retry);
+  } else if (!stepsLoadState.has(meta.id)) {
+    stepsLoadState.set(meta.id, "loading");
+    Promise.all([import("./modules/steps/view.js"), loadStudyText(`教材/${meta.unit}/steps/${meta.id}.json`)])
+      .then(([view]) => {
+        stepsView = view;
+        stepsLoadState.set(meta.id, app.study.steps[meta.id] ? "ready" : "error");
+      }, () => stepsLoadState.set(meta.id, "error"))
+      .then(render);
+  }
+}
+
 function renderFlowPage() {
   const root = document.getElementById("page-flow");
   if (!root || app.ui.tab !== "flow") return;
@@ -9097,6 +9148,10 @@ function renderFlowPage() {
       message: chunkLookupSettled() ? "没有这一块。" : "正在读取目录…",
       onMenu: leave
     });
+    return;
+  }
+  if (meta.steps === true) {
+    renderStepsChunk(root, meta);
     return;
   }
   const readiness = flowBodyStatus(meta);

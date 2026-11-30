@@ -1,4 +1,4 @@
-const CACHE_VERSION = "study-v49";
+const CACHE_VERSION = "study-v50";
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE = [
@@ -22,6 +22,8 @@ const PRECACHE = [
   "./modules/flow/pages.js",
   "./modules/flow/agent.js",
   "./modules/flow/view.js",
+  "./modules/steps/view.js",
+  "./modules/steps/steps.css",
   "./modules/flow/reading.js",
   "./modules/flow/flow.css",
   "./modules/agent/kernel.js",
@@ -55,6 +57,7 @@ function isNetworkFirstPath(rel) {
     || rel === "index.html"
     || (rel.startsWith("data/") && rel.endsWith(".json"))
     || (rel.startsWith("modules/qa/") && /\.(js|css)$/.test(rel))
+    || (rel.startsWith("modules/steps/") && /\.(js|css)$/.test(rel))
     || (rel.startsWith("modules/flow/") && /\.(js|css)$/.test(rel))
     || (rel.startsWith("modules/agent/") && /\.(js|css)$/.test(rel))
     || rel === "精讲/index.json"
