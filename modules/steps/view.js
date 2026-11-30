@@ -19,14 +19,15 @@ function pagesHtml(pages) {
   return pages.map(page => {
     const regions = page.regions.map(r => `<div class="steps-region" data-region="${r.id}"
       style="top:${r.top}%;height:${r.bottom - r.top}%"><span>${r.step}</span></div>`).join("");
-    return `<section class="steps-page" data-page="${page.page}"><div class="steps-meta">${page.label}</div>
+    return `<section class="steps-page" data-page="${page.page}"><div class="steps-meta">${page.label}
+      <button type="button" data-ask-page>问这一页</button></div>
       <div class="steps-paper"><img alt="${page.label}">${regions}</div>
       <button type="button" data-retry hidden>重新加载此页</button></section>`;
   }).join("");
 }
 
 function tabButtons() {
-  return '<button type="button" data-tab="steps">步骤</button><button type="button" data-tab="source">原文</button><button type="button" data-tab="ask">问一下</button>';
+  return '<button type="button" data-tab="steps">步骤</button><button type="button" data-tab="source">原文</button>';
 }
 
 class StepsPage extends HTMLElement {
@@ -52,15 +53,20 @@ class StepsPage extends HTMLElement {
         <div class="steps-content" data-pane="steps"><ol>${data.steps.map(s => `<li>${s}</li>`).join("")}</ol>
           ${data.table ? `<div class="steps-table">${data.table}</div>` : ""}
           ${data.tableNote ? `<p class="steps-meta">${data.tableNote}</p>` : ""}</div>
-        <div class="steps-content" data-pane="source" hidden>${pagesHtml(data.pages)}</div>
-        <div class="steps-content" data-pane="ask" hidden></div>
+        <div class="steps-content" data-pane="source" hidden><div class="steps-pages">${pagesHtml(data.pages)}</div>
+          <div class="steps-ask" hidden><div class="steps-meta"><span></span><button type="button" data-ask-close>收起</button></div>
+            <div class="steps-ask-slot"></div></div></div>
       </aside></div><div class="steps-bar">${tabButtons()}</div>`;
-    this.source = this.querySelector('[data-pane="source"]');
+    // this.source 是书页滚动区（缩放、懒加载、定位都以它为准）；问答区在它下方。
+    this.source = this.querySelector(".steps-pages");
+    this.askBox = this.querySelector(".steps-ask");
+    this.askButton = Object.assign(document.createElement("button"), { type: "button", textContent: "问这一段" });
+    this.askButton.dataset.askRegion = "";
     this.pageNodes = [...this.source.querySelectorAll(".steps-page")];
     this.zoom = 1;
     this.bindZoom();
     this.observer = new IntersectionObserver(entries => {
-      if (this.source.hidden || !(this.wide.matches || this.opened)) return;
+      if (this.tab !== "source" || !(this.wide.matches || this.opened)) return;
       for (const entry of entries) {
         if (entry.isIntersecting) this.loadPage(entry.target);
       }
@@ -96,7 +102,6 @@ class StepsPage extends HTMLElement {
     this.tab = tab;
     this.opened = true;
     this.updatePanel();
-    if (tab === "ask") this.mountAsk();
     if (tab !== "source") return;
     const openAt = this.data.openAt;
     let target;
@@ -119,9 +124,49 @@ class StepsPage extends HTMLElement {
     this.sourceVisited = true;
   }
 
-  // 提问面板只在第一次打开时挂载，之后切页签对话不动；教材还没读到时下次刷新再试。
-  mountAsk() {
-    this.qa ||= this.model.mountQa(this.querySelector('[data-pane="ask"]'));
+  // 单击书页上的段：选中并在右上角放「问这一段」；点空白处取消。
+  select(region) {
+    this.markAsked();
+    this.selected?.classList.remove("selected");
+    this.selected = region;
+    if (!region) return this.askButton.remove();
+    region.classList.add("selected");
+    region.append(this.askButton);
+  }
+
+  // 在书页下方打开问答区。region 为空时问整页。
+  ask(region, pageNode) {
+    const slot = this.askBox.querySelector(".steps-ask-slot"), label = this.askBox.querySelector("span");
+    slot.replaceChildren();
+    const qa = this.model.mountQa(slot, region?.dataset.region || "", Number(pageNode.dataset.page));
+    slot.hidden = !qa;
+    this.askBox.hidden = false;
+    if (!qa) label.textContent = "这一页的原文还没载入，稍后再试";
+    else if (!region) label.textContent = pageNode.querySelector(".steps-meta").firstChild.textContent.trim();
+    else {
+      const id = region.dataset.region.slice(2);
+      const block = /^\d+$/.test(id) && this.model.qaPick(region.dataset.region, Number(pageNode.dataset.page))?.blocks[0];
+      label.textContent = block ? block.md.replace(/<[^>]+>|[#*_`$]/g, "").replace(/\s+/g, " ").trim().slice(0, 14) + "…" : id;
+    }
+    const target = region || pageNode;
+    const box = target.getBoundingClientRect(), view = this.source.getBoundingClientRect();
+    // 留出段上方「问这一段」按钮的高度。
+    if (box.top < view.top + 36 || box.bottom > view.bottom) this.source.scrollTop += box.top - view.top - 36;
+  }
+
+  markAsked() {
+    for (const node of this.pageNodes) {
+      for (const region of node.querySelectorAll("[data-region]")) {
+        let mark = region.querySelector("[data-asked]");
+        const asked = this.model.asked(region.dataset.region, Number(node.dataset.page));
+        if (asked && !mark) {
+          mark = Object.assign(document.createElement("button"), { type: "button", className: "steps-asked" });
+          mark.dataset.asked = "";
+          mark.setAttribute("aria-label", "看问过的问答");
+          region.append(mark);
+        } else if (!asked) mark?.remove();
+      }
+    }
   }
 
   // 书页缩放：zoom 写进 CSS 变量（页宽 = 容器宽 × zoom）；(cx, cy) 是屏幕坐标，其下的内容留在原处。
@@ -208,7 +253,7 @@ class StepsPage extends HTMLElement {
 
   updateAnswers(model) {
     this.model = model;
-    if (this.tab === "ask" && this.opened) this.mountAsk();
+    this.markAsked();
     let complete = true;
     this.querySelectorAll(".steps-question").forEach((node, index) => {
       const q = this.data.questions[index];
@@ -234,7 +279,19 @@ class StepsPage extends HTMLElement {
 
   handleClick(event) {
     const button = event.target.closest("button");
+    if (!button && this.source.contains(event.target)) return this.select(event.target.closest("[data-region]"));
     if (!button || button.disabled) return;
+    const pageNode = button.closest(".steps-page");
+    if (button.hasAttribute("data-ask-page")) return this.ask(null, pageNode);
+    if (button.hasAttribute("data-ask-region") || button.hasAttribute("data-asked")) {
+      const region = button.closest("[data-region]");
+      this.select(region);
+      return this.ask(region, pageNode);
+    }
+    if (button.hasAttribute("data-ask-close")) {
+      this.askBox.hidden = true;
+      return;
+    }
     const { tab, choice } = button.dataset;
     if (button.id === "flow-menu-open") return this.model.onMenu();
     if (button.hasAttribute("data-finish")) return this.model.onFinish();

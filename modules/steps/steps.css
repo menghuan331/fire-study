@@ -66,19 +66,33 @@ study-steps :is([data-finish], [data-submit], [data-retry]) { padding: 8px 14px;
 .steps-table :is(td, th) { border: 1px solid var(--line); padding: 4px 6px; vertical-align: top; text-align: left; }
 .steps-table .dz td:first-child { white-space: nowrap; }
 .steps-table th, .steps-table .g td { background: var(--panel); font-weight: bold; }
+/* 原文窗格上下分：上面书页区自己滚动和缩放，下面问答区（打开时约占 45%），输入框留在问答区底部。 */
+.steps-content[data-pane="source"] { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
 /* 缩放：页宽 = 容器宽 × --zoom，容器横竖都能滚；框按百分比定位，自动跟着放大。 */
-.steps-content[data-pane="source"] { overflow: auto; touch-action: pan-x pan-y; }
-/* 提问页：面板占满页签，输入框留在底部，对话自己滚动。 */
-.steps-content[data-pane="ask"] { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
-.steps-content[data-pane="ask"] .qa-panel { flex: 1; min-height: 0; overflow: hidden; margin: 0; padding: 0; }
+.steps-pages { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; padding: 12px 2px 24px; }
+.steps-ask { flex: 0 0 45%; min-height: 0; display: flex; flex-direction: column; border-top: 2px solid var(--ink); padding-top: 4px; }
+.steps-ask:has(> .steps-ask-slot[hidden]) { flex: none; }
+.steps-ask > .steps-meta span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.steps-ask-slot { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.steps-ask-slot .qa-panel { flex: 1; min-height: 0; overflow: hidden; margin: 0; padding: 0; }
+.steps-ask-slot .qa-form { margin-top: 8px; padding-bottom: 6px; }
+study-steps :is([data-ask-page], [data-ask-close]) { background: none; border: 0; color: var(--ink-2); padding: 2px 4px; font-size: 14px; }
+study-steps [data-ask-page] { margin-left: auto; }
 .steps-page { width: calc(100% * var(--zoom, 1)); }
 .steps-page + .steps-page { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
 .steps-paper { position: relative; isolation: isolate; aspect-ratio: 1600 / 2310; }
 .steps-paper img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.steps-region { position: absolute; left: 0; right: 0; border-left: 3px solid var(--line); pointer-events: none; }
+.steps-region { position: absolute; left: 0; right: 0; border-left: 3px solid var(--line); }
 #page-flow .steps-region span { position: absolute; top: 0; left: 4px; color: var(--ink-2); font-size: 13px; line-height: 1.25; background: var(--panel); }
 .steps-region.highlight { border-color: var(--accent); min-height: 1em; }
 .steps-region.highlight::before { content: ""; position: absolute; inset: 0; background: var(--steps-highlight); mix-blend-mode: multiply; }
+/* 选中的段用细框，和题目跳转的黄色标记分开。 */
+.steps-region.selected { outline: 1.5px solid var(--accent); outline-offset: 1px; z-index: 1; }
+#page-flow .steps-region [data-ask-region] {
+  position: absolute; right: 0; bottom: 100%; padding: 2px 10px; font-size: 14px; line-height: 1.5;
+  color: var(--accent-ink, #fff); background: var(--accent); border: 0;
+}
+#page-flow .steps-asked { position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); opacity: .7; z-index: 2; }
 .steps-tabs [data-close], .steps-bar { display: none; }
 @media (max-width: 899.98px) {
   .steps-layout { display: flex; }
@@ -93,6 +107,7 @@ study-steps :is([data-finish], [data-submit], [data-retry]) { padding: 8px 14px;
     transition: transform .2s, visibility .2s;
   }
   .panel-open .steps-side { visibility: visible; transform: none; }
+  .steps-ask { flex-basis: 55%; }
   .steps-tabs [data-tab] { display: none; }
   .steps-tabs [data-close] { display: block; margin-left: auto; }
 }

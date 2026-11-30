@@ -2756,7 +2756,7 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
 </script>
 
 <script>
-const APP_VERSION = "2026-11-30.4";
+const APP_VERSION = "2026-11-30.5";
 const QA_DIRECT_KEY = "study-qa-direct-v1";
 const QA_DIRECT_PROVIDERS = [
   ["deepseek", "DeepSeek"],
@@ -9042,13 +9042,31 @@ function renderStepsChunk(root, meta) {
       latestTry,
       onAnswer: (id, choice) => submitAnswer(app.derived.questionById.get(id), choice),
       loadImage: path => loadStudyBlobUrl(path, path),
-      // 提问用本块教材里步骤页引用的那几页。不能塞自造的块：提问服务要求每段都有真实的「书:页:段号」锚点。
-      mountQa(slot) {
+      // 对着书页某一段提问。region 是 r-<段号> 时主段就是那段；表格行或整页取该页表格块或第一块。
+      // 只用真实教材块：提问服务要求每段都有「书:页:段号」锚点。记录按主段存（thread 固定为主段 id）。
+      qaPick(regionId, pageNumber) {
         kickChunkBody(meta);
-        const pages = new Set(data.pages.map(page => page.page));
-        const blocks = (app.study.bodies[meta.id]?.blocks || []).filter(block => pages.has(block.page));
-        if (!blocks.length) return null;
-        return mountFlowQa(slot, meta, blocks, null);
+        const all = app.study.bodies[meta.id]?.blocks || [];
+        const name = String(regionId || "").replace(/^r-/, "");
+        const onPage = all.filter(block => block.page === pageNumber);
+        const has = block => markdownPlain(block.md).replace(/\s/g, "").includes(name.replace(/\s/g, ""));
+        let main = /^\d+$/.test(name) && all.find(block => String(block.id) === name);
+        let focus = "";
+        if (!main && name) {
+          const tables = onPage.filter(block => block.kind === "table");
+          main = tables.find(has) || tables[0];
+          if (main && has(main)) focus = name;
+        }
+        main ||= onPage[0];
+        return main ? { blocks: [main, ...onPage.filter(block => block !== main)], focus } : null;
+      },
+      mountQa(slot, regionId, pageNumber) {
+        const pick = this.qaPick(regionId, pageNumber);
+        return pick && mountFlowQa(slot, meta, pick.blocks, null, pick.focus, String(pick.blocks[0].id));
+      },
+      asked(regionId, pageNumber) {
+        const pick = this.qaPick(regionId, pageNumber);
+        return !!pick && !!activeDoubt(meta.id, String(pick.blocks[0].id));
       },
       onFinish() {
         if (!chunkDone(meta.id)) completeLearnChunk(meta);
