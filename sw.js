@@ -1,4 +1,4 @@
-const CACHE_VERSION = "study-v54";
+const CACHE_VERSION = "study-v55";
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE = [

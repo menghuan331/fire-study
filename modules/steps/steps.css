@@ -34,7 +34,7 @@ study-steps p { margin: 6px 0; }
 .steps-question { margin: 22px 0 30px; }
 .steps-meta { display: flex; gap: 12px; align-items: center; }
 study-steps button { cursor: pointer; }
-study-steps [data-source] { background: none; color: var(--accent); border: 0; padding: 2px; }
+study-steps :is([data-source], [data-quote]) { background: none; color: var(--accent); border: 0; padding: 2px; }
 .steps-options { display: grid; gap: 8px; margin: 10px 0; }
 #page-flow .steps-options button {
   text-align: left; padding: 8px 12px; font-size: 18px; line-height: 1.6;

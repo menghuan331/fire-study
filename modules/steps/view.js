@@ -1,6 +1,8 @@
 function quotesHtml(quotes = []) {
-  return quotes.map(quote => `<details><summary>原句${quote.title ? `（${quote.title}）` : ""}</summary>
-    ${quote.text.map(line => `<div class="steps-quote">${line}</div>`).join("")}</details>`).join("");
+  // 标题是纯数字（教材段号）时不显示；有 region 的原句可以跳回书页并选中那一段。
+  return quotes.map(quote => `<details><summary>原句${quote.title && !/^\d+$/.test(quote.title) ? `（${quote.title}）` : ""}</summary>
+    ${quote.text.map(line => `<div class="steps-quote">${line}</div>`).join("")}
+    ${quote.region ? `<button type="button" data-quote="${quote.region}">在原文里看</button>` : ""}</details>`).join("");
 }
 
 function questionHtml(question, index) {
@@ -301,6 +303,10 @@ class StepsPage extends HTMLElement {
       return;
     }
     if (tab) return this.openTab(tab);
+    if (button.dataset.quote) {
+      this.openTab("source", [button.dataset.quote]);
+      return this.select(this.source.querySelector(`[data-region="${CSS.escape(button.dataset.quote)}"]`));
+    }
     if (button.hasAttribute("data-retry")) return this.loadPage(button.closest(".steps-page"));
     const node = button.closest(".steps-question");
     if (!node) return;
