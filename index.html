@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="modules/qa/panel.css">
 <link rel="stylesheet" href="modules/flow/flow.css">
 <link rel="stylesheet" href="modules/steps/steps.css">
+<link rel="stylesheet" href="modules/section/section.css">
+<link rel="stylesheet" href="modules/home/home.css">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#c4271d">
 <style>
@@ -1632,17 +1634,14 @@ body.is-learn .app-shell {
     <div class="main-column">
       <dialog id="flow-menu" class="flow-menu" aria-label="菜单">
         <button id="flow-menu-close" class="flow-ask" type="button">关闭</button>
-        <button id="flow-review-more" class="flow-ask" type="button" hidden>再来一组</button>
         <a href="#practice">错题和做过的题</a>
-        <a href="#map">地图</a>
-        <a href="#week">本周</a>
-        <a href="#plan">排程</a>
         <a href="#settings">设置</a>
         <p class="flow-menu-status"><button id="sync-status" class="sync-status" type="button">未连接 GitHub</button> · <span id="exam-countdown">距考试 -- 天</span></p>
       </dialog>
       <main class="content-wrap">
         <button id="flow-return" class="flow-ask" type="button" hidden>返回</button>
         <p id="week-progress" class="small" hidden></p>
+        <section id="page-home" class="page" aria-label="目录" hidden></section>
         <section id="page-practice" class="page" hidden></section>
         <section id="page-map" class="page" hidden></section>
         <section id="page-week" class="page" hidden></section>
@@ -2756,7 +2755,7 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
 </script>
 
 <script>
-const APP_VERSION = "2026-11-30.6";
+const APP_VERSION = "2026-12-07.1";
 const QA_DIRECT_KEY = "study-qa-direct-v1";
 const QA_DIRECT_PROVIDERS = [
   ["deepseek", "DeepSeek"],
@@ -3013,6 +3012,7 @@ const app = {
     indexes: {},
     bodies: {},
     steps: {},
+    sections: {},
     imageUrls: {},
     indexState: {},
     bodyState: {},
@@ -4522,6 +4522,7 @@ function buildIndexes() {
     }
   }
   app.derived.cardById = new Map(cards.cards.map((c) => [c.id, c]));
+  app.derived.cardChunks = new Map(Object.entries(questions.cardChunks || {}));
 }
 
 function firstStudyUnitId() {
@@ -4636,14 +4637,15 @@ function ensureSkeletonActivation(today) {
     seen.add(card.unit);
     active.push(card.unit);
   }
-  let indexReady = true;
-  for (const unitId of active) {
-    if (app.study.indexes[unitId]) continue;
-    kickUnitIndex(unitId);
-    indexReady = false;
+  let map = app.derived.cardChunks;
+  if (app.ui.tab !== "home") {
+    const missing = active.filter(unitId => !app.study.indexes[unitId]);
+    if (missing.length) {
+      missing.forEach(kickUnitIndex);
+      return;
+    }
+    map = skeletonChunkMap(active.map(unitId => app.study.indexes[unitId]));
   }
-  if (!indexReady) return;
-  const map = skeletonChunkMap(active.map((unitId) => app.study.indexes[unitId]));
   const newcomers = planSkeletonIntroductions(
     app.data.cards.cards,
     app.state.cards,
@@ -4669,8 +4671,6 @@ function reviewCardVisible(card, map) {
   if (!card) return false;
   if (card.src === "lesson") return !!app.state.lessons?.[card.lessonId]?.validated && !app.state.lessons[card.lessonId].disabled;
   if (card.src === "wrong") return !billyFlaggedQuestion(card.qid);
-  const unit = card.unit || skeletonUnit(card.id);
-  if (!unit || !app.study.indexes[unit]) return false;
   const chunkId = map.get(card.id);
   if (!chunkId) return false;
   return chunkDone(chunkId);
@@ -4680,6 +4680,9 @@ function getReviewQueue(today) {
   const all = Object.entries(app.state.cards || {})
     .map(([id, card]) => ({ id, ...card }))
     .filter((card) => card.src !== "kaokao" && !card.cleared && card.due && card.due <= today);
+  if (app.ui.tab === "home" || app.ui.inDirectoryReview) {
+    return orderReviewQueue(all.filter(card => reviewCardVisible(card, app.derived.cardChunks)));
+  }
   const units = new Set();
   for (const card of all) {
     if (["wrong", "lesson"].includes(card.src)) continue;
@@ -4942,6 +4945,13 @@ async function fetchStudyResponse(repoPath) {
 }
 
 function ingestStudyText(repoPath, text) {
+  const sectionMatch = /^教材\/([^/]+)\/sections\/([^/]+)\.json$/.exec(repoPath || "");
+  if (sectionMatch) {
+    const data = JSON.parse(text);
+    if (data.row !== sectionMatch[2] || data.unit !== sectionMatch[1]) throw new Error("节编号或单元不符。");
+    app.study.sections[data.row] = data;
+    return;
+  }
   const stepsMatch = /^教材\/[^/]+\/steps\/([^/]+)\.json$/.exec(repoPath || "");
   if (stepsMatch) {
     const data = safeParse(text);
@@ -4991,7 +5001,7 @@ function ingestStudyText(repoPath, text) {
   }
 }
 
-async function loadStudyText(repoPath) {
+async function loadStudyText(repoPath, reportError = false) {
   const cached = await cachedStudyResponse(repoPath);
   const pull = async () => {
     const res = await fetchStudyResponse(repoPath);
@@ -5014,7 +5024,8 @@ async function loadStudyText(repoPath) {
     const text = await pull();
     ingestStudyText(repoPath, text);
     return text;
-  } catch (_) {
+  } catch (error) {
+    if (reportError) throw error;
     return null;
   }
 }
@@ -5398,10 +5409,12 @@ function completeLearnChunk(meta) {
 function hashRoute() {
   let key = (location.hash || "").replace(/^#/, "");
   try { key = decodeURIComponent(key); } catch (_) {}
-  if (key.startsWith("flow-")) return { tab: "flow", chunkId: key.slice("flow-".length) };
-  if (key.startsWith("learn-")) return { tab: "flow", chunkId: key.slice("learn-".length) };
+  if (key === "review") return { tab: "flow", review: true, chunkId: "" };
+  if (key.startsWith("sec-")) return { tab: "flow", row: key.slice(4), chunkId: "" };
+  if (key.startsWith("flow-") && key.length > 5) return { tab: "flow", chunkId: key.slice("flow-".length) };
+  if (key.startsWith("learn-") && key.length > 6) return { tab: "flow", chunkId: key.slice("learn-".length) };
   if (VALID_TABS.includes(key)) return { tab: key, chunkId: "" };
-  return { tab: "flow", chunkId: "" };
+  return { tab: "home", chunkId: "" };
 }
 
 function readLearnMemory() {
@@ -8114,7 +8127,6 @@ let flowLoadPromise = null;
 let flowRunner = null;
 let flowQa = null;
 let flowVisit = null;
-let flowReturnHash = "";
 let flowReviewDate = "";
 const FLOW_REVIEW_KEY = "study-flow-review";
 
@@ -8127,9 +8139,6 @@ function saveFlowReviewBatch(batch) {
 }
 
 function openFlowMenu() {
-  const today = shanghaiToday();
-  releaseExamCards(today);
-  document.getElementById("flow-review-more").hidden = getReviewQueue(today).length === 0;
   document.getElementById("flow-menu").showModal();
 }
 function startFlowReview() {
@@ -8141,9 +8150,7 @@ function startFlowReview() {
   app.ui.reviewGrading = null;
   saveFlowReviewBatch(null);
   app.ui.forceReview = true;
-  document.getElementById("flow-menu").close();
-  if (app.ui.tab === "flow") render();
-  else returnToFlow();
+  location.hash = "#review";
 }
 function resumeFlowChunk() {
   const recent = Object.entries(app.state.flow || {}).filter(([, rec]) => rec && typeof rec === "object").sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0))[0];
@@ -8154,7 +8161,7 @@ function resumeFlowChunk() {
   }
   return nextFlowChunk();
 }
-function returnToFlow() { location.hash = flowReturnHash || "#today"; }
+
 
 let flowShown = { key: "", at: 0 };
 
@@ -8931,6 +8938,7 @@ function mountFlowQa(slot, meta, blocks, question, focus = "", thread = "", exer
       const value = { ...next, chunk: meta.id, block: blockId, unit: meta.unit };
       if (!value.at) value.at = shanghaiIso();
       store.save(`doubts/${id}`, value, { silent: true, keepUpdatedAt: true });
+      root.closest("study-section")?.markAsked();
       return app.state.doubts[id];
     },
     client,
@@ -9098,10 +9106,135 @@ function renderStepsChunk(root, meta) {
   }
 }
 
-function renderFlowPage() {
+let sectionView;
+const sectionLoads = new Map();
+let sectionCatalogError = "";
+
+async function loadSectionCatalog() {
+  sectionCatalogError = "";
+  try {
+    return await fetchJson("data/sections.json", "data/sections.json");
+  } catch (error) {
+    sectionCatalogError = error.message;
+    return null;
+  }
+}
+
+// 页框可能来自跨页段落。先按印刷页码取涉及的块，有框找不到归属时再补读本节其余块。
+async function mountSectionQa(slot, data, blockId, page, name) {
+  const metas = data.chunks.map(findChunkMeta);
+  const nearby = metas.filter(meta => meta.printedFrom <= page.printed && meta.printedTo >= page.printed);
+  const read = async meta => {
+    if (!app.study.bodies[meta.id]) await loadStudyText(`教材/${meta.unit}/chunks/${meta.id}.json`, true);
+    if (!app.study.bodies[meta.id]?.blocks) throw new Error("这一页的教材块读取失败，请再点一次。");
+  };
+  await Promise.all(nearby.map(read));
+  const regionIds = new Set(page.regions.map(r => r.block));
+  if ([...regionIds].some(id => !nearby.some(meta => app.study.bodies[meta.id].blocks.some(b => b.id === id)))) {
+    await Promise.all(metas.filter(meta => !nearby.includes(meta)).map(read));
+  }
+  const onPage = [];
+  const seen = new Set();
+  for (const meta of metas) {
+    for (const block of app.study.bodies[meta.id]?.blocks || []) {
+      if ((block.page === page.page || regionIds.has(block.id)) && !seen.has(block.id)) {
+        seen.add(block.id);
+        onPage.push({ meta, block });
+      }
+    }
+  }
+  const main = blockId == null ? onPage[0] : onPage.find(item => item.block.id === blockId);
+  if (!main) throw new Error("这一页没有可提问的教材段落。");
+  const blocks = [main.block, ...onPage.filter(item => item !== main).map(item => item.block)];
+  const plain = markdownPlain(main.block.md);
+  const focus = name && plain.replace(/\s/g, "").includes(name.replace(/\s/g, "")) ? name : "";
+  await loadQaModule();
+  if (slot.isConnected && !mountFlowQa(slot, main.meta, blocks, null, focus, String(main.block.id))) {
+    throw new Error("问答区读取失败，请再点一次。");
+  }
+  return blockId == null ? page.label : focus || plain.slice(0, 24);
+}
+
+function sectionNotice(root, message, retry) {
+  root.innerHTML = '<div><header class="flow-top"><a href="#home">目录</a><button type="button" id="flow-menu-open">菜单</button></header><p role="status"></p></div>';
+  root.querySelector("#flow-menu-open").onclick = openFlowMenu;
+  root.querySelector("p").textContent = message;
+  if (retry) {
+    const button = document.createElement("button");
+    button.textContent = "重试";
+    button.onclick = retry;
+    root.firstChild.append(button);
+  }
+}
+
+function renderSectionPage(root, row) {
+  flowVisit = null;
+  const catalog = app.data?.sections;
+  const unit = catalog?.units.find(unit => unit.sections.some(s => s.row === row));
+  if (!unit) {
+    const error = catalog ? "目录里没有这一节。" : app.error || sectionCatalogError;
+    sectionNotice(root, error || "正在读取…", error && (async () => {
+      if (!app.data) return location.reload();
+      sectionNotice(root, "正在读取…");
+      app.data.sections = await loadSectionCatalog();
+      render();
+    }));
+    return;
+  }
+  try {
+    if (localStorage.getItem("study-last-row") !== row) localStorage.setItem("study-last-row", row);
+  } catch {}
+  const data = app.study.sections[row];
+  const status = sectionLoads.get(row);
+  if (status || !sectionView || !data || !app.study.indexes[unit.id]) {
+    sectionNotice(root, status?.error || "正在读取…", status?.error && (() => { sectionLoads.delete(row); render(); }));
+    if (!status) {
+      sectionLoads.set(row, { loading: true });
+      Promise.all([
+        import("./modules/section/view.js"),
+        loadStudyText(`教材/${unit.id}/sections/${row}.json`, true),
+        app.study.indexes[unit.id] || loadStudyText(`教材/${unit.id}/index.json`, true)
+      ]).then(([view]) => {
+        const section = app.study.sections[row];
+        if (!section?.chunks.length || !section.chunks.every(findChunkMeta)) throw new Error("节数据和教材块目录不一致。");
+        if (!section.questions.every(q => app.derived.questionById.has(q.id))) throw new Error("题库里缺少本节的真题。");
+        sectionView = view;
+        sectionLoads.delete(row);
+      }).catch(error => {
+        const reason = error.status ? `读取失败（HTTP ${error.status}）` : error.message;
+        sectionLoads.set(row, { error: `这一节暂时没读到。${reason}` });
+      }).then(render);
+    }
+    return;
+  }
+  const next = unit.sections[unit.sections.findIndex(s => s.row === row) + 1];
+  sectionView.renderSection(root, data, {
+    unitTitle: unit.title,
+    question: id => app.derived.questionById.get(id),
+    latestTry, onMenu: openFlowMenu,
+    onAnswer: (id, choice) => submitAnswer(app.derived.questionById.get(id), choice),
+    loadImage: path => loadStudyBlobUrl(path, path),
+    mountQa: (slot, block, page, name) => mountSectionQa(slot, data, block, page, name),
+    askedBlocks() {
+      const ids = new Set();
+      for (const doubt of Object.values(app.state.doubts || {})) {
+        if (data.chunks.includes(doubt.chunk) && activeDoubt(doubt.chunk, doubt.block)) ids.add(String(doubt.block));
+      }
+      return ids;
+    },
+    done: () => data.chunks.every(chunkDone),
+    finish() {
+      for (const id of data.chunks) if (!chunkDone(id)) markChunkDone(findChunkMeta(id));
+    },
+    nextHash: next ? `#sec-${encodeURIComponent(next.row)}` : "#home"
+  });
+}
+
+function renderFlowPage(row, review = false) {
   const root = document.getElementById("page-flow");
   if (!root || app.ui.tab !== "flow") return;
   renderWeekProgress(null);
+  if (row !== undefined) return renderSectionPage(root, row);
   const today = shanghaiToday();
   if (flowReviewDate !== today) {
     flowReviewDate = today;
@@ -9120,7 +9253,7 @@ function renderFlowPage() {
     app.ui.reviewGrading = null;
   }
   let chunkId = app.ui.routeChunkId || "";
-  if (!chunkId && app.data) {
+  if (!review && !chunkId && app.data) {
     const savedNext = app.ui.flowReviewBatch?.nextId;
     chunkId = savedNext && !chunkDone(savedNext) ? savedNext : resumeFlowChunk()?.id || "";
     if (chunkId) {
@@ -9129,7 +9262,7 @@ function renderFlowPage() {
       app.ui.routeChunkId = chunkId;
     }
   }
-  if (chunkId) flowReturnHash = `#flow-${encodeURIComponent(chunkId)}`;
+
   const leave = openFlowMenu;
   if (!flowModules) {
     root.replaceChildren();
@@ -9143,6 +9276,24 @@ function renderFlowPage() {
     exit.addEventListener("click", leave);
     root.append(note, exit);
     loadFlowModules();
+    return;
+  }
+  if (review) {
+    if (!app.ui.flowReviewBatch) app.ui.forceReview = true;
+    if (!renderFlowReview(root, today)) {
+      app.ui.reviewTransition = false;
+      history.replaceState(null, "", "#home");
+      render();
+    } else {
+      const head = root.querySelector(".flow-top");
+      if (head && !head.querySelector('a[href="#home"]')) {
+        const back = document.createElement("a");
+        back.href = "#home";
+        back.className = "home-review-return";
+        back.textContent = "目录";
+        head.prepend(back);
+      }
+    }
     return;
   }
   if ((app.ui.forceReview || app.ui.flowReviewBatch) && renderFlowReview(root, today)) return;
@@ -9299,7 +9450,7 @@ function renderFlowPage() {
     completeLearnChunk(meta);
     const nextId = nextChunk?.id || "";
     if (!reviewMessage && renderFlowReview(root, today, 5, nextId)) {
-      history.replaceState(null, "", nextId ? `#flow-${encodeURIComponent(nextId)}` : "#today");
+      history.replaceState(null, "", nextId ? `#flow-${encodeURIComponent(nextId)}` : "#review");
       app.ui.routeChunkId = nextId;
       flowVisit = null;
       renderWeekProgress(null);
@@ -9310,9 +9461,33 @@ function renderFlowPage() {
 }
 
 
+let homeView;
+let homeLoading;
+let homeLoadError = "";
+function renderDirectory(entering) {
+  const root = document.getElementById("page-home");
+  if (!homeView || !app.data?.sections) {
+    const error = app.error || sectionCatalogError || homeLoadError;
+    root.textContent = error || "正在读取目录…";
+    if (error) {
+      const retry = document.createElement("button");
+      retry.textContent = "重试";
+      retry.onclick = () => location.reload();
+      root.append(retry);
+    }
+    if (!homeView) homeLoading ||= import("./modules/home/view.js")
+      .then(view => { homeView = view; }, () => { homeLoadError = "目录页面读取失败。"; })
+      .then(render);
+    return;
+  }
+  homeView.renderHome(root, { entering, units: app.data.sections.units, bank: app.data.questions.questions,
+    latestTry, chunkDone, reviewCount: getReviewQueue(shanghaiToday()).length,
+    onReview: startFlowReview, onMenu: openFlowMenu, escapeHtml });
+}
+
 function renderPages() {
   const tab = app.ui.tab;
-  VALID_TABS.concat(["flow"]).forEach((name) => {
+  VALID_TABS.concat(["flow", "home"]).forEach((name) => {
     const el = document.getElementById(`page-${name}`);
     if (el) el.hidden = tab !== name;
   });
@@ -9320,22 +9495,38 @@ function renderPages() {
 
 function render() {
   if ((location.hash || "").startsWith("#learn-")) history.replaceState(null, "", location.hash.replace("#learn-", "#flow-"));
-  if (location.hash === "#review") { app.ui.forceReview = true; history.replaceState(null, "", "#today"); }
   const route = hashRoute();
+  if (route.tab === "home" && location.hash !== "#home") history.replaceState(null, "", "#home");
+  if (app.ui.inDirectoryReview && !route.review) {
+    app.ui.forceReview = false;
+    app.ui.review = null;
+    saveFlowReviewBatch(null);
+  }
+  app.ui.inDirectoryReview = !!route.review;
+  const enteringHome = route.tab === "home" && app.ui.tab !== "home";
+  if (app.ui.tab === "flow" && enteringHome) {
+    document.getElementById("page-flow").replaceChildren();
+  }
   app.ui.tab = route.tab;
   app.ui.routeChunkId = route.chunkId;
   syncReturnTo(route);
   document.body.classList.add("is-flow");
-  document.getElementById("flow-return").hidden = route.tab === "flow";
+  document.getElementById("flow-return").hidden = route.tab === "flow" || route.tab === "home";
   renderPages();
   renderSettings();
   startMemoryConsolidation();
   const today = shanghaiToday();
+  if (route.tab === "home") {
+    if (app.data) ensureSkeletonActivation(today);
+    renderStatusBar(today);
+    renderDirectory(enteringHome);
+    return;
+  }
   if (!app.data) {
     const countdown = document.getElementById("exam-countdown");
     if (countdown) countdown.innerHTML = `距考试 <span class="mono">--</span> 天`;
     renderSyncStatus();
-    renderFlowPage();
+    renderFlowPage(route.row, route.review);
     return;
   }
   if (!(route.tab === "flow" && route.chunkId && chunkDone(route.chunkId)) && shouldActivateSkeletons(hasToken(), app.sync.initialPullSettled)) {
@@ -9347,29 +9538,16 @@ function render() {
   if (route.tab === "map") renderMap();
   if (route.tab === "week") renderWeek(today, weekCtx);
   if (route.tab === "plan") renderPlan(today, weekCtx);
-  renderFlowPage();
-}
-
-function knownHash(hash) {
-  let key = String(hash || "").replace(/^#/, "");
-  try { key = decodeURIComponent(key); } catch (_) {}
-  return !key || key === "today" || key === "review" || VALID_TABS.includes(key) || key.startsWith("learn-") || key.startsWith("flow-");
+  renderFlowPage(route.row, route.review);
 }
 
 function wireRouting() {
   const menu = document.getElementById("flow-menu");
-  document.getElementById("flow-review-more").addEventListener("click", startFlowReview);
   document.getElementById("flow-menu-close").addEventListener("click", () => menu.close());
-  document.getElementById("flow-return").addEventListener("click", returnToFlow);
+  document.getElementById("flow-return").addEventListener("click", () => { location.hash = "#home"; });
   menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => menu.close()));
   menu.addEventListener("click", event => { if (event.target === menu && event.clientX < menu.getBoundingClientRect().left) menu.close(); });
-  window.addEventListener("hashchange", () => {
-    if (!knownHash(location.hash)) {
-      location.hash = "#today";
-      return;
-    }
-    render();
-  });
+  window.addEventListener("hashchange", render);
   const syncStatus = document.getElementById("sync-status");
   if (syncStatus) {
     syncStatus.addEventListener("click", () => {
@@ -9396,23 +9574,21 @@ async function boot() {
   loadFlowModules();
   app.sync.initialPullSettled = !hasToken();
   app.sync.phase = hasToken() ? "syncing" : "disconnected";
-  if (!knownHash(location.hash)) {
-    location.hash = "#today";
-  }
   app.ui.tab = hashRoute().tab;
   wireRouting();
   onChange(() => render());
   render();
 
   try {
-    const [map, schedule, cards, questions, lectures] = await Promise.all([
+    const [map, schedule, cards, questions, lectures, sections] = await Promise.all([
       fetchJson("data/map.json", "data/map.json"),
       fetchJson("data/schedule.json", "data/schedule.json"),
       fetchJson("data/cards.json", "data/cards.json"),
       fetchJson("data/questions.json", "data/questions.json"),
-      loadLectureIndex()
+      loadLectureIndex(),
+      loadSectionCatalog()
     ]);
-    app.data = { map, schedule, cards, questions };
+    app.data = { map, schedule, cards, questions, sections };
     app.lectures = lectures;
     buildIndexes();
     render();

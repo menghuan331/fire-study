@@ -1,0 +1,75 @@
+body:has(#page-home:not([hidden])) .app-shell { padding-bottom: 0; }
+#page-home:not([hidden]) {
+  max-width: 56rem;
+  margin: 0 auto;
+  height: calc(100dvh - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 12px max(20px, env(safe-area-inset-bottom));
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+#page-home header, #page-home [data-unit] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#page-home button, #page-home .home-action {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--fg);
+  background: transparent;
+}
+#page-home header button { border: 0; }
+#page-home .home-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0 24px;
+  gap: clamp(12px, 4vw, 36px);
+}
+#page-home .home-actions section { display: flex; flex-direction: column; align-items: start; border-top: 2px solid var(--line); }
+#page-home h2 { margin: 12px 0 4px; font: 600 1.3rem/1.4 var(--font-display); }
+#page-home p { margin: 0 0 6px; }
+#page-home .home-action {
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  padding: 5px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  font-size: 1rem;
+}
+#page-home .home-actions small { margin-bottom: 10px; }
+#page-home .home-meta, #page-home small { color: var(--ink-2); font-size: .9rem; }
+#page-home [data-unit] {
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+}
+#page-home [data-unit]::before { content: "›"; color: var(--ink-2); }
+#page-home [aria-expanded="true"]::before { transform: rotate(90deg); }
+#page-home [data-unit] strong { flex: 1; }
+#page-home .home-row {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  min-height: 48px;
+  font-size: 1rem;
+  border-top: 1px solid var(--line);
+}
+#page-home .home-row[aria-current] { background: color-mix(in srgb, var(--lamp-read) 16%, var(--panel)); }
+#page-home .home-row .home-meta { text-align: right; }
+#page-home .home-row small { display: block; }
+#page-home .home-wrong { color: var(--bad); }
+#page-home .home-mark { color: var(--ok); }
+@media (max-width: 600px) {
+  #page-home:not([hidden]) { padding-inline: 0; }
+  #page-home .home-row { padding-inline: 4px; }
+}
+.home-review-return { display: inline-flex; align-items: center; min-height: 44px; }

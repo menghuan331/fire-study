@@ -1,0 +1,4584 @@
+{
+  "units": [
+    {
+      "id": "U01",
+      "title": "火灾自动报警系统",
+      "sections": [
+        {
+          "row": "SWX-3-10-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "火灾自动报警系统",
+          "title": "火灾自动报警系统的分类、组成及工作原理",
+          "chunks": [
+            "SWX-3-10-01-01",
+            "SWX-3-10-01-02",
+            "SWX-3-10-01-03",
+            "SWX-3-10-01-04"
+          ],
+          "printedFrom": 491,
+          "printedTo": 505,
+          "pageCount": 15,
+          "questions": [
+            "Q-U01-099",
+            "Q-U01-004",
+            "Q-U01-108",
+            "Q-U01-148",
+            "Q-U01-033",
+            "Q-U01-152",
+            "Q-U01-142"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-10-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "火灾自动报警系统",
+          "title": "系统设计、系统组件和消防控制室的设置",
+          "chunks": [
+            "SWX-3-10-02-01",
+            "SWX-3-10-02-02",
+            "SWX-3-10-02-03",
+            "SWX-3-10-02-04",
+            "SWX-3-10-02-05",
+            "SWX-3-10-02-06",
+            "SWX-3-10-02-07",
+            "SWX-3-10-02-08"
+          ],
+          "printedFrom": 505,
+          "printedTo": 537,
+          "pageCount": 33,
+          "questions": [
+            "Q-U01-003",
+            "Q-U01-145",
+            "Q-U01-001",
+            "Q-U01-120",
+            "Q-U01-039",
+            "Q-U01-042",
+            "Q-U01-005",
+            "Q-U01-050",
+            "Q-U01-143",
+            "Q-U01-011",
+            "Q-U01-015",
+            "Q-U01-007",
+            "Q-U01-116",
+            "Q-U01-009",
+            "Q-U01-032",
+            "Q-U01-012",
+            "Q-U01-017",
+            "Q-U01-095",
+            "Q-U01-049",
+            "Q-U01-103",
+            "Q-U01-026",
+            "Q-U01-040",
+            "Q-U01-086",
+            "Q-U01-092",
+            "Q-U01-096",
+            "Q-U01-025",
+            "Q-U01-064",
+            "Q-U01-151",
+            "Q-U01-068",
+            "Q-U01-102",
+            "W-U01-001",
+            "W-U01-005",
+            "W-U01-003",
+            "W-U01-002",
+            "W-U01-006",
+            "Q-U01-077",
+            "Q-U01-028",
+            "W-U01-007",
+            "Q-U01-002",
+            "Q-U01-047",
+            "W-U01-004",
+            "W-U01-008",
+            "Q-U01-010",
+            "Q-U01-072",
+            "Q-U01-037",
+            "Q-U01-006",
+            "Q-U01-094",
+            "Q-U01-149",
+            "Q-U01-031",
+            "Q-U01-065",
+            "Q-U01-008",
+            "Q-U01-110",
+            "Q-U01-041",
+            "Q-U01-153",
+            "Q-U01-000",
+            "Q-U01-030",
+            "Q-U01-045",
+            "Q-U01-046",
+            "Q-U01-054",
+            "Q-U01-155"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-13-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "火灾自动报警系统",
+          "title": "系统构成",
+          "chunks": [
+            "ZHX-3-13-01-01"
+          ],
+          "printedFrom": 458,
+          "printedTo": 460,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-13-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "火灾自动报警系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHX-3-13-02-01",
+            "ZHX-3-13-02-02",
+            "ZHX-3-13-02-03",
+            "ZHX-3-13-02-04",
+            "ZHX-3-13-02-05",
+            "ZHX-3-13-02-06",
+            "ZHX-3-13-02-07",
+            "ZHX-3-13-02-08",
+            "ZHX-3-13-02-09",
+            "ZHX-3-13-02-10",
+            "ZHX-3-13-02-11",
+            "ZHX-3-13-02-12",
+            "ZHX-3-13-02-13"
+          ],
+          "printedFrom": 460,
+          "printedTo": 525,
+          "pageCount": 66,
+          "questions": [
+            "Q-U01-163",
+            "Q-U01-013",
+            "Q-U01-071",
+            "Q-U01-122",
+            "Q-U01-048",
+            "Q-U01-016",
+            "Q-U01-044",
+            "Q-U01-014",
+            "Q-U01-029"
+          ],
+          "extraCount": 47
+        },
+        {
+          "row": "ZHX-3-13-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "火灾自动报警系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHX-3-13-03-01",
+            "ZHX-3-13-03-02"
+          ],
+          "printedFrom": 525,
+          "printedTo": 533,
+          "pageCount": 9,
+          "questions": [
+            "Q-U01-018",
+            "Q-U01-113",
+            "Q-U01-024",
+            "Q-U01-043",
+            "Q-U01-053",
+            "Q-U01-019",
+            "Q-U01-020"
+          ],
+          "extraCount": 5
+        },
+        {
+          "row": "AL-C26",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例26 火灾自动报警系统检测与验收案例分析",
+          "chunks": [
+            "AL-C26-01"
+          ],
+          "printedFrom": 150,
+          "printedTo": 155,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C34",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例34 火灾自动报警系统检查与维护保养案例分析",
+          "chunks": [
+            "AL-C34-01"
+          ],
+          "printedFrom": 197,
+          "printedTo": 202,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U02",
+      "title": "消防供配电与电气防火",
+      "sections": [
+        {
+          "row": "SWS-2-07-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑电气防火",
+          "title": "电气火灾危险性及典型电气火灾隐患特征",
+          "chunks": [
+            "SWS-2-07-01-01",
+            "SWS-2-07-01-02",
+            "SWS-2-07-01-03"
+          ],
+          "printedFrom": 168,
+          "printedTo": 180,
+          "pageCount": 13,
+          "questions": [
+            "Q-U02-015",
+            "Q-U02-020",
+            "Q-U02-014",
+            "Q-U02-019"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-07-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑电气防火",
+          "title": "电气火灾防控措施",
+          "chunks": [
+            "SWS-2-07-02-01",
+            "SWS-2-07-02-02"
+          ],
+          "printedFrom": 180,
+          "printedTo": 187,
+          "pageCount": 8,
+          "questions": [
+            "Q-U02-006",
+            "Q-U02-021"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-14-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "消防供配电",
+          "title": "消防用电及负荷等级",
+          "chunks": [
+            "SWX-3-14-01-01"
+          ],
+          "printedFrom": 600,
+          "printedTo": 602,
+          "pageCount": 3,
+          "questions": [
+            "Q-U02-000",
+            "Q-U02-007"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-14-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "消防供配电",
+          "title": "消防电源供配电系统",
+          "chunks": [
+            "SWX-3-14-02-01"
+          ],
+          "printedFrom": 603,
+          "printedTo": 605,
+          "pageCount": 3,
+          "questions": [
+            "Q-U02-013",
+            "Q-U02-001",
+            "Q-U02-018"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-11-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "消防用电设备的供配电与电气防火防爆",
+          "title": "消防用电设备供配电系统",
+          "chunks": [
+            "ZHX-3-11-01-01"
+          ],
+          "printedFrom": 410,
+          "printedTo": 414,
+          "pageCount": 5,
+          "questions": [
+            "Q-U02-008",
+            "Q-U02-005",
+            "Q-U02-016",
+            "Q-U02-023",
+            "Q-U02-022"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-11-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "消防用电设备的供配电与电气防火防爆",
+          "title": "电气防火防爆",
+          "chunks": [
+            "ZHX-3-11-02-01",
+            "ZHX-3-11-02-02",
+            "ZHX-3-11-02-03"
+          ],
+          "printedFrom": 414,
+          "printedTo": 427,
+          "pageCount": 14,
+          "questions": [
+            "Q-U02-002",
+            "Q-U02-009",
+            "Q-U02-012",
+            "Q-U02-003",
+            "Q-U02-010",
+            "Q-U02-017"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U03",
+      "title": "应急照明和疏散指示",
+      "sections": [
+        {
+          "row": "SWX-3-12-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "消防应急照明和疏散指示系统",
+          "title": "系统的分类、组成、工作原理及产品性能要求",
+          "chunks": [
+            "SWX-3-12-01-01",
+            "SWX-3-12-01-02",
+            "SWX-3-12-01-03"
+          ],
+          "printedFrom": 561,
+          "printedTo": 566,
+          "pageCount": 6,
+          "questions": [
+            "Q-U03-014",
+            "Q-U03-000",
+            "Q-U03-022",
+            "Q-U03-002"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-12-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "消防应急照明和疏散指示系统",
+          "title": "系统设计",
+          "chunks": [
+            "SWX-3-12-02-01",
+            "SWX-3-12-02-02",
+            "SWX-3-12-02-03",
+            "SWX-3-12-02-04",
+            "SWX-3-12-02-05"
+          ],
+          "printedFrom": 566,
+          "printedTo": 577,
+          "pageCount": 12,
+          "questions": [
+            "Q-U03-004",
+            "Q-U03-012",
+            "Q-U03-018",
+            "Q-U03-001",
+            "Q-U03-020",
+            "Q-U03-006",
+            "Q-U03-019",
+            "Q-U03-007",
+            "Q-U03-005",
+            "Q-U03-016",
+            "Q-U03-013"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-12-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "消防应急照明和疏散指示系统",
+          "title": "分类与构成",
+          "chunks": [
+            "ZHX-3-12-01-01",
+            "ZHX-3-12-01-02"
+          ],
+          "printedFrom": 431,
+          "printedTo": 435,
+          "pageCount": 5,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-12-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "消防应急照明和疏散指示系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHX-3-12-02-01",
+            "ZHX-3-12-02-02",
+            "ZHX-3-12-02-03",
+            "ZHX-3-12-02-04",
+            "ZHX-3-12-02-05"
+          ],
+          "printedFrom": 435,
+          "printedTo": 451,
+          "pageCount": 17,
+          "questions": [
+            "Q-U03-017",
+            "Q-U03-025",
+            "Q-U03-009",
+            "Q-U03-011",
+            "Q-U03-008"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-12-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "消防应急照明和疏散指示系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHX-3-12-03-01",
+            "ZHX-3-12-03-02"
+          ],
+          "printedFrom": 451,
+          "printedTo": 454,
+          "pageCount": 4,
+          "questions": [
+            "Q-U03-024"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C25",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例25 消防应急照明和疏散指示系统检查与维护保养案例分析",
+          "chunks": [
+            "AL-C25-01"
+          ],
+          "printedFrom": 147,
+          "printedTo": 150,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C33",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例33 消防应急照明和疏散指示系统检查与维护保养案例分析",
+          "chunks": [
+            "AL-C33-01",
+            "AL-C33-02"
+          ],
+          "printedFrom": 193,
+          "printedTo": 196,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U04",
+      "title": "消防基础知识",
+      "sections": [
+        {
+          "row": "SWS-1-01-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "燃烧",
+          "title": "燃烧的本质与条件",
+          "chunks": [
+            "SWS-1-01-01-01"
+          ],
+          "printedFrom": 1,
+          "printedTo": 3,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-1-01-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "燃烧",
+          "title": "燃烧类型及其特点",
+          "chunks": [
+            "SWS-1-01-02-01",
+            "SWS-1-01-02-02"
+          ],
+          "printedFrom": 3,
+          "printedTo": 11,
+          "pageCount": 9,
+          "questions": [
+            "Q-U04-005"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-1-01-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "燃烧",
+          "title": "燃烧产物及典型物质的燃烧",
+          "chunks": [
+            "SWS-1-01-03-01",
+            "SWS-1-01-03-02"
+          ],
+          "printedFrom": 11,
+          "printedTo": 16,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-1-02-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "火灾",
+          "title": "火灾的定义、分类与危害",
+          "chunks": [
+            "SWS-1-02-01-01"
+          ],
+          "printedFrom": 18,
+          "printedTo": 20,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-1-02-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "火灾",
+          "title": "火灾发生的常见原因",
+          "chunks": [
+            "SWS-1-02-02-01"
+          ],
+          "printedFrom": 20,
+          "printedTo": 21,
+          "pageCount": 2,
+          "questions": [
+            "Q-U04-007"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-1-02-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "火灾",
+          "title": "建筑火灾发展及蔓延的机理",
+          "chunks": [
+            "SWS-1-02-03-01",
+            "SWS-1-02-03-02",
+            "SWS-1-02-03-03",
+            "SWS-1-02-03-04"
+          ],
+          "printedFrom": 21,
+          "printedTo": 27,
+          "pageCount": 7,
+          "questions": [
+            "Q-U04-001"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-1-02-04",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "火灾",
+          "title": "防火和灭火的基本原理与方法",
+          "chunks": [
+            "SWS-1-02-04-01"
+          ],
+          "printedFrom": 27,
+          "printedTo": 29,
+          "pageCount": 3,
+          "questions": [
+            "Q-U04-012"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-1-03-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "爆炸及易燃易爆危险品",
+          "title": "爆炸的分类及典型爆炸危险源",
+          "chunks": [
+            "SWS-1-03-01-01",
+            "SWS-1-03-01-02"
+          ],
+          "printedFrom": 31,
+          "printedTo": 37,
+          "pageCount": 7,
+          "questions": [
+            "Q-U04-013"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-1-03-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "爆炸及易燃易爆危险品",
+          "title": "易燃易爆危险品",
+          "chunks": [
+            "SWS-1-03-02-01",
+            "SWS-1-03-02-02"
+          ],
+          "printedFrom": 37,
+          "printedTo": 47,
+          "pageCount": 11,
+          "questions": [
+            "Q-U04-009",
+            "Q-U04-008",
+            "Q-U04-011",
+            "Q-U04-010"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U05",
+      "title": "建筑分类与耐火等级",
+      "sections": [
+        {
+          "row": "SWS-2-01-00",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "概述",
+          "title": "（本章导言）",
+          "chunks": [
+            "SWS-2-01-00-01"
+          ],
+          "printedFrom": 48,
+          "printedTo": 51,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-02-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑的火灾危险性分类",
+          "title": "生产的火灾危险性分类",
+          "chunks": [
+            "SWS-2-02-01-01",
+            "SWS-2-02-01-02",
+            "SWS-2-02-01-03"
+          ],
+          "printedFrom": 53,
+          "printedTo": 61,
+          "pageCount": 9,
+          "questions": [
+            "Q-U05-005"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-02-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑的火灾危险性分类",
+          "title": "储存物品的火灾危险性分类",
+          "chunks": [
+            "SWS-2-02-02-01"
+          ],
+          "printedFrom": 61,
+          "printedTo": 64,
+          "pageCount": 4,
+          "questions": [
+            "Q-U05-012"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-02-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑的火灾危险性分类",
+          "title": "部分典型场所的火灾危险性",
+          "chunks": [
+            "SWS-2-02-03-01",
+            "SWS-2-02-03-02",
+            "SWS-2-02-03-03"
+          ],
+          "printedFrom": 64,
+          "printedTo": 69,
+          "pageCount": 6,
+          "questions": [
+            "Q-U05-021",
+            "Q-U05-023"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-03-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑分类与耐火等级",
+          "title": "建筑分类",
+          "chunks": [
+            "SWS-2-03-01-01"
+          ],
+          "printedFrom": 71,
+          "printedTo": 77,
+          "pageCount": 7,
+          "questions": [
+            "Q-U05-015",
+            "Q-U05-006",
+            "Q-U05-009",
+            "Q-U05-010",
+            "Q-U05-001",
+            "Q-U05-017",
+            "Q-U05-025"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-03-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑分类与耐火等级",
+          "title": "建筑材料的燃烧性能及分级",
+          "chunks": [
+            "SWS-2-03-02-01",
+            "SWS-2-03-02-02"
+          ],
+          "printedFrom": 77,
+          "printedTo": 81,
+          "pageCount": 5,
+          "questions": [
+            "Q-U05-004",
+            "Q-U05-007",
+            "Q-U05-022"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-03-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑分类与耐火等级",
+          "title": "构件的燃烧性能和耐火极限",
+          "chunks": [
+            "SWS-2-03-03-01"
+          ],
+          "printedFrom": 81,
+          "printedTo": 83,
+          "pageCount": 3,
+          "questions": [
+            "Q-U05-016"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-03-04",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑分类与耐火等级",
+          "title": "建筑耐火等级",
+          "chunks": [
+            "SWS-2-03-04-01",
+            "SWS-2-03-04-02",
+            "SWS-2-03-04-03"
+          ],
+          "printedFrom": 83,
+          "printedTo": 95,
+          "pageCount": 13,
+          "questions": [
+            "Q-U05-024",
+            "Q-U05-019",
+            "Q-U05-002",
+            "Q-U05-008",
+            "Q-U05-020"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-01-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "建筑定性和耐火等级检查",
+          "title": "建筑定性",
+          "chunks": [
+            "ZHS-2-01-01-01"
+          ],
+          "printedFrom": 63,
+          "printedTo": 66,
+          "pageCount": 4,
+          "questions": [
+            "Q-U05-018",
+            "Q-U05-013",
+            "Q-U05-014"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-01-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "建筑定性和耐火等级检查",
+          "title": "建筑耐火等级",
+          "chunks": [
+            "ZHS-2-01-02-01"
+          ],
+          "printedFrom": 66,
+          "printedTo": 69,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U06",
+      "title": "总平面布局和平面布置",
+      "sections": [
+        {
+          "row": "SWS-2-04-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "总平面布局和平面布置",
+          "title": "建筑防火间距",
+          "chunks": [
+            "SWS-2-04-02-01"
+          ],
+          "printedFrom": 97,
+          "printedTo": 106,
+          "pageCount": 10,
+          "questions": [
+            "Q-U06-016"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-04-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "总平面布局和平面布置",
+          "title": "建筑平面布置",
+          "chunks": [
+            "SWS-2-04-03-01",
+            "SWS-2-04-03-02",
+            "SWS-2-04-03-03"
+          ],
+          "printedFrom": 106,
+          "printedTo": 113,
+          "pageCount": 8,
+          "questions": [
+            "Q-U06-011",
+            "Q-U06-025",
+            "Q-U06-005",
+            "Q-U01-034",
+            "Q-U06-018",
+            "Q-U06-023",
+            "Q-U06-024",
+            "Q-U06-022"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-02-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "总平面布局与平面布置检查",
+          "title": "总平面布局",
+          "chunks": [
+            "ZHS-2-02-01-01",
+            "ZHS-2-02-01-02"
+          ],
+          "printedFrom": 72,
+          "printedTo": 76,
+          "pageCount": 5,
+          "questions": [
+            "Q-U06-021"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-02-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "总平面布局与平面布置检查",
+          "title": "平面布置",
+          "chunks": [
+            "ZHS-2-02-02-01",
+            "ZHS-2-02-02-02",
+            "ZHS-2-02-02-03",
+            "ZHS-2-02-02-04"
+          ],
+          "printedFrom": 76,
+          "printedTo": 87,
+          "pageCount": 12,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-02-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "总平面布局与平面布置检查",
+          "title": "灭火救援设施",
+          "chunks": [
+            "ZHS-2-02-03-01",
+            "ZHS-2-02-03-02",
+            "ZHS-2-02-03-03"
+          ],
+          "printedFrom": 88,
+          "printedTo": 94,
+          "pageCount": 7,
+          "questions": [
+            "Q-U06-020",
+            "Q-U06-009"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U07",
+      "title": "防火防烟分区与分隔",
+      "sections": [
+        {
+          "row": "SWS-2-05-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "防火防烟分区与分隔",
+          "title": "防火分区",
+          "chunks": [
+            "SWS-2-05-01-01",
+            "SWS-2-05-01-02",
+            "SWS-2-05-01-03",
+            "SWS-2-05-01-04"
+          ],
+          "printedFrom": 115,
+          "printedTo": 121,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-05-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "防火防烟分区与分隔",
+          "title": "防火分隔措施",
+          "chunks": [
+            "SWS-2-05-02-01",
+            "SWS-2-05-02-02",
+            "SWS-2-05-02-03"
+          ],
+          "printedFrom": 121,
+          "printedTo": 128,
+          "pageCount": 8,
+          "questions": [
+            "Q-U07-033",
+            "Q-U07-007",
+            "Q-U07-003",
+            "Q-U07-018"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-05-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "防火防烟分区与分隔",
+          "title": "防火分隔构件（设施）",
+          "chunks": [
+            "SWS-2-05-03-01",
+            "SWS-2-05-03-02",
+            "SWS-2-05-03-03"
+          ],
+          "printedFrom": 128,
+          "printedTo": 132,
+          "pageCount": 5,
+          "questions": [
+            "Q-U07-009"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-05-04",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "防火防烟分区与分隔",
+          "title": "防烟分区及分隔措施",
+          "chunks": [
+            "SWS-2-05-04-01"
+          ],
+          "printedFrom": 133,
+          "printedTo": 134,
+          "pageCount": 2,
+          "questions": [
+            "Q-U07-026"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-03-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "防火防烟分区及防火封堵检查",
+          "title": "防火分区",
+          "chunks": [
+            "ZHS-2-03-01-01",
+            "ZHS-2-03-01-02"
+          ],
+          "printedFrom": 98,
+          "printedTo": 102,
+          "pageCount": 5,
+          "questions": [
+            "Q-U07-023"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-03-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "防火防烟分区及防火封堵检查",
+          "title": "防烟分区",
+          "chunks": [
+            "ZHS-2-03-02-01"
+          ],
+          "printedFrom": 102,
+          "printedTo": 104,
+          "pageCount": 3,
+          "questions": [
+            "Q-U07-010",
+            "Q-U07-017",
+            "Q-U07-001",
+            "Q-U07-032"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-03-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "防火防烟分区及防火封堵检查",
+          "title": "防火分隔设施",
+          "chunks": [
+            "ZHS-2-03-03-01",
+            "ZHS-2-03-03-02",
+            "ZHS-2-03-03-03"
+          ],
+          "printedFrom": 104,
+          "printedTo": 110,
+          "pageCount": 7,
+          "questions": [
+            "Q-U07-028",
+            "Q-U07-030",
+            "Q-U07-006"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-03-04",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "防火防烟分区及防火封堵检查",
+          "title": "建筑防火封堵",
+          "chunks": [
+            "ZHS-2-03-04-01",
+            "ZHS-2-03-04-02"
+          ],
+          "printedFrom": 111,
+          "printedTo": 116,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-14-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "防火卷帘、防火门、防火窗",
+          "title": "分类与构成",
+          "chunks": [
+            "ZHX-3-14-01-01",
+            "ZHX-3-14-01-02",
+            "ZHX-3-14-01-03"
+          ],
+          "printedFrom": 537,
+          "printedTo": 543,
+          "pageCount": 7,
+          "questions": [
+            "Q-U07-012"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-14-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "防火卷帘、防火门、防火窗",
+          "title": "设施检查、检测",
+          "chunks": [
+            "ZHX-3-14-02-01",
+            "ZHX-3-14-02-02",
+            "ZHX-3-14-02-03"
+          ],
+          "printedFrom": 543,
+          "printedTo": 556,
+          "pageCount": 14,
+          "questions": [
+            "Q-U07-029",
+            "Q-U07-021",
+            "Q-U07-011",
+            "Q-U07-031",
+            "Q-U07-019",
+            "Q-U07-004"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-14-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "防火卷帘、防火门、防火窗",
+          "title": "维护管理",
+          "chunks": [
+            "ZHX-3-14-03-01"
+          ],
+          "printedFrom": 556,
+          "printedTo": 561,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U08",
+      "title": "安全疏散和避难",
+      "sections": [
+        {
+          "row": "SWS-2-06-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "安全疏散和避难",
+          "title": "安全疏散基本参数",
+          "chunks": [
+            "SWS-2-06-01-01",
+            "SWS-2-06-01-02",
+            "SWS-2-06-01-03",
+            "SWS-2-06-01-04"
+          ],
+          "printedFrom": 137,
+          "printedTo": 148,
+          "pageCount": 12,
+          "questions": [
+            "Q-U08-002",
+            "Q-U08-022",
+            "Q-U08-043",
+            "Q-U08-021",
+            "Q-U08-044"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-06-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "安全疏散和避难",
+          "title": "安全出口与疏散门",
+          "chunks": [
+            "SWS-2-06-02-01",
+            "SWS-2-06-02-02"
+          ],
+          "printedFrom": 148,
+          "printedTo": 153,
+          "pageCount": 6,
+          "questions": [
+            "Q-U08-004",
+            "Q-U08-040",
+            "Q-U08-023"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-06-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "安全疏散和避难",
+          "title": "疏散走道与避难走道",
+          "chunks": [
+            "SWS-2-06-03-01"
+          ],
+          "printedFrom": 153,
+          "printedTo": 155,
+          "pageCount": 3,
+          "questions": [
+            "Q-U08-010",
+            "Q-U08-024"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-06-04",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "安全疏散和避难",
+          "title": "疏散楼梯与疏散楼梯间",
+          "chunks": [
+            "SWS-2-06-04-01",
+            "SWS-2-06-04-02",
+            "SWS-2-06-04-03"
+          ],
+          "printedFrom": 155,
+          "printedTo": 162,
+          "pageCount": 8,
+          "questions": [
+            "Q-U08-006"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-06-05",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "安全疏散和避难",
+          "title": "避难层（间）",
+          "chunks": [
+            "SWS-2-06-05-01"
+          ],
+          "printedFrom": 162,
+          "printedTo": 165,
+          "pageCount": 4,
+          "questions": [
+            "Q-U08-007",
+            "Q-U08-008",
+            "Q-U08-019",
+            "Q-U08-029"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-04-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "安全疏散及避难设施检查",
+          "title": "安全出口形式",
+          "chunks": [
+            "ZHS-2-04-01-01",
+            "ZHS-2-04-01-02"
+          ],
+          "printedFrom": 119,
+          "printedTo": 124,
+          "pageCount": 6,
+          "questions": [
+            "Q-U08-032",
+            "Q-U08-005",
+            "Q-U08-045",
+            "Q-U08-034",
+            "Q-U08-030"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-04-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "安全疏散及避难设施检查",
+          "title": "安全出口数量及宽度",
+          "chunks": [
+            "ZHS-2-04-02-01",
+            "ZHS-2-04-02-02"
+          ],
+          "printedFrom": 124,
+          "printedTo": 128,
+          "pageCount": 5,
+          "questions": [
+            "Q-U08-039",
+            "Q-U08-009",
+            "Q-U08-003"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-04-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "安全疏散及避难设施检查",
+          "title": "疏散走道及疏散距离",
+          "chunks": [
+            "ZHS-2-04-03-01"
+          ],
+          "printedFrom": 128,
+          "printedTo": 130,
+          "pageCount": 3,
+          "questions": [
+            "Q-U08-036"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-04-04",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "安全疏散及避难设施检查",
+          "title": "避难设施",
+          "chunks": [
+            "ZHS-2-04-04-01",
+            "ZHS-2-04-04-02"
+          ],
+          "printedFrom": 130,
+          "printedTo": 135,
+          "pageCount": 6,
+          "questions": [
+            "Q-U08-035",
+            "Q-U08-046",
+            "Q-U08-028",
+            "Q-U08-041"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U09",
+      "title": "建筑防爆与易燃易爆场所",
+      "sections": [
+        {
+          "row": "SWS-2-08-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑防爆",
+          "title": "爆炸危险性厂房、库房的布置",
+          "chunks": [
+            "SWS-2-08-02-01",
+            "SWS-2-08-02-02"
+          ],
+          "printedFrom": 189,
+          "printedTo": 194,
+          "pageCount": 6,
+          "questions": [
+            "Q-U09-018",
+            "Q-U09-009",
+            "Q-U09-014"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-08-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑防爆",
+          "title": "爆炸危险性建筑的构造防爆",
+          "chunks": [
+            "SWS-2-08-03-01"
+          ],
+          "printedFrom": 194,
+          "printedTo": 197,
+          "pageCount": 4,
+          "questions": [
+            "Q-U09-019",
+            "Q-U09-012"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-08-04",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑防爆",
+          "title": "爆炸危险环境电气防爆",
+          "chunks": [
+            "SWS-2-08-04-01",
+            "SWS-2-08-04-02"
+          ],
+          "printedFrom": 198,
+          "printedTo": 201,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-09-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑设备防火防爆",
+          "title": "采暖系统防火防爆",
+          "chunks": [
+            "SWS-2-09-01-01"
+          ],
+          "printedFrom": 204,
+          "printedTo": 206,
+          "pageCount": 3,
+          "questions": [
+            "Q-U09-007"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-09-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑设备防火防爆",
+          "title": "通风与空调系统防火防爆",
+          "chunks": [
+            "SWS-2-09-02-01",
+            "SWS-2-09-02-02"
+          ],
+          "printedFrom": 206,
+          "printedTo": 210,
+          "pageCount": 5,
+          "questions": [
+            "Q-U09-013",
+            "Q-U09-024",
+            "Q-U09-022"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-09-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑设备防火防爆",
+          "title": "燃油、燃气设施防火防爆",
+          "chunks": [
+            "SWS-2-09-03-01"
+          ],
+          "printedFrom": 210,
+          "printedTo": 213,
+          "pageCount": 4,
+          "questions": [
+            "Q-U09-020"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-09-04",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑设备防火防爆",
+          "title": "锅炉房、厨房防火防爆",
+          "chunks": [
+            "SWS-2-09-04-01",
+            "SWS-2-09-04-02"
+          ],
+          "printedFrom": 213,
+          "printedTo": 216,
+          "pageCount": 4,
+          "questions": [
+            "Q-U09-001",
+            "Q-U01-035"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-09-05",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑设备防火防爆",
+          "title": "电力变压器防火防爆",
+          "chunks": [
+            "SWS-2-09-05-01"
+          ],
+          "printedFrom": 216,
+          "printedTo": 217,
+          "pageCount": 2,
+          "questions": [
+            "Q-U09-021"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-05-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "易燃易爆场所和燃气使用场所检查",
+          "title": "建筑防爆",
+          "chunks": [
+            "ZHS-2-05-01-01",
+            "ZHS-2-05-01-02"
+          ],
+          "printedFrom": 139,
+          "printedTo": 145,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-05-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "易燃易爆场所和燃气使用场所检查",
+          "title": "电气防爆",
+          "chunks": [
+            "ZHS-2-05-02-01"
+          ],
+          "printedFrom": 145,
+          "printedTo": 148,
+          "pageCount": 4,
+          "questions": [
+            "Q-U09-003",
+            "Q-U09-023"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-05-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "易燃易爆场所和燃气使用场所检查",
+          "title": "设施防爆",
+          "chunks": [
+            "ZHS-2-05-03-01"
+          ],
+          "printedFrom": 148,
+          "printedTo": 150,
+          "pageCount": 3,
+          "questions": [
+            "Q-U09-005",
+            "Q-U09-011"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U10",
+      "title": "装修与外墙保温",
+      "sections": [
+        {
+          "row": "SWS-2-10-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑装修、外墙保温材料防火",
+          "title": "装修材料的分类与分级",
+          "chunks": [
+            "SWS-2-10-01-01",
+            "SWS-2-10-01-02"
+          ],
+          "printedFrom": 220,
+          "printedTo": 226,
+          "pageCount": 7,
+          "questions": [
+            "Q-U10-019",
+            "Q-U10-022",
+            "Q-U10-025",
+            "Q-U10-003"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-10-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑装修、外墙保温材料防火",
+          "title": "建筑装修的防火要求",
+          "chunks": [
+            "SWS-2-10-02-01",
+            "SWS-2-10-02-02",
+            "SWS-2-10-02-03",
+            "SWS-2-10-02-04",
+            "SWS-2-10-02-05"
+          ],
+          "printedFrom": 226,
+          "printedTo": 238,
+          "pageCount": 13,
+          "questions": [
+            "Q-U10-013",
+            "Q-U10-015",
+            "Q-U10-020",
+            "Q-U10-014",
+            "Q-U10-007",
+            "Q-U10-012",
+            "Q-U10-016",
+            "Q-U10-009",
+            "Q-U01-036",
+            "Q-U10-001",
+            "Q-U10-018",
+            "Q-U10-024"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-10-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "建筑装修、外墙保温材料防火",
+          "title": "建筑外保温系统防火",
+          "chunks": [
+            "SWS-2-10-03-01",
+            "SWS-2-10-03-02",
+            "SWS-2-10-03-03"
+          ],
+          "printedFrom": 238,
+          "printedTo": 242,
+          "pageCount": 5,
+          "questions": [
+            "Q-U10-002",
+            "Q-U10-017",
+            "Q-U10-008",
+            "Q-U10-023"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-06-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "建筑装修和建筑保温系统检查",
+          "title": "建筑内部装修",
+          "chunks": [
+            "ZHS-2-06-01-01"
+          ],
+          "printedFrom": 154,
+          "printedTo": 157,
+          "pageCount": 4,
+          "questions": [
+            "Q-U10-011"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-06-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "建筑装修和建筑保温系统检查",
+          "title": "建筑保温系统",
+          "chunks": [
+            "ZHS-2-06-02-01"
+          ],
+          "printedFrom": 157,
+          "printedTo": 158,
+          "pageCount": 2,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-2-06-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "建筑装修和建筑保温系统检查",
+          "title": "建筑外墙的装饰",
+          "chunks": [
+            "ZHS-2-06-03-01"
+          ],
+          "printedFrom": 158,
+          "printedTo": 159,
+          "pageCount": 2,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U11",
+      "title": "灭火救援设施与力量",
+      "sections": [
+        {
+          "row": "SWS-2-11-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "灭火救援设施",
+          "title": "消防车道",
+          "chunks": [
+            "SWS-2-11-01-01"
+          ],
+          "printedFrom": 244,
+          "printedTo": 246,
+          "pageCount": 3,
+          "questions": [
+            "Q-U11-001",
+            "Q-U11-010",
+            "Q-U11-006"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-11-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "灭火救援设施",
+          "title": "消防车登高操作场地和救援窗口",
+          "chunks": [
+            "SWS-2-11-02-01"
+          ],
+          "printedFrom": 246,
+          "printedTo": 248,
+          "pageCount": 3,
+          "questions": [
+            "Q-U11-004",
+            "Q-U11-019",
+            "Q-U11-002",
+            "Q-U11-017"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-11-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "灭火救援设施",
+          "title": "消防电梯",
+          "chunks": [
+            "SWS-2-11-03-01"
+          ],
+          "printedFrom": 248,
+          "printedTo": 250,
+          "pageCount": 3,
+          "questions": [
+            "Q-U11-013",
+            "Q-U11-014",
+            "Q-U11-007",
+            "Q-U11-020",
+            "Q-U11-003"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-11-04",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "灭火救援设施",
+          "title": "直升机停机坪",
+          "chunks": [
+            "SWS-2-11-04-01"
+          ],
+          "printedFrom": 250,
+          "printedTo": 251,
+          "pageCount": 2,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-12-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "灭火救援力量",
+          "title": "城市消防站",
+          "chunks": [
+            "SWS-2-12-01-01",
+            "SWS-2-12-01-02",
+            "SWS-2-12-01-03",
+            "SWS-2-12-01-04"
+          ],
+          "printedFrom": 254,
+          "printedTo": 260,
+          "pageCount": 7,
+          "questions": [
+            "Q-U11-008"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-12-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "灭火救援力量",
+          "title": "专职消防队、乡镇消防队",
+          "chunks": [
+            "SWS-2-12-02-01",
+            "SWS-2-12-02-02"
+          ],
+          "printedFrom": 260,
+          "printedTo": 265,
+          "pageCount": 6,
+          "questions": [
+            "Q-U11-015"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-2-12-03",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "灭火救援力量",
+          "title": "微型消防站",
+          "chunks": [
+            "SWS-2-12-03-01",
+            "SWS-2-12-03-02"
+          ],
+          "printedFrom": 265,
+          "printedTo": 269,
+          "pageCount": 5,
+          "questions": [
+            "Q-U11-009",
+            "Q-U11-016"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U12",
+      "title": "消防法律法规与执业",
+      "sections": [
+        {
+          "row": "ZHS-1-01-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "消防法及相关法律法规",
+          "title": "中华人民共和国消防法",
+          "chunks": [
+            "ZHS-1-01-01-01",
+            "ZHS-1-01-01-02",
+            "ZHS-1-01-01-03",
+            "ZHS-1-01-01-04",
+            "ZHS-1-01-01-05",
+            "ZHS-1-01-01-06"
+          ],
+          "printedFrom": 1,
+          "printedTo": 14,
+          "pageCount": 14,
+          "questions": [
+            "Q-U12-023",
+            "Q-U12-010",
+            "Q-U12-001",
+            "Q-U12-011",
+            "Q-U12-012",
+            "Q-U12-018"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-1-01-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "消防法及相关法律法规",
+          "title": "相关法律",
+          "chunks": [
+            "ZHS-1-01-02-01",
+            "ZHS-1-01-02-02",
+            "ZHS-1-01-02-03",
+            "ZHS-1-01-02-04",
+            "ZHS-1-01-02-05",
+            "ZHS-1-01-02-06"
+          ],
+          "printedFrom": 14,
+          "printedTo": 27,
+          "pageCount": 14,
+          "questions": [
+            "Q-U12-025",
+            "Q-U12-019",
+            "Q-U12-002",
+            "Q-U12-015"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-1-01-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "消防法及相关法律法规",
+          "title": "部门规章",
+          "chunks": [
+            "ZHS-1-01-03-01",
+            "ZHS-1-01-03-02",
+            "ZHS-1-01-03-03",
+            "ZHS-1-01-03-04"
+          ],
+          "printedFrom": 28,
+          "printedTo": 35,
+          "pageCount": 8,
+          "questions": [
+            "Q-U12-022"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-1-01-04",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "消防法及相关法律法规",
+          "title": "规范性文件",
+          "chunks": [
+            "ZHS-1-01-04-01",
+            "ZHS-1-01-04-02",
+            "ZHS-1-01-04-03",
+            "ZHS-1-01-04-04",
+            "ZHS-1-01-04-05"
+          ],
+          "printedFrom": 35,
+          "printedTo": 44,
+          "pageCount": 10,
+          "questions": [
+            "Q-U12-013",
+            "Q-U12-021",
+            "Q-U01-027"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-1-02-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "注册消防工程师执业",
+          "title": "注册消防工程师职业道德",
+          "chunks": [
+            "ZHS-1-02-01-01",
+            "ZHS-1-02-01-02",
+            "ZHS-1-02-01-03"
+          ],
+          "printedFrom": 48,
+          "printedTo": 55,
+          "pageCount": 8,
+          "questions": [
+            "Q-U12-008",
+            "Q-U12-007",
+            "Q-U12-005"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-1-02-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "注册消防工程师执业",
+          "title": "注册消防工程师执业",
+          "chunks": [
+            "ZHS-1-02-02-01",
+            "ZHS-1-02-02-02"
+          ],
+          "printedFrom": 55,
+          "printedTo": 61,
+          "pageCount": 7,
+          "questions": [
+            "Q-U12-024",
+            "Q-U12-020",
+            "Q-U12-009",
+            "Q-U12-006"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U13",
+      "title": "防烟排烟系统",
+      "sections": [
+        {
+          "row": "SWX-3-11-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "建筑防烟排烟系统",
+          "title": "防烟排烟系统的分类、组成及工作原理",
+          "chunks": [
+            "SWX-3-11-01-01"
+          ],
+          "printedFrom": 539,
+          "printedTo": 542,
+          "pageCount": 4,
+          "questions": [
+            "Q-U13-031",
+            "Q-U13-030"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-11-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "建筑防烟排烟系统",
+          "title": "防烟排烟系统的设计及系统组件的设置",
+          "chunks": [
+            "SWX-3-11-02-01",
+            "SWX-3-11-02-02",
+            "SWX-3-11-02-03",
+            "SWX-3-11-02-04",
+            "SWX-3-11-02-05"
+          ],
+          "printedFrom": 542,
+          "printedTo": 559,
+          "pageCount": 18,
+          "questions": [
+            "Q-U13-003",
+            "Q-U13-032",
+            "Q-U13-013",
+            "Q-U13-015",
+            "Q-U13-018",
+            "Q-U13-027",
+            "Q-U13-004",
+            "Q-U13-012",
+            "Q-U13-014",
+            "Q-U13-019",
+            "Q-U13-001",
+            "Q-U13-011",
+            "Q-U13-035",
+            "Q-U13-025"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-10-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "防烟排烟系统",
+          "title": "系统分类与构成",
+          "chunks": [
+            "ZHX-3-10-01-01",
+            "ZHX-3-10-01-02"
+          ],
+          "printedFrom": 387,
+          "printedTo": 391,
+          "pageCount": 5,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-10-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "防烟排烟系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHX-3-10-02-01",
+            "ZHX-3-10-02-02",
+            "ZHX-3-10-02-03"
+          ],
+          "printedFrom": 392,
+          "printedTo": 405,
+          "pageCount": 14,
+          "questions": [
+            "Q-U13-024",
+            "Q-U13-016",
+            "Q-U13-009",
+            "Q-U13-028",
+            "Q-U13-021"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-3-10-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "防烟排烟系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHX-3-10-03-01"
+          ],
+          "printedFrom": 405,
+          "printedTo": 407,
+          "pageCount": 3,
+          "questions": [
+            "Q-U13-034",
+            "Q-U13-022",
+            "Q-U13-036"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C24",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例24 防烟和排烟设施检测与验收案例分析",
+          "chunks": [
+            "AL-C24-01",
+            "AL-C24-02",
+            "AL-C24-03"
+          ],
+          "printedFrom": 141,
+          "printedTo": 147,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C32",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例32 防烟和排烟设施检查与维护保养案例分析",
+          "chunks": [
+            "AL-C32-01"
+          ],
+          "printedFrom": 188,
+          "printedTo": 193,
+          "pageCount": 6,
+          "questions": [
+            "Q-U13-008"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U14",
+      "title": "消防给水及消火栓",
+      "sections": [
+        {
+          "row": "SWS-3-01-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "概述",
+          "title": "建筑消防设施的作用及分类",
+          "chunks": [
+            "SWS-3-01-01-01"
+          ],
+          "printedFrom": 270,
+          "printedTo": 273,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-3-01-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "概述",
+          "title": "建筑消防设施的设置与管理",
+          "chunks": [
+            "SWS-3-01-02-01"
+          ],
+          "printedFrom": 273,
+          "printedTo": 275,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-3-02-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "消防给水及消火栓系统",
+          "title": "系统的分类、组成及工作原理",
+          "chunks": [
+            "SWS-3-02-01-01",
+            "SWS-3-02-01-02",
+            "SWS-3-02-01-03"
+          ],
+          "printedFrom": 277,
+          "printedTo": 289,
+          "pageCount": 13,
+          "questions": [
+            "Q-U14-054",
+            "Q-U14-059"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-3-02-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "消防给水及消火栓系统",
+          "title": "系统设计及系统组件的设置",
+          "chunks": [
+            "SWS-3-02-02-01",
+            "SWS-3-02-02-02",
+            "SWS-3-02-02-03",
+            "SWS-3-02-02-04",
+            "SWS-3-02-02-05",
+            "SWS-3-02-02-06",
+            "SWS-3-02-02-07"
+          ],
+          "printedFrom": 290,
+          "printedTo": 324,
+          "pageCount": 35,
+          "questions": [
+            "Q-U14-058",
+            "Q-U14-041",
+            "Q-U14-067",
+            "Q-U14-020",
+            "Q-U14-039",
+            "Q-U14-064",
+            "Q-U14-060",
+            "Q-U14-019",
+            "Q-U14-052",
+            "Q-U14-031",
+            "Q-U14-017",
+            "Q-U14-005",
+            "Q-U14-006",
+            "Q-U14-050",
+            "Q-U14-038",
+            "Q-U14-055",
+            "Q-U14-057",
+            "Q-U14-001",
+            "Q-U14-046",
+            "Q-U14-053",
+            "Q-U14-040",
+            "Q-U14-018",
+            "Q-U14-045",
+            "Q-U14-051",
+            "Q-U14-003"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-01-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "通用要求",
+          "title": "消防设施检查、检测",
+          "chunks": [
+            "ZHS-3-01-01-01",
+            "ZHS-3-01-01-02"
+          ],
+          "printedFrom": 163,
+          "printedTo": 168,
+          "pageCount": 6,
+          "questions": [
+            "Q-U14-008",
+            "Q-U14-037",
+            "Q-U14-065"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-01-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "通用要求",
+          "title": "消防设施维护管理",
+          "chunks": [
+            "ZHS-3-01-02-01",
+            "ZHS-3-01-02-02"
+          ],
+          "printedFrom": 168,
+          "printedTo": 171,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-01-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "通用要求",
+          "title": "消防控制室管理",
+          "chunks": [
+            "ZHS-3-01-03-01"
+          ],
+          "printedFrom": 172,
+          "printedTo": 175,
+          "pageCount": 4,
+          "questions": [
+            "Q-U14-016"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-02-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "消防给水及消火栓系统",
+          "title": "系统分类与构成",
+          "chunks": [
+            "ZHS-3-02-01-01",
+            "ZHS-3-02-01-02",
+            "ZHS-3-02-01-03"
+          ],
+          "printedFrom": 177,
+          "printedTo": 185,
+          "pageCount": 9,
+          "questions": [
+            "Q-U14-061"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-02-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "消防给水及消火栓系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHS-3-02-02-01",
+            "ZHS-3-02-02-02",
+            "ZHS-3-02-02-03",
+            "ZHS-3-02-02-04",
+            "ZHS-3-02-02-05",
+            "ZHS-3-02-02-06",
+            "ZHS-3-02-02-07"
+          ],
+          "printedFrom": 186,
+          "printedTo": 221,
+          "pageCount": 36,
+          "questions": [
+            "Q-U14-044",
+            "Q-U14-034",
+            "Q-U14-015",
+            "Q-U14-066",
+            "Q-U14-024",
+            "Q-U14-028",
+            "Q-U14-007",
+            "Q-U14-013",
+            "Q-U14-026",
+            "Q-U14-033"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-02-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "消防给水及消火栓系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHS-3-02-03-01",
+            "ZHS-3-02-03-02"
+          ],
+          "printedFrom": 222,
+          "printedTo": 226,
+          "pageCount": 5,
+          "questions": [
+            "Q-U14-025",
+            "Q-U14-032",
+            "Q-U14-011",
+            "Q-U14-009",
+            "Q-U14-047",
+            "Q-U14-062"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C20",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例20 消火栓系统检测与验收案例分析",
+          "chunks": [
+            "AL-C20-01",
+            "AL-C20-02"
+          ],
+          "printedFrom": 114,
+          "printedTo": 118,
+          "pageCount": 5,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C28",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例28 消火栓系统维护管理案例分析",
+          "chunks": [
+            "AL-C28-01",
+            "AL-C28-02",
+            "AL-C28-03"
+          ],
+          "printedFrom": 166,
+          "printedTo": 171,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U15",
+      "title": "自动喷水灭火系统",
+      "sections": [
+        {
+          "row": "SWS-3-03-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "自动喷水灭火系统",
+          "title": "系统的分类、组成及工作原理",
+          "chunks": [
+            "SWS-3-03-01-01",
+            "SWS-3-03-01-02",
+            "SWS-3-03-01-03"
+          ],
+          "printedFrom": 326,
+          "printedTo": 347,
+          "pageCount": 22,
+          "questions": [
+            "Q-U15-053",
+            "Q-U15-057",
+            "Q-U15-012",
+            "Q-U15-020",
+            "Q-U15-023",
+            "Q-U15-052",
+            "Q-U15-030",
+            "Q-U15-037",
+            "Q-U15-001",
+            "Q-U15-042",
+            "Q-U15-044",
+            "Q-U15-061",
+            "Q-U15-064",
+            "Q-U15-024"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-3-03-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "自动喷水灭火系统",
+          "title": "系统设计及主要组件的设置",
+          "chunks": [
+            "SWS-3-03-02-01",
+            "SWS-3-03-02-02",
+            "SWS-3-03-02-03",
+            "SWS-3-03-02-04",
+            "SWS-3-03-02-05",
+            "SWS-3-03-02-06"
+          ],
+          "printedFrom": 347,
+          "printedTo": 371,
+          "pageCount": 25,
+          "questions": [
+            "Q-U15-026",
+            "Q-U15-060",
+            "Q-U15-040",
+            "Q-U15-056",
+            "Q-U15-041",
+            "Q-U15-021",
+            "Q-U15-055",
+            "Q-U15-002",
+            "Q-U15-016",
+            "Q-U15-038",
+            "Q-U15-008",
+            "Q-U15-034",
+            "Q-U15-004",
+            "Q-U15-015",
+            "Q-U15-054",
+            "Q-U15-019",
+            "Q-U15-058",
+            "Q-U15-003",
+            "Q-U15-039",
+            "Q-U15-031",
+            "Q-U15-043",
+            "Q-U15-006",
+            "Q-U15-007",
+            "Q-U15-011",
+            "Q-U15-059"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-03-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "自动喷水灭火系统",
+          "title": "系统构成",
+          "chunks": [
+            "ZHS-3-03-01-01"
+          ],
+          "printedFrom": 229,
+          "printedTo": 233,
+          "pageCount": 5,
+          "questions": [
+            "Q-U15-047"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-03-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "自动喷水灭火系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHS-3-03-02-01",
+            "ZHS-3-03-02-02",
+            "ZHS-3-03-02-03"
+          ],
+          "printedFrom": 233,
+          "printedTo": 247,
+          "pageCount": 15,
+          "questions": [
+            "Q-U15-033",
+            "Q-U15-050",
+            "Q-U15-066",
+            "Q-U15-062"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-03-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "自动喷水灭火系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHS-3-03-03-01",
+            "ZHS-3-03-03-02",
+            "ZHS-3-03-03-03"
+          ],
+          "printedFrom": 247,
+          "printedTo": 256,
+          "pageCount": 10,
+          "questions": [
+            "Q-U15-028",
+            "Q-U15-048",
+            "Q-U15-013"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C21",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例21 自动喷水灭火系统检测与验收案例分析",
+          "chunks": [
+            "AL-C21-01",
+            "AL-C21-02"
+          ],
+          "printedFrom": 118,
+          "printedTo": 126,
+          "pageCount": 9,
+          "questions": [
+            "Q-U15-063",
+            "Q-U15-065",
+            "Q-U15-049"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C29",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例29 自动喷水灭火系统检查与维护保养案例分析",
+          "chunks": [
+            "AL-C29-01",
+            "AL-C29-02",
+            "AL-C29-03"
+          ],
+          "printedFrom": 172,
+          "printedTo": 176,
+          "pageCount": 5,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U16",
+      "title": "水喷雾、细水雾与射流灭火",
+      "sections": [
+        {
+          "row": "SWS-3-04-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "水喷雾灭火系统",
+          "title": "系统的分类、组成及工作原理",
+          "chunks": [
+            "SWS-3-04-01-01",
+            "SWS-3-04-01-02"
+          ],
+          "printedFrom": 373,
+          "printedTo": 378,
+          "pageCount": 6,
+          "questions": [
+            "Q-U16-014",
+            "Q-U16-008",
+            "Q-U16-009"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-3-04-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "水喷雾灭火系统",
+          "title": "系统设计及主要组件的设置",
+          "chunks": [
+            "SWS-3-04-02-01",
+            "SWS-3-04-02-02"
+          ],
+          "printedFrom": 379,
+          "printedTo": 384,
+          "pageCount": 6,
+          "questions": [
+            "Q-U16-002",
+            "Q-U16-019",
+            "Q-U16-010",
+            "Q-U16-011",
+            "Q-U16-006",
+            "Q-U16-027",
+            "Q-U16-020",
+            "Q-U16-001",
+            "Q-U16-003"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-3-05-01",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "细水雾灭火系统",
+          "title": "系统的分类、组成及工作原理",
+          "chunks": [
+            "SWS-3-05-01-01",
+            "SWS-3-05-01-02"
+          ],
+          "printedFrom": 386,
+          "printedTo": 394,
+          "pageCount": 9,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWS-3-05-02",
+          "book": "SWS",
+          "subject": "实务",
+          "chapterTitle": "细水雾灭火系统",
+          "title": "系统设计及主要组件的设置",
+          "chunks": [
+            "SWS-3-05-02-01",
+            "SWS-3-05-02-02"
+          ],
+          "printedFrom": 394,
+          "printedTo": 402,
+          "pageCount": 9,
+          "questions": [
+            "Q-U16-015",
+            "Q-U16-007"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-06-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "自动跟踪定位射流灭火系统",
+          "title": "系统的分类、组成及工作原理",
+          "chunks": [
+            "SWX-3-06-01-01",
+            "SWX-3-06-01-02"
+          ],
+          "printedFrom": 405,
+          "printedTo": 413,
+          "pageCount": 9,
+          "questions": [
+            "Q-U16-018",
+            "Q-U16-022"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-06-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "自动跟踪定位射流灭火系统",
+          "title": "系统设计及主要组件的设置",
+          "chunks": [
+            "SWX-3-06-02-01",
+            "SWX-3-06-02-02"
+          ],
+          "printedFrom": 413,
+          "printedTo": 419,
+          "pageCount": 7,
+          "questions": [
+            "Q-U16-016",
+            "Q-U16-017",
+            "Q-U16-025"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-04-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "水喷雾灭火系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHS-3-04-02-01",
+            "ZHS-3-04-02-02"
+          ],
+          "printedFrom": 260,
+          "printedTo": 266,
+          "pageCount": 7,
+          "questions": [
+            "Q-U16-013",
+            "Q-U16-005"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-04-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "水喷雾灭火系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHS-3-04-03-01"
+          ],
+          "printedFrom": 266,
+          "printedTo": 268,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-05-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "细水雾灭火系统",
+          "title": "系统分类与构成",
+          "chunks": [
+            "ZHS-3-05-01-01"
+          ],
+          "printedFrom": 271,
+          "printedTo": 274,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-05-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "细水雾灭火系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHS-3-05-02-01",
+            "ZHS-3-05-02-02",
+            "ZHS-3-05-02-03"
+          ],
+          "printedFrom": 274,
+          "printedTo": 281,
+          "pageCount": 8,
+          "questions": [
+            "Q-U16-004",
+            "Q-U16-026",
+            "Q-U16-012"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-05-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "细水雾灭火系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHS-3-05-03-01",
+            "ZHS-3-05-03-02",
+            "ZHS-3-05-03-03"
+          ],
+          "printedFrom": 282,
+          "printedTo": 288,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U17",
+      "title": "气体灭火系统",
+      "sections": [
+        {
+          "row": "SWX-3-07-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "气体灭火系统",
+          "title": "系统的分类、组成及工作原理",
+          "chunks": [
+            "SWX-3-07-01-01",
+            "SWX-3-07-01-02"
+          ],
+          "printedFrom": 422,
+          "printedTo": 435,
+          "pageCount": 14,
+          "questions": [
+            "Q-U17-010",
+            "Q-U17-011",
+            "Q-U17-012",
+            "Q-U17-023",
+            "Q-U17-022"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-07-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "气体灭火系统",
+          "title": "系统设计及主要组件的设置",
+          "chunks": [
+            "SWX-3-07-02-01",
+            "SWX-3-07-02-02",
+            "SWX-3-07-02-03",
+            "SWX-3-07-02-04"
+          ],
+          "printedFrom": 435,
+          "printedTo": 449,
+          "pageCount": 15,
+          "questions": [
+            "Q-U17-002",
+            "Q-U17-001",
+            "Q-U17-025",
+            "Q-U17-009",
+            "Q-U17-019",
+            "Q-U17-017"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-06-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "气体灭火系统",
+          "title": "系统构成",
+          "chunks": [
+            "ZHS-3-06-01-01"
+          ],
+          "printedFrom": 290,
+          "printedTo": 296,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-06-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "气体灭火系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHS-3-06-02-01",
+            "ZHS-3-06-02-02",
+            "ZHS-3-06-02-03"
+          ],
+          "printedFrom": 296,
+          "printedTo": 313,
+          "pageCount": 18,
+          "questions": [
+            "Q-U17-018",
+            "Q-U17-005",
+            "Q-U17-021",
+            "Q-U17-004",
+            "Q-U17-015",
+            "Q-U17-026"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-06-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "气体灭火系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHS-3-06-03-01",
+            "ZHS-3-06-03-02"
+          ],
+          "printedFrom": 313,
+          "printedTo": 316,
+          "pageCount": 4,
+          "questions": [
+            "Q-U17-020",
+            "Q-U17-006",
+            "Q-U17-013",
+            "Q-U17-027"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C22",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例22 气体灭火系统检测与验收案例分析",
+          "chunks": [
+            "AL-C22-01",
+            "AL-C22-02"
+          ],
+          "printedFrom": 126,
+          "printedTo": 132,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C30",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例30 气体灭火系统检查与维护保养案例分析",
+          "chunks": [
+            "AL-C30-01",
+            "AL-C30-02",
+            "AL-C30-03"
+          ],
+          "printedFrom": 176,
+          "printedTo": 182,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U18",
+      "title": "泡沫与干粉灭火系统",
+      "sections": [
+        {
+          "row": "SWX-3-08-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "泡沫灭火系统",
+          "title": "系统的分类、组成及工作原理",
+          "chunks": [
+            "SWX-3-08-01-01",
+            "SWX-3-08-01-02"
+          ],
+          "printedFrom": 451,
+          "printedTo": 455,
+          "pageCount": 5,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-08-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "泡沫灭火系统",
+          "title": "系统设计及主要组件的设置",
+          "chunks": [
+            "SWX-3-08-02-01",
+            "SWX-3-08-02-02",
+            "SWX-3-08-02-03"
+          ],
+          "printedFrom": 456,
+          "printedTo": 469,
+          "pageCount": 14,
+          "questions": [
+            "Q-U18-001",
+            "Q-U18-023"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-09-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "干粉灭火系统",
+          "title": "系统的分类、组成及工作原理",
+          "chunks": [
+            "SWX-3-09-01-01",
+            "SWX-3-09-01-02",
+            "SWX-3-09-01-03"
+          ],
+          "printedFrom": 471,
+          "printedTo": 481,
+          "pageCount": 11,
+          "questions": [
+            "Q-U18-022"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-09-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "干粉灭火系统",
+          "title": "系统设计及主要组件的设置",
+          "chunks": [
+            "SWX-3-09-02-01",
+            "SWX-3-09-02-02",
+            "SWX-3-09-02-03"
+          ],
+          "printedFrom": 482,
+          "printedTo": 489,
+          "pageCount": 8,
+          "questions": [
+            "Q-U18-016",
+            "Q-U18-027",
+            "Q-U18-002"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-07-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "泡沫灭火系统",
+          "title": "系统分类与构成",
+          "chunks": [
+            "ZHS-3-07-01-01",
+            "ZHS-3-07-01-02"
+          ],
+          "printedFrom": 319,
+          "printedTo": 326,
+          "pageCount": 8,
+          "questions": [
+            "Q-U18-012"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-07-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "泡沫灭火系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHS-3-07-02-01",
+            "ZHS-3-07-02-02",
+            "ZHS-3-07-02-03",
+            "ZHS-3-07-02-04"
+          ],
+          "printedFrom": 326,
+          "printedTo": 344,
+          "pageCount": 19,
+          "questions": [
+            "Q-U18-026",
+            "Q-U18-014",
+            "Q-U18-019",
+            "Q-U18-007"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-07-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "泡沫灭火系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHS-3-07-03-01"
+          ],
+          "printedFrom": 344,
+          "printedTo": 347,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-08-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "干粉灭火系统",
+          "title": "系统分类与构成",
+          "chunks": [
+            "ZHS-3-08-01-01"
+          ],
+          "printedFrom": 349,
+          "printedTo": 351,
+          "pageCount": 3,
+          "questions": [
+            "Q-U18-006"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-08-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "干粉灭火系统",
+          "title": "系统检查、检测",
+          "chunks": [
+            "ZHS-3-08-02-01",
+            "ZHS-3-08-02-02",
+            "ZHS-3-08-02-03"
+          ],
+          "printedFrom": 351,
+          "printedTo": 359,
+          "pageCount": 9,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-08-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "干粉灭火系统",
+          "title": "系统维护管理",
+          "chunks": [
+            "ZHS-3-08-03-01",
+            "ZHS-3-08-03-02"
+          ],
+          "printedFrom": 359,
+          "printedTo": 363,
+          "pageCount": 5,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C23",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例23 泡沫灭火系统检测与验收案例分析",
+          "chunks": [
+            "AL-C23-01",
+            "AL-C23-02"
+          ],
+          "printedFrom": 132,
+          "printedTo": 141,
+          "pageCount": 10,
+          "questions": [
+            "Q-U18-020"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C31",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例31 泡沫灭火系统检查与维护管理案例分析",
+          "chunks": [
+            "AL-C31-01"
+          ],
+          "printedFrom": 183,
+          "printedTo": 187,
+          "pageCount": 5,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U19",
+      "title": "灭火器",
+      "sections": [
+        {
+          "row": "SWX-3-13-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "灭火器",
+          "title": "灭火器的分类、构成及灭火机理",
+          "chunks": [
+            "SWX-3-13-01-01",
+            "SWX-3-13-01-02",
+            "SWX-3-13-01-03"
+          ],
+          "printedFrom": 580,
+          "printedTo": 588,
+          "pageCount": 9,
+          "questions": [
+            "Q-U19-005"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-3-13-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "灭火器",
+          "title": "灭火器的配置要求",
+          "chunks": [
+            "SWX-3-13-02-01",
+            "SWX-3-13-02-02"
+          ],
+          "printedFrom": 588,
+          "printedTo": 597,
+          "pageCount": 10,
+          "questions": [
+            "Q-U19-002",
+            "Q-U19-008",
+            "Q-U19-006",
+            "Q-U19-003",
+            "Q-U19-004",
+            "Q-U19-010",
+            "Q-U19-011",
+            "Q-U19-016",
+            "Q-U19-020"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-09-01",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "灭火器",
+          "title": "灭火器安装设置检查",
+          "chunks": [
+            "ZHS-3-09-01-01",
+            "ZHS-3-09-01-02",
+            "ZHS-3-09-01-03"
+          ],
+          "printedFrom": 365,
+          "printedTo": 371,
+          "pageCount": 7,
+          "questions": [
+            "Q-U19-017",
+            "Q-U19-023"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-09-02",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "灭火器",
+          "title": "灭火器验收检查",
+          "chunks": [
+            "ZHS-3-09-02-01"
+          ],
+          "printedFrom": 371,
+          "printedTo": 374,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHS-3-09-03",
+          "book": "ZHS",
+          "subject": "综合",
+          "chapterTitle": "灭火器",
+          "title": "维护管理",
+          "chunks": [
+            "ZHS-3-09-03-01",
+            "ZHS-3-09-03-02"
+          ],
+          "printedFrom": 374,
+          "printedTo": 383,
+          "pageCount": 10,
+          "questions": [
+            "Q-U19-007"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C27",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例27 灭火器的配置、验收和检查与维护案例分析",
+          "chunks": [
+            "AL-C27-01",
+            "AL-C27-02",
+            "AL-C27-03"
+          ],
+          "printedFrom": 155,
+          "printedTo": 166,
+          "pageCount": 12,
+          "questions": [
+            "Q-U19-012",
+            "Q-U19-018",
+            "Q-U19-019",
+            "Q-U19-022"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U20",
+      "title": "特殊建筑·常考",
+      "sections": [
+        {
+          "row": "SWX-4-01-00",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "概述",
+          "title": "（本章导言）",
+          "chunks": [
+            "SWX-4-01-00-01",
+            "SWX-4-01-00-02"
+          ],
+          "printedFrom": 607,
+          "printedTo": 609,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-02-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "石油化工防火",
+          "title": "石化企业的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-02-01-01",
+            "SWX-4-02-01-02"
+          ],
+          "printedFrom": 610,
+          "printedTo": 612,
+          "pageCount": 3,
+          "questions": [
+            "Q-U20-022"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-02-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "石油化工防火",
+          "title": "石油化工生产和储运的防火要求",
+          "chunks": [
+            "SWX-4-02-02-01",
+            "SWX-4-02-02-02",
+            "SWX-4-02-02-03",
+            "SWX-4-02-02-04",
+            "SWX-4-02-02-05",
+            "SWX-4-02-02-06"
+          ],
+          "printedFrom": 613,
+          "printedTo": 634,
+          "pageCount": 22,
+          "questions": [
+            "Q-U20-027",
+            "Q-U20-006",
+            "Q-U20-014",
+            "Q-U20-019",
+            "Q-U20-028"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-05-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "加油加气站防火",
+          "title": "加油加气站的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-05-01-01",
+            "SWX-4-05-01-02"
+          ],
+          "printedFrom": 659,
+          "printedTo": 665,
+          "pageCount": 7,
+          "questions": [
+            "Q-U20-017"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-05-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "加油加气站防火",
+          "title": "加油加气站的防火要求",
+          "chunks": [
+            "SWX-4-05-02-01",
+            "SWX-4-05-02-02",
+            "SWX-4-05-02-03",
+            "SWX-4-05-02-04",
+            "SWX-4-05-02-05"
+          ],
+          "printedFrom": 665,
+          "printedTo": 685,
+          "pageCount": 21,
+          "questions": [
+            "Q-U20-026"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-08-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "汽车库、修车库和停车场防火",
+          "title": "汽车库、修车库和停车场的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-08-01-01",
+            "SWX-4-08-01-02"
+          ],
+          "printedFrom": 716,
+          "printedTo": 719,
+          "pageCount": 4,
+          "questions": [
+            "Q-U20-021",
+            "Q-U20-024"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-08-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "汽车库、修车库和停车场防火",
+          "title": "汽车库、修车库和停车场的防火设计要求",
+          "chunks": [
+            "SWX-4-08-02-01",
+            "SWX-4-08-02-02",
+            "SWX-4-08-02-03"
+          ],
+          "printedFrom": 719,
+          "printedTo": 727,
+          "pageCount": 9,
+          "questions": [
+            "Q-U20-025",
+            "Q-U20-002",
+            "Q-U20-023",
+            "Q-U20-007",
+            "Q-U20-008",
+            "Q-U20-012"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U21",
+      "title": "特殊建筑·交通与设施",
+      "sections": [
+        {
+          "row": "SWX-4-03-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "城市轨道交通工程防火",
+          "title": "城市轨道交通工程的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-03-01-01"
+          ],
+          "printedFrom": 635,
+          "printedTo": 637,
+          "pageCount": 3,
+          "questions": [
+            "Q-U21-021"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-03-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "城市轨道交通工程防火",
+          "title": "城市轨道交通工程的防火要求",
+          "chunks": [
+            "SWX-4-03-02-01",
+            "SWX-4-03-02-02",
+            "SWX-4-03-02-03"
+          ],
+          "printedFrom": 637,
+          "printedTo": 646,
+          "pageCount": 10,
+          "questions": [
+            "Q-U21-002",
+            "Q-U21-003",
+            "Q-U21-015",
+            "Q-U21-010",
+            "Q-U21-020",
+            "Q-U21-012",
+            "Q-U21-024"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-04-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "城市交通隧道防火",
+          "title": "城市交通隧道的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-04-01-01",
+            "SWX-4-04-01-02"
+          ],
+          "printedFrom": 647,
+          "printedTo": 651,
+          "pageCount": 5,
+          "questions": [
+            "Q-U21-016",
+            "Q-U21-017"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-04-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "城市交通隧道防火",
+          "title": "城市交通隧道的防火要求",
+          "chunks": [
+            "SWX-4-04-02-01",
+            "SWX-4-04-02-02"
+          ],
+          "printedFrom": 651,
+          "printedTo": 658,
+          "pageCount": 8,
+          "questions": [
+            "Q-U21-007",
+            "Q-U21-006"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-06-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "火力发电厂和变电站防火",
+          "title": "火力发电厂和变电站的火灾危险性",
+          "chunks": [
+            "SWX-4-06-01-01",
+            "SWX-4-06-01-02"
+          ],
+          "printedFrom": 686,
+          "printedTo": 689,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-06-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "火力发电厂和变电站防火",
+          "title": "火力发电厂和变电站的防火要求",
+          "chunks": [
+            "SWX-4-06-02-01",
+            "SWX-4-06-02-02",
+            "SWX-4-06-02-03"
+          ],
+          "printedFrom": 689,
+          "printedTo": 704,
+          "pageCount": 16,
+          "questions": [
+            "Q-U21-001",
+            "Q-U21-008",
+            "Q-U21-009",
+            "Q-U21-004"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-09-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "洁净厂房防火",
+          "title": "洁净厂房的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-09-01-01"
+          ],
+          "printedFrom": 728,
+          "printedTo": 730,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-09-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "洁净厂房防火",
+          "title": "洁净厂房的防火要求",
+          "chunks": [
+            "SWX-4-09-02-01",
+            "SWX-4-09-02-02",
+            "SWX-4-09-02-03"
+          ],
+          "printedFrom": 730,
+          "printedTo": 737,
+          "pageCount": 8,
+          "questions": [
+            "Q-U21-018",
+            "Q-U21-022",
+            "Q-U21-011"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-10-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "数据中心防火",
+          "title": "数据中心的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-10-01-01"
+          ],
+          "printedFrom": 738,
+          "printedTo": 739,
+          "pageCount": 2,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-10-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "数据中心防火",
+          "title": "数据中心的防火要求",
+          "chunks": [
+            "SWX-4-10-02-01",
+            "SWX-4-10-02-02",
+            "SWX-4-10-02-03"
+          ],
+          "printedFrom": 739,
+          "printedTo": 745,
+          "pageCount": 7,
+          "questions": [
+            "Q-U21-025"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-13-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "城市综合管廊防火",
+          "title": "城市综合管廊的防火设计要求",
+          "chunks": [
+            "SWX-4-13-02-01",
+            "SWX-4-13-02-02"
+          ],
+          "printedFrom": 766,
+          "printedTo": 772,
+          "pageCount": 7,
+          "questions": [
+            "Q-U21-019"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U22",
+      "title": "特殊建筑·低频（压缩）",
+      "sections": [
+        {
+          "row": "SWX-4-07-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "飞机库防火",
+          "title": "飞机库的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-07-01-01"
+          ],
+          "printedFrom": 705,
+          "printedTo": 708,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-07-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "飞机库防火",
+          "title": "飞机库的防火要求",
+          "chunks": [
+            "SWX-4-07-02-01",
+            "SWX-4-07-02-02",
+            "SWX-4-07-02-03"
+          ],
+          "printedFrom": 708,
+          "printedTo": 715,
+          "pageCount": 8,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-11-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "古建筑防火",
+          "title": "我国古建筑的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-11-01-01"
+          ],
+          "printedFrom": 746,
+          "printedTo": 748,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-11-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "古建筑防火",
+          "title": "古建筑的防火设计要求",
+          "chunks": [
+            "SWX-4-11-02-01",
+            "SWX-4-11-02-02",
+            "SWX-4-11-02-03",
+            "SWX-4-11-02-04"
+          ],
+          "printedFrom": 748,
+          "printedTo": 754,
+          "pageCount": 7,
+          "questions": [
+            "Q-U22-005"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-12-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "人民防空工程防火",
+          "title": "人民防空工程的分类及火灾危险性",
+          "chunks": [
+            "SWX-4-12-01-01"
+          ],
+          "printedFrom": 755,
+          "printedTo": 757,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-4-12-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "人民防空工程防火",
+          "title": "人民防空工程的防火设计要求",
+          "chunks": [
+            "SWX-4-12-02-01",
+            "SWX-4-12-02-02",
+            "SWX-4-12-02-03"
+          ],
+          "printedFrom": 757,
+          "printedTo": 765,
+          "pageCount": 9,
+          "questions": [
+            "Q-U22-002",
+            "Q-U22-006",
+            "Q-U22-004",
+            "Q-U22-003"
+          ],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U23",
+      "title": "消防安全评估",
+      "sections": [
+        {
+          "row": "SWX-5-01-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "火灾风险识别",
+          "title": "火灾风险评估概念辨析",
+          "chunks": [
+            "SWX-5-01-01-01"
+          ],
+          "printedFrom": 773,
+          "printedTo": 775,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-5-01-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "火灾风险识别",
+          "title": "火灾风险来源",
+          "chunks": [
+            "SWX-5-01-02-01"
+          ],
+          "printedFrom": 775,
+          "printedTo": 777,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-5-01-03",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "火灾风险识别",
+          "title": "火灾风险源分析",
+          "chunks": [
+            "SWX-5-01-03-01",
+            "SWX-5-01-03-02",
+            "SWX-5-01-03-03",
+            "SWX-5-01-03-04"
+          ],
+          "printedFrom": 777,
+          "printedTo": 784,
+          "pageCount": 8,
+          "questions": [
+            "Q-U23-003",
+            "Q-U23-004"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-5-02-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "火灾风险评估方法",
+          "title": "火灾风险评估主要方法",
+          "chunks": [
+            "SWX-5-02-02-01",
+            "SWX-5-02-02-02",
+            "SWX-5-02-02-03"
+          ],
+          "printedFrom": 785,
+          "printedTo": 797,
+          "pageCount": 13,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-5-03-01",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "建筑性能化防火设计评估",
+          "title": "消防安全目标和火灾场景",
+          "chunks": [
+            "SWX-5-03-01-01"
+          ],
+          "printedFrom": 798,
+          "printedTo": 804,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "SWX-5-03-02",
+          "book": "SWX",
+          "subject": "实务",
+          "chapterTitle": "建筑性能化防火设计评估",
+          "title": "数值计算分析",
+          "chunks": [
+            "SWX-5-03-02-01",
+            "SWX-5-03-02-02",
+            "SWX-5-03-02-03",
+            "SWX-5-03-02-04"
+          ],
+          "printedFrom": 804,
+          "printedTo": 826,
+          "pageCount": 23,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-4-01-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "区域火灾风险评估",
+          "title": "评估方法",
+          "chunks": [
+            "ZHX-4-01-01-01",
+            "ZHX-4-01-01-02",
+            "ZHX-4-01-01-03",
+            "ZHX-4-01-01-04",
+            "ZHX-4-01-01-05"
+          ],
+          "printedFrom": 562,
+          "printedTo": 580,
+          "pageCount": 19,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-4-01-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "区域火灾风险评估",
+          "title": "区域火灾风险评估",
+          "chunks": [
+            "ZHX-4-01-02-01",
+            "ZHX-4-01-02-02",
+            "ZHX-4-01-02-03"
+          ],
+          "printedFrom": 580,
+          "printedTo": 600,
+          "pageCount": 21,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-4-02-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "建筑火灾风险评估",
+          "title": "评估方法",
+          "chunks": [
+            "ZHX-4-02-01-01",
+            "ZHX-4-02-01-02",
+            "ZHX-4-02-01-03"
+          ],
+          "printedFrom": 601,
+          "printedTo": 609,
+          "pageCount": 9,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-4-02-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "建筑火灾风险评估",
+          "title": "建筑火灾风险评估",
+          "chunks": [
+            "ZHX-4-02-02-01",
+            "ZHX-4-02-02-02",
+            "ZHX-4-02-02-03",
+            "ZHX-4-02-02-04"
+          ],
+          "printedFrom": 609,
+          "printedTo": 632,
+          "pageCount": 24,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-4-03-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "人员密集场所消防安全评估",
+          "title": "评估工作程序及步骤",
+          "chunks": [
+            "ZHX-4-03-01-01"
+          ],
+          "printedFrom": 633,
+          "printedTo": 638,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-4-03-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "人员密集场所消防安全评估",
+          "title": "人员密集场所消防安全评估",
+          "chunks": [
+            "ZHX-4-03-02-01",
+            "ZHX-4-03-02-02",
+            "ZHX-4-03-02-03",
+            "ZHX-4-03-02-04"
+          ],
+          "printedFrom": 638,
+          "printedTo": 648,
+          "pageCount": 11,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C35",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例35 文体展览活动场所消防安全评估案例分析",
+          "chunks": [
+            "AL-C35-01",
+            "AL-C35-02"
+          ],
+          "printedFrom": 203,
+          "printedTo": 209,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C36",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例36 超高层建筑消防安全评估案例分析",
+          "chunks": [
+            "AL-C36-01",
+            "AL-C36-02",
+            "AL-C36-03",
+            "AL-C36-04",
+            "AL-C36-05"
+          ],
+          "printedFrom": 210,
+          "printedTo": 222,
+          "pageCount": 13,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C37",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例37 大型商业综合体消防安全评估案例分析",
+          "chunks": [
+            "AL-C37-01",
+            "AL-C37-02",
+            "AL-C37-03"
+          ],
+          "printedFrom": 222,
+          "printedTo": 234,
+          "pageCount": 13,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C38",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例38 历史风貌街区火灾风险评估案例分析",
+          "chunks": [
+            "AL-C38-01",
+            "AL-C38-02"
+          ],
+          "printedFrom": 235,
+          "printedTo": 241,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C39",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例39 城市区域火灾风险评估案例分析",
+          "chunks": [
+            "AL-C39-01",
+            "AL-C39-02"
+          ],
+          "printedFrom": 241,
+          "printedTo": 248,
+          "pageCount": 8,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C40",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例40 化学工业园区火灾风险评估案例分析",
+          "chunks": [
+            "AL-C40-01"
+          ],
+          "printedFrom": 248,
+          "printedTo": 253,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    },
+    {
+      "id": "U24",
+      "title": "消防安全管理",
+      "sections": [
+        {
+          "row": "ZHX-5-01-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "消防安全管理概述",
+          "title": "消防安全管理的要素",
+          "chunks": [
+            "ZHX-5-01-03-01",
+            "ZHX-5-01-03-02",
+            "ZHX-5-01-03-03"
+          ],
+          "printedFrom": 651,
+          "printedTo": 659,
+          "pageCount": 9,
+          "questions": [
+            "Q-U24-090"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-02-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "社会单位消防安全管理",
+          "title": "消防安全组织和消防安全职责",
+          "chunks": [
+            "ZHX-5-02-01-01",
+            "ZHX-5-02-01-02"
+          ],
+          "printedFrom": 661,
+          "printedTo": 669,
+          "pageCount": 9,
+          "questions": [
+            "Q-U01-023",
+            "Q-U24-022",
+            "Q-U24-009",
+            "Q-U24-063",
+            "Q-U24-067"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-02-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "社会单位消防安全管理",
+          "title": "消防安全重点单位和消防安全重点部位",
+          "chunks": [
+            "ZHX-5-02-02-01",
+            "ZHX-5-02-02-02"
+          ],
+          "printedFrom": 669,
+          "printedTo": 672,
+          "pageCount": 4,
+          "questions": [
+            "Q-U24-029"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-02-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "社会单位消防安全管理",
+          "title": "消防安全制度",
+          "chunks": [
+            "ZHX-5-02-03-01",
+            "ZHX-5-02-03-02"
+          ],
+          "printedFrom": 673,
+          "printedTo": 677,
+          "pageCount": 5,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-02-04",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "社会单位消防安全管理",
+          "title": "单位及场所消防安全管理",
+          "chunks": [
+            "ZHX-5-02-04-01",
+            "ZHX-5-02-04-02",
+            "ZHX-5-02-04-03",
+            "ZHX-5-02-04-04",
+            "ZHX-5-02-04-05",
+            "ZHX-5-02-04-06",
+            "ZHX-5-02-04-07"
+          ],
+          "printedFrom": 677,
+          "printedTo": 702,
+          "pageCount": 26,
+          "questions": [
+            "Q-U24-003",
+            "Q-U24-011",
+            "Q-U24-041",
+            "Q-U24-068",
+            "Q-U24-078",
+            "Q-U24-087",
+            "Q-U24-074",
+            "Q-U24-094",
+            "Q-U24-071",
+            "Q-U24-081",
+            "Q-U24-086"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-02-05",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "社会单位消防安全管理",
+          "title": "火灾隐患及重大火灾隐患的判定",
+          "chunks": [
+            "ZHX-5-02-05-01"
+          ],
+          "printedFrom": 702,
+          "printedTo": 708,
+          "pageCount": 7,
+          "questions": [
+            "Q-U24-044",
+            "Q-U24-072",
+            "Q-U24-031",
+            "Q-U24-043",
+            "Q-U24-007",
+            "Q-U24-089",
+            "Q-U24-058",
+            "Q-U24-047",
+            "Q-U24-035"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-02-06",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "社会单位消防安全管理",
+          "title": "消防档案",
+          "chunks": [
+            "ZHX-5-02-06-01",
+            "ZHX-5-02-06-02"
+          ],
+          "printedFrom": 708,
+          "printedTo": 711,
+          "pageCount": 4,
+          "questions": [
+            "Q-U24-033",
+            "Q-U24-073",
+            "Q-U24-027"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-03-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "社会单位消防安全宣传与教育培训",
+          "title": "消防安全宣传与教育培训概述",
+          "chunks": [
+            "ZHX-5-03-01-01"
+          ],
+          "printedFrom": 714,
+          "printedTo": 716,
+          "pageCount": 3,
+          "questions": [
+            "Q-U24-045",
+            "Q-U24-049",
+            "Q-U24-066"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-03-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "社会单位消防安全宣传与教育培训",
+          "title": "消防安全宣传与教育培训的主要内容和形式",
+          "chunks": [
+            "ZHX-5-03-02-01",
+            "ZHX-5-03-02-02"
+          ],
+          "printedFrom": 716,
+          "printedTo": 720,
+          "pageCount": 5,
+          "questions": [
+            "Q-U24-016",
+            "Q-U24-008",
+            "Q-U24-020",
+            "Q-U24-023",
+            "Q-U24-042",
+            "Q-U24-077"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-03-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "社会单位消防安全宣传与教育培训",
+          "title": "消防安全培训机构",
+          "chunks": [
+            "ZHX-5-03-03-01"
+          ],
+          "printedFrom": 720,
+          "printedTo": 722,
+          "pageCount": 3,
+          "questions": [
+            "Q-U24-064"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-04-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "灭火和应急疏散预案编制与实施",
+          "title": "灭火和应急疏散预案编制",
+          "chunks": [
+            "ZHX-5-04-02-01",
+            "ZHX-5-04-02-02"
+          ],
+          "printedFrom": 724,
+          "printedTo": 731,
+          "pageCount": 8,
+          "questions": [
+            "Q-U24-034",
+            "Q-U24-017",
+            "Q-U24-091",
+            "Q-U24-019",
+            "Q-U24-084",
+            "Q-U24-002",
+            "Q-U24-070",
+            "Q-U24-056",
+            "Q-U24-060"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-04-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "灭火和应急疏散预案编制与实施",
+          "title": "灭火和应急疏散预案演练",
+          "chunks": [
+            "ZHX-5-04-03-01",
+            "ZHX-5-04-03-02",
+            "ZHX-5-04-03-03"
+          ],
+          "printedFrom": 731,
+          "printedTo": 737,
+          "pageCount": 7,
+          "questions": [
+            "Q-U24-075",
+            "Q-U24-006",
+            "Q-U24-024",
+            "Q-U24-052",
+            "Q-U24-018",
+            "Q-U24-038"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-05-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "大型群众性活动消防安全管理",
+          "title": "大型群众性活动概述",
+          "chunks": [
+            "ZHX-5-05-01-01"
+          ],
+          "printedFrom": 741,
+          "printedTo": 743,
+          "pageCount": 3,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-05-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "大型群众性活动消防安全管理",
+          "title": "大型群众性活动消防安全管理",
+          "chunks": [
+            "ZHX-5-05-02-01",
+            "ZHX-5-05-02-02"
+          ],
+          "printedFrom": 743,
+          "printedTo": 748,
+          "pageCount": 6,
+          "questions": [
+            "Q-U24-004"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-05-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "大型群众性活动消防安全管理",
+          "title": "大型群众性活动消防工作实施",
+          "chunks": [
+            "ZHX-5-05-03-01",
+            "ZHX-5-05-03-02"
+          ],
+          "printedFrom": 748,
+          "printedTo": 752,
+          "pageCount": 5,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-06-01",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "大型商业综合体消防安全管理",
+          "title": "大型商业综合体的特点及火灾风险",
+          "chunks": [
+            "ZHX-5-06-01-01"
+          ],
+          "printedFrom": 753,
+          "printedTo": 755,
+          "pageCount": 3,
+          "questions": [
+            "Q-U24-030"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-06-02",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "大型商业综合体消防安全管理",
+          "title": "大型商业综合体消防安全责任及消防安全组织",
+          "chunks": [
+            "ZHX-5-06-02-01",
+            "ZHX-5-06-02-02"
+          ],
+          "printedFrom": 755,
+          "printedTo": 760,
+          "pageCount": 6,
+          "questions": [
+            "Q-U24-046",
+            "Q-U24-053",
+            "Q-U24-013",
+            "Q-U24-069",
+            "Q-U24-082",
+            "Q-U24-015",
+            "Q-U24-037",
+            "Q-U24-061",
+            "Q-U24-021"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "ZHX-5-06-03",
+          "book": "ZHX",
+          "subject": "综合",
+          "chapterTitle": "大型商业综合体消防安全管理",
+          "title": "大型商业综合体消防安全管理内容和方法",
+          "chunks": [
+            "ZHX-5-06-03-01",
+            "ZHX-5-06-03-02",
+            "ZHX-5-06-03-03",
+            "ZHX-5-06-03-04",
+            "ZHX-5-06-03-05",
+            "ZHX-5-06-03-06",
+            "ZHX-5-06-03-07",
+            "ZHX-5-06-03-08",
+            "ZHX-5-06-03-09",
+            "ZHX-5-06-03-10",
+            "ZHX-5-06-03-11",
+            "ZHX-5-06-03-12",
+            "ZHX-5-06-03-13"
+          ],
+          "printedFrom": 760,
+          "printedTo": 791,
+          "pageCount": 32,
+          "questions": [
+            "Q-U24-050",
+            "Q-U24-026",
+            "Q-U24-079",
+            "Q-U24-032",
+            "Q-U24-040",
+            "Q-U24-062",
+            "Q-U24-093",
+            "Q-U24-085",
+            "Q-U24-048",
+            "Q-U24-055",
+            "Q-U24-012",
+            "Q-U24-051"
+          ],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C41",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例41 消防安全组织、制度案例分析",
+          "chunks": [
+            "AL-C41-01"
+          ],
+          "printedFrom": 254,
+          "printedTo": 260,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C42",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例42 大型活动消防安全管理案例分析",
+          "chunks": [
+            "AL-C42-01",
+            "AL-C42-02"
+          ],
+          "printedFrom": 260,
+          "printedTo": 265,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C43",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例43 高层民用建筑消防安全管理案例分析",
+          "chunks": [
+            "AL-C43-01"
+          ],
+          "printedFrom": 265,
+          "printedTo": 270,
+          "pageCount": 6,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C44",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例44 大型商业综合体消防安全管理案例分析",
+          "chunks": [
+            "AL-C44-01",
+            "AL-C44-02"
+          ],
+          "printedFrom": 270,
+          "printedTo": 277,
+          "pageCount": 8,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C45",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例45 地下场所消防安全管理案例分析",
+          "chunks": [
+            "AL-C45-01",
+            "AL-C45-02"
+          ],
+          "printedFrom": 277,
+          "printedTo": 283,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C46",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例46 易燃易爆生产、储运单位消防安全管理案例分析",
+          "chunks": [
+            "AL-C46-01",
+            "AL-C46-02",
+            "AL-C46-03"
+          ],
+          "printedFrom": 283,
+          "printedTo": 294,
+          "pageCount": 12,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C47",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例47 消防档案管理案例分析",
+          "chunks": [
+            "AL-C47-01"
+          ],
+          "printedFrom": 294,
+          "printedTo": 297,
+          "pageCount": 4,
+          "questions": [],
+          "extraCount": 0
+        },
+        {
+          "row": "AL-C48",
+          "book": "AL",
+          "subject": "案例",
+          "chapterTitle": "",
+          "title": "案例48 灭火、应急疏散预案制订与演练案例分析",
+          "chunks": [
+            "AL-C48-01",
+            "AL-C48-02"
+          ],
+          "printedFrom": 297,
+          "printedTo": 303,
+          "pageCount": 7,
+          "questions": [],
+          "extraCount": 0
+        }
+      ]
+    }
+  ]
+}

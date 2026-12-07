@@ -1,10 +1,11 @@
-const CACHE_VERSION = "study-v55";
+const CACHE_VERSION = "study-v56";
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE = [
   "./",
   "./index.html",
   "./data/map.json",
+  "./data/sections.json",
   "./data/schedule.json",
   "./data/cards.json",
   "./data/questions.json",
@@ -22,6 +23,10 @@ const PRECACHE = [
   "./modules/flow/pages.js",
   "./modules/flow/agent.js",
   "./modules/flow/view.js",
+  "./modules/home/view.js",
+  "./modules/home/home.css",
+  "./modules/section/view.js",
+  "./modules/section/section.css",
   "./modules/steps/view.js",
   "./modules/steps/steps.css",
   "./modules/flow/reading.js",
@@ -57,6 +62,8 @@ function isNetworkFirstPath(rel) {
     || rel === "index.html"
     || (rel.startsWith("data/") && rel.endsWith(".json"))
     || (rel.startsWith("modules/qa/") && /\.(js|css)$/.test(rel))
+    || (rel.startsWith("modules/home/") && /\.(js|css)$/.test(rel))
+    || (rel.startsWith("modules/section/") && /\.(js|css)$/.test(rel))
     || (rel.startsWith("modules/steps/") && /\.(js|css)$/.test(rel))
     || (rel.startsWith("modules/flow/") && /\.(js|css)$/.test(rel))
     || (rel.startsWith("modules/agent/") && /\.(js|css)$/.test(rel))
