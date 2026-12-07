@@ -1,4 +1,3 @@
-import { memoryPrompt } from "../agent/memory.js";
 import { QaError, failureDetails } from './errors.js';
 import { stableStringify, validateRequest, validateResponse } from './state.js';
 
@@ -97,6 +96,29 @@ const GITHUB_TOKEN = /^(gh[pousr]_|github_pat_)/i;
 const BALANCE = /insufficient balance|余额不足|quota/i;
 const EDGE = new Set(Array.from(' \t\r\n\u3000"\'“”‘’「」『』《》〈〉（）()[]【】{}，。！？、；：,.!?;:…—-·~～`'));
 
+const chars = text => Array.from(String(text || '')).length;
+const PROFILE_LIMIT = 1200;
+function profileEntries(profile = {}) {
+  let size = 0;
+  return Object.entries(profile).filter(([, p]) => p && !p.removed && p.text && p.evidence?.length)
+    .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0) || a[0].localeCompare(b[0]))
+    .flatMap(([id, p]) => {
+      const n = chars(JSON.stringify(p));
+      if (size + n > PROFILE_LIMIT) return [];
+      size += n; return [{ ...p, id }];
+    });
+}
+function learnerMemory(profile = {}, notes = {}, state = {}) {
+  return { profile: profileEntries(profile), notes: Object.entries(notes)
+    .filter(([, n]) => n && !n.removed && n.text && Number(n.at) > (state.consolidatedAt || 0))
+    .sort((a, b) => a[1].at - b[1].at || a[0].localeCompare(b[0])).slice(-5)
+    .map(([id, n]) => ({ id, text: n.text, at: n.at })) };
+}
+function memoryPrompt(profile, notes, state) {
+  const memory = learnerMemory(profile, notes, state);
+  if (!memory.profile.length && !memory.notes.length) return "";
+  return `【学习者档案】\n${JSON.stringify(memory.profile)}\n【整理后新笔记】\n${JSON.stringify(memory.notes)}`;
+}
 function trimmed(value) {
   return String(value ?? '').trim();
 }
@@ -921,4 +943,70 @@ export function gradeRecall({ front, back, quote, response, ...config } = {}) {
       const gap = grade.gap.trim();
       return grade.verdict !== '对' && !gap ? null : { verdict: grade.verdict, gap };
     });
+}
+
+
+// 已保存的补课复习卡仍支持复述反馈，沿用原模型及请求格式。
+export async function requestLessonFeedback({ provider: name, model, baseUrl, apiKey }, system, value, onError) {
+  if (name === "anthropic" || !model) throw Error("模型不可用");
+  const key = trimmed(apiKey);
+  if (!key) throw Object.assign(Error("没有钥匙"), { code: "NO_KEY" });
+  let url = chatCompletionsUrl(name, baseUrl);
+  const messages = [{ role: "user", content: JSON.stringify(value) }];
+  let body = { model, messages: [{ role: "system", content: system }, ...messages], max_tokens: 8192, temperature: 0.3 };
+  const tokenField = name === "openai" ? "max_output_tokens" : "max_tokens";
+  if (name === "openai") {
+    url = RESPONSES_URL;
+    body = { model, instructions: system, input: messages, max_output_tokens: 8192, store: false };
+  }
+  const controller = new AbortController();
+  let timer;
+  const canceled = new Promise((_, reject) => {
+    timer = setTimeout(() => { controller.abort(); reject(new QaError("TIMEOUT")); }, 120000);
+  });
+  let status = 0, raw = "", finish = null, emptyRetried = false;
+  const read = promise => Promise.race([promise, canceled]);
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const response = await read(fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+        body: JSON.stringify(body), signal: controller.signal,
+        credentials: "omit", redirect: "error", cache: "no-store", referrerPolicy: "no-referrer"
+      }));
+      status = response.status;
+      raw = await read(response.text());
+      if (!response.ok) {
+        if (status === 400 && body[tokenField] === 8192) {
+          onError({ code: "HTTP", ...failureDetails(status, null, raw, key) });
+          body[tokenField] = 4096; continue;
+        }
+        throw new QaError("HTTP", "模型请求失败");
+      }
+      let data;
+      try { data = JSON.parse(raw); }
+      catch { throw new QaError("BAD_RESPONSE", "模型没有返回"); }
+      finish = name === "openai"
+        ? (data?.incomplete_details?.reason === "max_output_tokens" ? "length" : data?.status ?? null)
+        : data?.choices?.[0]?.finish_reason ?? null;
+      let message = data?.choices?.[0]?.message;
+      if (name === "openai") {
+        if (!Array.isArray(data?.output) || data.status === "failed") throw new QaError("BAD_RESPONSE", "模型没有返回");
+        message = { role: "assistant", content: data.output.filter(item => item.type === "message")
+          .flatMap(item => item.content || []).filter(part => part.type === "output_text").map(part => part.text).join("") };
+      }
+      if (finish === "length")
+        throw new QaError("TRUNCATED");
+      if (!message || typeof message !== "object") throw new QaError("BAD_RESPONSE", "模型没有返回");
+      if (!String(message.content || "").trim()) {
+        if (!emptyRetried) { emptyRetried = true; continue; }
+        throw new QaError("EMPTY");
+      }
+      return JSON.parse(String(message.content).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
+    }
+  } catch (error) {
+    const safe = error instanceof QaError ? error : new QaError(controller.signal.aborted ? "TIMEOUT" : "NETWORK");
+    Object.assign(safe, failureDetails(status, finish, raw, key));
+    throw safe;
+  } finally { clearTimeout(timer); }
 }

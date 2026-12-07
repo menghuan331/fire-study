@@ -37,7 +37,7 @@ export function renderHome(root, { entering, units, bank, latestTry, chunkDone, 
     const complete = s.chunks.every(chunkDone);
     return `<a class="home-row" href="${href(s)}"${current}>
       <span class="home-mark" aria-label="${complete ? "已学完" : "未学完"}">${complete ? "✓" : ""}</span>
-      <span>${escapeHtml(s.subject)} · ${escapeHtml(s.title)}</span>
+      <span><span class="home-subject">${escapeHtml(s.subject)} · </span>${escapeHtml(s.title)}</span>
       <span class="home-meta"><span>${total ? `${done} / ${total} 题` : `没出过题 · ${s.pageCount} 页`}</span>
       ${wrong ? `<span class="home-wrong">错 ${wrong}</span>` : ""}
       <small>第 ${s.printedFrom}–${s.printedTo} 页</small></span></a>`;

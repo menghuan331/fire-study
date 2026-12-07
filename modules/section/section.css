@@ -9,39 +9,72 @@ study-section [hidden] { display: none !important; }
   gap: 12px; border-bottom: 1px solid var(--line); padding: 6px 0;
 }
 #page-flow .sec-head h1 { font-size: 19px; line-height: 1.4; text-align: center; margin: 0; }
-.sec-head [data-count], study-section small, .sec-meta { color: var(--ink-2); font-size: 15px; }
+/* flow.css 把 .page 里所有字号拉成一样大，这里用 #page-flow 提权，让辅助文字退后一级。 */
+#page-flow :is(.sec-head [data-count], study-section small, .sec-meta) { color: var(--ink-2); font-size: 15px; line-height: 1.5; }
 study-section button, .sec-head a {
   cursor: pointer; font: inherit; color: var(--ink); background: var(--panel);
   border: 1px solid var(--line); padding: 5px 12px; text-decoration: none;
 }
+.sec-head a { display: inline-flex; align-items: center; min-height: 44px; border-radius: var(--r); }
 .sec-layout {
   flex: 1; min-height: 0; display: grid; gap: 32px;
   grid-template-columns: minmax(0,1fr) minmax(440px,57%); grid-template-rows: minmax(0,1fr);
 }
 .sec-article { overflow: auto; overscroll-behavior: contain; padding: 12px 8px 70px 0; min-width: 0; }
-.sec-filters { display: flex; gap: 6px; }
-.sec-filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-.sec-question { margin: 22px 0 30px; }
-.sec-question p { margin: 6px 0; white-space: pre-line; }
-.sec-options { display: grid; gap: 8px; margin: 10px 0; }
-#page-flow .sec-options button { text-align: left; padding: 8px 12px; font-size: 18px; line-height: 1.6; }
+.sec-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+#page-flow .sec-filters button { min-width: 76px; padding-inline: 14px; font-size: 16px; }
+#page-flow .sec-filters button[aria-pressed="true"] {
+  border-color: var(--accent); color: var(--accent); font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+.sec-question { margin: 24px 0 32px; }
+/* 题与题之间一条细线，筛掉的题不算。 */
+.sec-question:not([hidden]) ~ .sec-question:not([hidden]) { border-top: 1px solid var(--line); padding-top: 24px; }
+#page-flow .sec-question > p { margin: 6px 0 4px; font-size: 19px; line-height: 1.75; white-space: pre-line; }
+.sec-options { display: grid; gap: 10px; margin: 14px 0; }
+#page-flow .sec-options button {
+  min-height: 52px; text-align: left; padding: 10px 14px; font-size: 18px; line-height: 1.65;
+  border-radius: var(--r);
+}
 #page-flow .sec-options button:disabled { color: var(--ink-2); cursor: default; }
-#page-flow .sec-options :is(.correct, [aria-pressed="true"]:enabled) { outline: 2px solid var(--accent); outline-offset: -2px; color: var(--ink); }
-.sec-options .wrong { text-decoration: line-through; }
-.sec-result { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; }
-.sec-result strong, study-section [data-source] { color: var(--accent); }
-study-section details { margin: 16px 0; }
-study-section summary { cursor: pointer; }
+#page-flow .sec-options [aria-pressed="true"]:enabled {
+  border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg)); color: var(--ink);
+}
+/* 作答后：正确项绿边，选错的项红边、划线但保留可读。 */
+#page-flow .sec-options button.correct {
+  border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, var(--bg)); color: var(--ink);
+}
+#page-flow .sec-options button.wrong {
+  border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad);
+  background: color-mix(in srgb, var(--bad) 7%, var(--bg)); color: var(--ink-2);
+  text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--bad) 70%, transparent);
+}
+.sec-result { margin-top: 14px; border-left: 3px solid var(--ok); padding: 2px 0 2px 14px; }
+.sec-question:has(.wrong, .correct[aria-pressed="false"]) .sec-result { border-left-color: var(--bad); }
+.sec-result strong { color: var(--ok); }
+.sec-question:has(.wrong, .correct[aria-pressed="false"]) .sec-result strong { color: var(--bad); }
+#page-flow .sec-result p { margin: 6px 0 10px; font-size: 18px; line-height: 1.75; }
+study-section [data-source] { color: var(--accent); border-color: var(--accent); padding-inline: 18px; }
+#page-flow study-section [data-submit] { padding-inline: 20px; }
+#page-flow study-section [data-submit]:enabled { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+#page-flow study-section [data-submit]:disabled { opacity: .55; cursor: default; }
+study-section details { margin: 24px 0; border-top: 1px solid var(--line); }
+study-section summary { cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 48px; color: var(--ink-2); }
+#page-flow study-section [data-finish] { margin-top: 8px; padding-inline: 20px; }
 .sec-side { position: sticky; top: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
 .sec-meta { display: flex; gap: 12px; align-items: center; }
+.sec-page > .sec-meta { padding: 0 2px 4px; }
 /* 缩放：页宽 = 容器宽 × --zoom，容器横竖都能滚；框按百分比定位，自动跟着放大。 */
 .sec-pages { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; padding: 12px 2px 24px; }
-.sec-ask { flex: 0 0 45%; min-height: 0; display: flex; flex-direction: column; border-top: 2px solid var(--ink); padding-top: 4px; }
+.sec-ask { flex: 0 0 45%; min-height: 0; display: flex; flex-direction: column; border-top: 2px solid var(--ink-2); padding-top: 4px; }
+#page-flow .sec-ask > .sec-meta { color: var(--ink); font-weight: 600; }
 .sec-ask > .sec-meta span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .sec-ask-slot { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .sec-ask-slot .qa-panel { flex: 1; min-height: 0; overflow: hidden; margin: 0; padding: 0; }
 .sec-ask-slot .qa-form { margin-top: 8px; padding-bottom: 6px; }
-study-section :is([data-ask-page], [data-ask-close]) { background: none; border: 0; color: var(--ink-2); padding: 2px 4px; font-size: 14px; }
+#page-flow study-section :is([data-ask-page], [data-ask-close]) { min-width: 44px; background: none; border: 0; color: var(--accent); padding: 2px 8px; font-size: 15px; font-weight: 400; }
 study-section [data-ask-page] { margin-left: auto; }
 .sec-page { width: calc(100% * var(--zoom, 1)); }
 .sec-page + .sec-page { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
@@ -49,19 +82,25 @@ study-section [data-ask-page] { margin-left: auto; }
 .sec-paper img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .sec-region { position: absolute; left: 0; right: 0; border-left: 3px solid var(--line); }
 .sec-region.highlight { border-color: var(--accent); }
-.sec-region.highlight::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--lamp-done) 52%, transparent); mix-blend-mode: multiply; }
+.sec-region.highlight::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--lamp-done) 24%, transparent); mix-blend-mode: multiply; }
 /* 选中的段用细框，和题目跳转的黄色标记分开。 */
-.sec-region.selected { outline: 1.5px solid var(--accent); outline-offset: 1px; z-index: 1; }
+.sec-region.selected { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 1; }
 #page-flow .sec-region [data-ask-region] {
-  position: absolute; right: 0; bottom: 100%; padding: 2px 10px; font-size: 14px; line-height: 1.5;
-  color: var(--accent-ink); background: var(--accent); border: 0;
+  position: absolute; right: 0; bottom: 100%; min-height: 34px; padding: 3px 14px; font-size: 15px; line-height: 1.5;
+  color: var(--accent-ink); background: var(--accent); border: 0; border-radius: var(--r) var(--r) 0 0;
 }
-#page-flow .sec-asked { position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); opacity: .7; z-index: 2; }
+/* 问过的段：小圆点，点击范围放大到 32px。 */
+#page-flow .sec-asked {
+  position: absolute; top: -8px; right: -8px; width: 32px; height: 32px; min-height: 0; padding: 0; border: 0;
+  background: radial-gradient(circle, var(--accent) 5px, transparent 6px); opacity: .8; z-index: 2;
+}
 .sec-side > [data-close], .sec-bar { display: none; }
 @media (max-width: 899.98px) {
   .sec-layout { display: flex; }
   .sec-article { flex: 1; padding-right: 0; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .sec-bar, .sec-side { position: fixed; left: 0; right: 0; background: var(--bg); border-top: 1px solid var(--line); }
+  .sec-side { border-top: 2px solid var(--ink-2); }
+  #page-flow .sec-bar button { font-size: 17px; border-radius: 0; border-width: 0 0 0 0; }
   .sec-bar { bottom: 0; display: flex; height: calc(56px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); z-index: 6; }
   .sec-bar button { flex: 1; }
   .sec-bar [aria-expanded="true"] { color: var(--accent); font-weight: bold; }

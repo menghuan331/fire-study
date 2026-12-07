@@ -1,4 +1,4 @@
-const CACHE_VERSION = "study-v56";
+const CACHE_VERSION = "study-v57";
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE = [
@@ -21,20 +21,13 @@ const PRECACHE = [
   "./modules/qa/errors.js",
   "./modules/qa/panel.css",
   "./modules/flow/pages.js",
-  "./modules/flow/agent.js",
   "./modules/flow/view.js",
   "./modules/home/view.js",
   "./modules/home/home.css",
   "./modules/section/view.js",
   "./modules/section/section.css",
-  "./modules/steps/view.js",
-  "./modules/steps/steps.css",
   "./modules/flow/reading.js",
-  "./modules/flow/flow.css",
-  "./modules/agent/kernel.js",
-  "./modules/agent/llm.js",
-  "./modules/agent/memory.js",
-  "./modules/flow/lessons.js"
+  "./modules/flow/flow.css"
 ];
 
 function relativePath(url) {
@@ -64,9 +57,7 @@ function isNetworkFirstPath(rel) {
     || (rel.startsWith("modules/qa/") && /\.(js|css)$/.test(rel))
     || (rel.startsWith("modules/home/") && /\.(js|css)$/.test(rel))
     || (rel.startsWith("modules/section/") && /\.(js|css)$/.test(rel))
-    || (rel.startsWith("modules/steps/") && /\.(js|css)$/.test(rel))
-    || (rel.startsWith("modules/flow/") && /\.(js|css)$/.test(rel))
-    || (rel.startsWith("modules/agent/") && /\.(js|css)$/.test(rel))
+    || (rel.startsWith("modules/flow/") && PRECACHE.includes("./" + rel))
     || rel === "精讲/index.json"
     || isLectureFile(rel);
 }

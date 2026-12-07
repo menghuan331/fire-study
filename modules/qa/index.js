@@ -1,5 +1,5 @@
 export { createClient } from './client.js';
-export { createDirectClient, searchText, gradeCloze, gradeRecall } from './direct.js';
+export { createDirectClient, searchText, gradeCloze, gradeRecall, requestLessonFeedback } from './direct.js';
 export { mountPanel } from './panel.js';
 export { QaError, errorRecord } from './errors.js';
 export { LIMITS, characterCount, snapshotContext, contextKey, compactKey, compactTurn, compactQa, validateRequest, validateResponse,

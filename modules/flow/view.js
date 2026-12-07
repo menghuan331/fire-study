@@ -1,27 +1,11 @@
-import { RULE_REASONS } from "./agent.js";
-import { applyRhythmReading, mountSourceDisclosure } from "./reading.js";
-export { rhythmEnabled, RHYTHM_STORAGE_KEY, mountSourceDisclosure } from "./reading.js";
+export { mountSourceDisclosure } from "./reading.js";
 
-const ruleSet = new Set(RULE_REASONS);
 const MARK_SPACE = /\s/u;
 const CLOZE_BLANK = /_{3,}/;
 const CONTEXT_CHARS = 4;
 const FAR_PUNCT = new Set(Array.from("，。！？、；：,.!?;:…—～~·“”‘’「」『』《》〈〉（）()[]【】{}\"'`"));
 
-const ui = {
-  chunkId: "",
-  itemId: "",
-  qaOpen: false,
-  notesOpen: false,
-  choice: "",
-  source: {},
-  page: {},
-  quiet: 0,
-  shownAt: 0,
-  focus: "",
-  lessonRetell: {},
-  pendingAsk: ""
-};
+const ui = { chunkId: "", itemId: "", notesOpen: false, lessonRetell: {} };
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -236,13 +220,6 @@ export function planKeywordMarks(text, items) {
   return { ranges: dedupeRanges(ranges), hits, total, skipped };
 }
 
-function ruleText(model) {
-  const explicit = String(model && model.rule || "").trim();
-  if (explicit) return explicit;
-  const text = String(model && model.reason || "").trim();
-  return ruleSet.has(text) ? text : "";
-}
-
 function collectText(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes = [];
@@ -320,62 +297,17 @@ function drawQuestion(host, question) {
   const list = el("div", "flow-options");
   for (const option of question.options || []) {
     const node = optionButton(option, question);
-    if (!question.result && host.browsing) node.disabled = true;
-    else if (!question.result && !question.multi) {
-      node.addEventListener("click", () => host.onAnswer(option.key));
-    } else if (!question.result && question.multi) {
-      const on = ui.choice.includes(option.key);
-      node.classList.toggle("is-on", on);
-      node.setAttribute("aria-pressed", on ? "true" : "false");
-      node.addEventListener("click", () => {
-        const set = new Set(ui.choice.split("").filter(Boolean));
-        if (set.has(option.key)) set.delete(option.key);
-        else set.add(option.key);
-        ui.choice = [...set].sort().join("");
-        host.refresh();
-      });
-    }
+    if (!question.result) node.addEventListener("click", () => host.onAnswer(option.key));
     list.append(node);
   }
   wrap.append(list);
-  if (question.multi && !question.result && !host.browsing) {
-    const submit = button("flow-next flow-submit", "提交");
-    submit.id = "flow-submit";
-    submit.disabled = !ui.choice;
-    submit.addEventListener("click", () => host.onAnswer(ui.choice));
-    wrap.append(submit);
-  }
   if (question.result) {
     const line = el("p", `flow-result${question.result.ok ? " is-ok" : " is-bad"}`, question.result.ok ? "对了" : "错了");
     wrap.append(line);
     if (question.result.why) wrap.append(el("p", "flow-why", question.result.why));
-    const provenance = question.kind === "exam" ? answerProvenanceText(question.provenance) : "";
-    if (provenance) wrap.append(el("p", "flow-provenance", provenance));
-  }
-  if (host.pageHtml || (question.result && question.source)) {
-    const link = button(host.pageHtml ? "flow-source flow-swap" : "flow-source", "看原文");
-    link.id = "flow-source";
-    if (host.pageHtml) link.addEventListener("click", () => swapPage(host));
-    wrap.append(link);
   }
   return wrap;
 }
-
-// A question and the page it tests take turns on the same screen (Z1N-260).
-function swapPage(model) {
-  const page = ui.page;
-  if (!page.open) page.returnTop = document.querySelector("#flow-copy").scrollTop;
-  page.open = !page.open;
-  page.opened = true;
-  page.jump = page.open ? 0 : page.returnTop;
-  model.refresh();
-}
-
-// The run log is for checking afterwards; give tool names a plain Chinese label.
-const RUN_LABELS = { queue_migration: "题量整理", consolidate_profile: "档案整理", insert_lesson: "插入补课",
-  lesson_discard: "补课没通过自检", retire_question: "停用考点题", rewrite_explanation: "改写解释",
-  flag_question: "记存疑", disable_lesson: "停用补课", lesson_retell: "复述反馈", review_insert: "错题进复习",
-  read_learner: "看学习记录", list_pages: "看页目录", read_page: "读原文", set_queue: "排题", write_note: "写笔记" };
 
 // The host supplies sanitized formatters; without them text stays plain.
 function richEl(tag, className, text, format) {
@@ -385,7 +317,7 @@ function richEl(tag, className, text, format) {
   return node;
 }
 
-function drawLesson(host, model) {
+function drawLesson(model) {
   const lesson = model.lesson;
   const format = model.format || {};
   const wrap = el("div", "flow-lesson");
@@ -394,7 +326,7 @@ function drawLesson(host, model) {
   source.append(richEl("div", "", lesson.link.text, format.model));
   source.append(richEl("blockquote", "flow-lesson-quote", lesson.link.quote, format.textbook));
   source.append(el("p", "flow-lesson-citation", model.lessonCitation || lesson.link.anchor));
-  wrap.append(source, drawQuestion(host, model.question));
+  wrap.append(source, drawQuestion(model, model.question));
   if (model.question.result && !model.browsing) {
     const state = ui.lessonRetell[model.itemId] ||= { text: "", checked: "", feedback: "" };
     const input = el("textarea", "flow-lesson-retell");
@@ -421,146 +353,22 @@ function drawLesson(host, model) {
   return wrap;
 }
 
-function drawBar(host, model) {
+function drawBar(model) {
   const bar = el("div", "flow-bar");
-  if (model.mode === "segment" || model.mode === "start") {
-    const next = button("flow-next", model.mode === "start" ? "开始" : "继续");
-    next.id = "flow-next";
-    next.addEventListener("click", () => host.onNext({ sec: 0 }));
-    bar.append(next);
-    return bar;
-  }
   const previous = button("flow-ask", "上一页");
   previous.id = "flow-previous";
-  const onPage = ui.page.open && !!model.pageHtml;
-  previous.disabled = !onPage && !model.canPrevious;
-  previous.addEventListener("click", () => {
-    if (onPage) { swapPage(model); return; }
-    ui.qaOpen = false;
-    ui.source = {};
-    host.onPrevious();
-  });
-  bar.append(previous);
-  const next = button("flow-next", model.mode === "done" ? "下一块" : onPage ? "回到题目" : "下一页");
-  next.id = model.mode === "done" ? "flow-next-chunk" : onPage ? "flow-back" : "flow-next";
-  if (model.mode === "done" && !model.nextId) next.disabled = true;
-  if (["question", "lesson"].includes(model.mode) && !model.question?.result && !model.browsing && !onPage) next.disabled = true;
+  previous.disabled = true;
+  const next = button("flow-next", "下一页");
+  next.id = "flow-next";
+  next.disabled = !model.question.result;
   next.addEventListener("click", async () => {
-    if (onPage) { swapPage(model); return; }
-    if (model.mode === "done") {
-      if (model.nextId) host.onOpen(model.nextId);
-      return;
-    }
-    if (model.mode === "lesson" && model.reviewRetell && !await model.reviewRetell()) return;
-    // Longer than 15 minutes on one item is the iPad left open, not study time (Z1N-259).
-    const sec = Math.min(900, Math.max(0, Math.round((Date.now() - ui.shownAt) / 1000)));
-    ui.qaOpen = false;
-    ui.source = {};
-    host.onNext({ sec, opened: !!ui.page.opened });
+    if (model.reviewRetell && !await model.reviewRetell()) return;
+    model.onNext();
   });
-  const ask = button("flow-ask", "问一下");
-  ask.id = "flow-ask";
-  ask.setAttribute("aria-expanded", ui.qaOpen ? "true" : "false");
-  ask.addEventListener("click", () => {
-    ui.qaOpen = !ui.qaOpen;
-    ui.pendingAsk = "";
-    host.refresh();
-  });
-  bar.append(next);
-  if (model.mode !== "lesson") bar.append(ask);
-  if (model.mode === "done") { ask.disabled = true; return bar; }
-  if (model.figure && model.mode === "read") {
-    const figure = button("flow-ask", "这张图在讲什么");
-    figure.id = "flow-ask-figure";
-    figure.addEventListener("click", () => {
-      ui.qaOpen = true;
-      ui.pendingAsk = "这张图在讲什么";
-      host.refresh();
-    });
-    bar.append(figure);
-  }
+  bar.append(previous, next);
   return bar;
 }
 
-function drawNotes(host, model) {
-  const panel = el("section", "flow-notes");
-  panel.id = "flow-notes";
-  const rule = ruleText(model);
-  if (rule) {
-    const line = el("p", "flow-rule", rule);
-    line.id = "flow-rule";
-    panel.append(line);
-  }
-  const decisions = (model.decisions || []).filter((decision) => decision && decision.text && decision.text !== rule);
-  if (decisions.length) {
-    const group = el("div", "flow-decisions");
-    panel.append(group);
-    for (const decision of decisions) {
-      group.append(el("p", "flow-note", decision.text || ""));
-    }
-  }
-  for (const error of model.errors || []) panel.append(el("p", "flow-rule",
-    `状态 ${error.status || "—"} · ${error.code || "ERROR"}${error.finish_reason ? ` · ${error.finish_reason}` : ""}`));
-  for (const run of model.runs || []) {
-    const row = el("details", "flow-run");
-    row.append(el("summary", "flow-rule", RUN_LABELS[run.name] || run.name || "agent"), el("pre", "flow-run-detail", JSON.stringify({ arguments: run.arguments, result: run.result }, null, 2)));
-    panel.append(row);
-  }
-  const notes = model.notes || [];
-  if (!notes.length) panel.append(el("p", "flow-note", "还没有档案"));
-  for (const note of notes) {
-    const row = el("div", "flow-note-row");
-    const detail = el("div", "flow-note-detail");
-    detail.append(el("p", "flow-note", note.text || ""));
-    if (note.evidence?.length) detail.append(el("p", "flow-rule", note.evidence.map(e => `${new Date(e.at).toLocaleDateString("zh-CN")} · ${e.id}`).join("；")));
-    row.append(detail);
-    const remove = button("flow-ask", "删除");
-    remove.addEventListener("click", () => host.onDeleteNote(note.id));
-    row.append(remove);
-    panel.append(row);
-  }
-  return panel;
-}
-
-// Wrap text-node slices, preserving inline emphasis and textbook markup.
-export function selectSentences(container, selected, onSelect) {
-  const doc = container.ownerDocument;
-  for (const paragraph of container.querySelectorAll("p, li")) {
-    if (paragraph.querySelector("p, li") || paragraph.closest("table, .katex")) continue;
-    const walker = doc.createTreeWalker(paragraph, 4);
-    const nodes = [];
-    let text = "", node;
-    while ((node = walker.nextNode())) {
-      if (node.parentElement.closest(".katex, script, style")) continue;
-      nodes.push({ node, start: text.length }); text += node.textContent;
-    }
-    const sentences = [...text.matchAll(/[^。！？!?]*[。！？!?]+|[^。！？!?]+$/gu)];
-    for (const { node, start } of nodes) {
-      const fragment = doc.createDocumentFragment();
-      for (const sentence of sentences) {
-        const from = Math.max(0, sentence.index - start);
-        const to = Math.min(node.length, sentence.index + sentence[0].length - start);
-        if (to <= from) continue;
-        const span = el("span", "flow-sentence", node.textContent.slice(from, to));
-        const value = sentence[0].trim();
-        span.classList.toggle("is-selected", !!value && value === selected);
-        span.addEventListener("click", event => {
-          if (event.target.closest("a, button")) return;
-          for (const other of container.querySelectorAll(".flow-sentence")) other.classList.remove("is-selected");
-          for (const part of paragraph.querySelectorAll(".flow-sentence")) {
-            if (part.dataset.sentence === value) part.classList.add("is-selected");
-          }
-          onSelect(value);
-        });
-        span.dataset.sentence = value;
-        fragment.append(span);
-      }
-      node.replaceWith(fragment);
-    }
-  }
-}
-
-// The QA column stays attached while it is open on one item, so its scroll, draft and caret survive re-renders.
 const qaRegion = { key: "", slot: null, onClose: null };
 
 function createQaRegion() {
@@ -574,7 +382,7 @@ function createQaRegion() {
   return slot;
 }
 
-/** Shared by the learning flow and review: swaps everything except an open QA column. Returns the QA slot or null. */
+/** 重绘复习卡时保留已打开的答疑栏及输入框。 */
 export function paintFlow(root, { top = [], article, bar, qa = null }) {
   const kept = qa && qaRegion.key === qa.key && qaRegion.slot?.parentElement?.parentElement === root ? qaRegion.slot : null;
   let slot = kept;
@@ -622,28 +430,14 @@ export function renderFlow(root, model) {
   if (ui.chunkId !== model.chunkId) {
     ui.chunkId = model.chunkId || "";
     ui.itemId = "";
-    ui.qaOpen = false;
     ui.notesOpen = false;
-    ui.choice = "";
-    ui.source = {};
-    ui.quiet = 0;
-    ui.shownAt = Date.now();
-    ui.pendingAsk = "";
   }
   const changed = model.itemId !== ui.itemId;
   if (changed) {
     ui.itemId = model.itemId || "";
-    ui.qaOpen = false;
-    ui.choice = "";
-    ui.source = {};
-    ui.page = {};
-    ui.pendingAsk = "";
-    ui.focus = "";
-    ui.shownAt = Date.now();
   }
   const oldArticle = root.querySelector("#flow-copy");
-  const scrollTop = changed ? 0 : (ui.page.jump ?? oldArticle?.scrollTop ?? 0);
-  ui.page.jump = null;
+  const scrollTop = changed ? 0 : (oldArticle?.scrollTop ?? 0);
   root.classList.add("flow");
   root.dataset.chunk = model.chunkId || "";
   root.dataset.item = model.itemId || "";
@@ -658,14 +452,7 @@ export function renderFlow(root, model) {
   exit.id = "flow-menu-open";
   exit.addEventListener("click", () => model.onMenu());
   head.append(count);
-  if (model.mode === "lesson") head.append(el("span", "flow-lesson-label", "补课"));
-  if (model.printed && ["read", "question"].includes(model.mode)) {
-    const location = el("p", "flow-printed");
-    location.append(el("span", "flow-book", `${model.printed.name} · `), el("span", "", model.printed.pages));
-    location.title = `${model.printed.name} · ${model.printed.pages}`;
-    head.append(location);
-  }
-  head.append(exit);
+  head.append(el("span", "flow-lesson-label", "补课"));
   const progress = el("div", "flow-progress");
   const fill = el("span");
   const ratio = model.total ? model.cursor / model.total : 0;
@@ -675,7 +462,6 @@ export function renderFlow(root, model) {
 
   const why = button("flow-ask", "笔记");
   why.id = "flow-why";
-  why.hidden = model.mode === "segment" || model.mode === "start";
   why.addEventListener("click", () => {
     ui.notesOpen = !ui.notesOpen;
     model.refresh();
@@ -687,64 +473,13 @@ export function renderFlow(root, model) {
   const article = el("article", "flow-copy");
   article.id = "flow-copy";
   if (changed) article.classList.add(model.animation === "back" ? "flow-slide-back" : "flow-slide-forward");
-  if (model.status === "loading") {
-    article.append(el("p", "flow-stem", "正在读取原文…"));
-  } else if (model.status === "missing") {
-    article.append(el("p", "flow-stem", model.message || "这一块的原文暂时没读到。"));
-  } else if (model.mode === "segment") {
-    article.append(el("h1", "flow-title", "这一段完了"));
-    article.append(el("p", "flow-stem", `${model.segmentPages} 页 · 答对 ${model.segmentCorrect} 道 · 答错 ${model.segmentWrong} 道`));
-  } else if (model.mode === "start") {
-    article.append(el("h1", "flow-title", model.reviewMessage || "复习做完了"));
-    article.append(el("p", "flow-stem", `接下来学：${model.startTitle}`));
-  } else if (model.mode === "done") {
-    article.append(el("h1", "flow-title", "这块学完了"));
-    article.append(el("p", "flow-stem", `答对 ${model.correct || 0} 道`));
-    if (model.reviewMessage) article.append(el("p", "flow-stem", model.reviewMessage));
-    article.id = "flow-done";
-  } else if (model.mode === "lesson" && model.lesson) {
-    article.append(drawLesson(model, model));
-  } else if (model.mode === "question" && model.question && !(ui.page.open && model.pageHtml)) {
-    article.append(drawQuestion(model, model.question));
-    if (model.question.kind === "exam" && model.question.result) {
-      const flag = button("flow-ask flow-lesson-reject", model.question.flagged ? "已记下" : "这题有问题");
-      flag.id = "flow-flag-question"; flag.disabled = !!model.question.flagged;
-      flag.addEventListener("click", () => {
-        model.onFlagQuestion(); flag.textContent = "已记下"; flag.disabled = true;
-      });
-      article.append(flag);
-    }
-  } else {
-    const carried = model.mode === "question";
-    const blocks = readingContent(carried ? { html: model.pageHtml, sources: model.pageSources } : model);
-    applyRhythmReading(blocks, `${model.chunkId}:${carried ? model.pageId : model.itemId}`, model.rhythm);
-    selectSentences(blocks, ui.focus, value => { ui.focus = value; if (ui.qaOpen) model.refresh(); });
-    article.append(blocks);
+  article.append(drawLesson(model));
+  if (ui.notesOpen) {
+    const notes = el("section", "flow-notes");
+    notes.id = "flow-notes";
+    notes.append(el("p", "flow-note", "还没有档案"));
+    article.prepend(notes);
   }
-  if (ui.notesOpen && model.mode !== "segment" && model.mode !== "start") article.prepend(drawNotes(model, model));
-  const qaShown = ui.qaOpen && model.mode !== "done";
-  const qaWasOpen = ui.qaShown;
-  ui.qaShown = qaShown;
-  const slot = paintFlow(root, {
-    top: [head, progress], article,
-    bar: model.status === "ready" || model.mode === "done" ? drawBar(model, model) : null,
-    qa: qaShown ? { key: `flow:${model.chunkId}:${model.itemId}`, onClose: () => { ui.qaOpen = false; model.refresh(); } } : null
-  });
+  paintFlow(root, { top: [head, progress], article, bar: drawBar(model) });
   article.scrollTop = scrollTop;
-  // Opening 问一下 shrinks the copy: keep the sentence being asked about at its top.
-  if (qaShown && !qaWasOpen) {
-    const picked = article.querySelector(".flow-sentence.is-selected");
-    if (picked) article.scrollTop += picked.getBoundingClientRect().top - article.getBoundingClientRect().top - 12;
-  }
-  if (model.mode === "question" && model.question?.result && !model.pageHtml) {
-    mountSourceDisclosure(article, article.querySelector("#flow-source"), model.source || {}, ui.source, model.refresh, readingContent, scrollTop);
-  }
-  if (slot && model.mountQa) {
-    const handle = model.mountQa(slot, ui.focus);
-    if (handle && ui.pendingAsk && typeof handle.ask === "function") {
-      const text = ui.pendingAsk;
-      ui.pendingAsk = "";
-      handle.ask(text);
-    }
-  }
 }
