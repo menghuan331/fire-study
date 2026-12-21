@@ -98,7 +98,7 @@ function parseHtmlTable(md) {
 
 function splitClauses(text) {
   return String(text || "")
-    .split(/\n+|(?=(?:\d+[\.、]))/)
+    .split(/\n+|(?=(?:^|[。；;！!\s])\d+[\.、](?!\d))/)
     .map(s => s.trim())
     .filter(Boolean);
 }
@@ -133,7 +133,10 @@ class SectionPage extends HTMLElement {
     this.model = model;
     const exams = data.questions.map(({ id, blocks, page }) => {
       const q = model.question(id);
-      return { ...q, blocks, page, label: `${q.year} 年真题 · ${q.subject}` };
+      const label = (q.id?.startsWith("W-") || q.provenance?.answer === "written")
+        ? `补充自编题 · ${q.subject}`
+        : (q.year ? `${q.year} 年真题 · ${q.subject}` : `练习题 · ${q.subject}`);
+      return { ...q, blocks, page, label };
     });
     this.exams = exams;
     this.questions = new Map([...exams, ...data.extra].map(q => [q.id, q]));
@@ -143,6 +146,7 @@ class SectionPage extends HTMLElement {
     this.viewMode = (exams.length && savedMode === "list") ? "list" : "focus";
     this.evTab = "card";
     this.cropZoom = true;
+    this.rawPaper = false;
     this.expandedSibling = "";
     this.activeEvQ = null;
     this.activeBlocks = [];
@@ -199,6 +203,7 @@ class SectionPage extends HTMLElement {
           <div class="sec-scan-tools" data-scan-tools hidden>
             <button type="button" data-crop-toggle="crop">局部聚焦</button>
             <button type="button" data-crop-toggle="full">看整页</button>
+            <button type="button" data-raw-paper aria-pressed="false">原图白底</button>
           </div>
           <button type="button" data-close>收回</button>
         </div>
@@ -323,7 +328,7 @@ class SectionPage extends HTMLElement {
         const reqCols = [];
         const extraCols = [];
         parsed.headers.forEach((h, i) => {
-          if (i === parsed.keyCol) return;
+          if (i <= parsed.keyCol) return;
           if (/方法|器具|不合格|缺陷/.test(h)) extraCols.push({ i, h });
           else reqCols.push({ i, h });
         });
@@ -332,10 +337,15 @@ class SectionPage extends HTMLElement {
         }
 
         const clauses = [];
+        const seenClauses = new Set();
         for (const row of focused.rows) {
           for (const col of reqCols) {
             for (const line of splitClauses(row[col.i])) {
-              if (line) clauses.push(line);
+              const nk = normText(line);
+              if (line && !seenClauses.has(nk)) {
+                seenClauses.add(nk);
+                clauses.push(line);
+              }
             }
           }
         }
@@ -350,15 +360,23 @@ class SectionPage extends HTMLElement {
         }).join("");
 
         const methodParts = [];
+        const seenMethods = new Set();
         for (const row of focused.rows) {
           for (const col of extraCols) {
             const val = (row[col.i] || "").trim();
-            if (val) methodParts.push(`<p><strong>${escapeText(col.h)}：</strong>${escapeText(val)}</p>`);
+            const mk = normText(`${col.h}:${val}`);
+            if (val && !seenMethods.has(mk)) {
+              seenMethods.add(mk);
+              methodParts.push(`<p><strong>${escapeText(col.h)}：</strong>${escapeText(val)}</p>`);
+            }
           }
         }
         const methodHtml = methodParts.length
           ? `<details class="sec-ev-method"><summary>展开检查方法与细则</summary><div class="sec-ev-method-body">${methodParts.join("")}</div></details>`
           : "";
+
+        const parentTitle = parsed.keyCol > 0 ? String(focused.rows[0]?.[0] || "").replace(/\n/g, " ").trim() : "";
+        const parentSuffix = parentTitle && normText(parentTitle) !== normText(focused.title) ? ` · ${escapeText(parentTitle)}` : "";
 
         const siblingsHtml = siblings.length
           ? `<section class="sec-ev-siblings">
@@ -384,7 +402,7 @@ class SectionPage extends HTMLElement {
 
         this.evPanel.innerHTML = `<div class="sec-ev-stack">
           <div class="sec-ev-meta">
-            <span>${escapeText(pageLabel)}${parsed.tableTitle ? ` · ${escapeText(parsed.tableTitle)}` : ""}</span>
+            <span>${escapeText(pageLabel)}${parsed.tableTitle ? ` · ${escapeText(parsed.tableTitle)}` : ""}${parentSuffix}</span>
             <span class="sec-ev-pill">仅抽命中行</span>
           </div>
           <section class="sec-ev-card">
@@ -768,6 +786,15 @@ class SectionPage extends HTMLElement {
       if (!this.cropZoom && this.selected && !this.source.hidden) {
         this.source.scrollTop += this.selected.getBoundingClientRect().top - this.source.getBoundingClientRect().top - 36;
       }
+      return;
+    }
+    if (button.hasAttribute("data-raw-paper")) {
+      this.rawPaper = !this.rawPaper;
+      for (const paper of this.source.querySelectorAll(".sec-paper")) {
+        paper.classList.toggle("is-raw-paper", this.rawPaper);
+      }
+      button.setAttribute("aria-pressed", String(this.rawPaper));
+      button.textContent = this.rawPaper ? "护眼暗底" : "原图白底";
       return;
     }
     if (button.hasAttribute("data-ev-sib")) {

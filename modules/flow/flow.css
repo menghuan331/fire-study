@@ -37,26 +37,6 @@ body.is-flow .main-column {
   width: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body.is-flow {
-    --flow-bg: var(--bg);
-    --flow-ink: var(--ink);
-    --flow-muted: var(--ink-2);
-    --flow-line: var(--line);
-    --flow-accent: var(--accent);
-    --flow-wrong: var(--bad);
-  }
-}
-
-:root[data-theme="dark"] body.is-flow {
-  --flow-bg: var(--bg);
-  --flow-ink: var(--ink);
-  --flow-muted: var(--ink-2);
-  --flow-line: var(--line);
-  --flow-accent: var(--accent);
-  --flow-wrong: var(--bad);
-}
-
 body.is-flow .app-shell {
   padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
 }
@@ -280,7 +260,7 @@ body.is-flow .app-shell {
 }
 
 /* The same quiet shell is used for the menu's secondary pages. */
-body.is-flow { --paper: var(--flow-bg); --ink: var(--flow-ink); --muted: var(--flow-muted); --line: var(--flow-line); --accent: var(--flow-accent); }
+body.is-flow { --paper: var(--bg); }
 body.is-flow .panel, body.is-flow .qa-panel, body.is-flow .qa-turn, body.is-flow .review-card {
   background: transparent; color: var(--flow-ink); border: 0; box-shadow: none; border-radius: 0;
 }
@@ -288,9 +268,9 @@ body.is-flow .panel .panel { padding: 0; }
 body.is-flow .h1 { font-family: "Songti SC", serif; font-size: 22px; }
 body.is-flow .h2 { font-size: 19px; }
 body.is-flow .page { overflow-wrap: anywhere; min-width: 0; }
-body.is-flow .text-input, body.is-flow select, body.is-flow textarea { background: var(--flow-bg); color: var(--flow-ink); max-width: 100%; }
-body.is-flow .btn-primary { background: var(--flow-accent); color: var(--flow-bg); }
-body.is-flow .btn-secondary { background: transparent; color: var(--flow-ink); }
+body.is-flow .text-input, body.is-flow select, body.is-flow textarea { background: var(--panel); color: var(--ink); border-color: var(--line); max-width: 100%; }
+body.is-flow .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+body.is-flow .btn-secondary { background: var(--panel); border-color: var(--line); color: var(--ink); }
 .flow-bar { flex-wrap: wrap; }
 .flow-bar > * { min-width: 0; }
 .flow-bar .flow-ask { padding: 0 8px; font-size: 14px; }
@@ -299,11 +279,11 @@ body.is-flow .btn-secondary { background: transparent; color: var(--flow-ink); }
 .flow-copy .katex-display { overflow-x: auto; overflow-y: hidden; }
 .flow-menu {
   position: fixed; inset: 0 0 0 auto; margin: 0; width: min(340px, 90vw); max-width: 90vw;
-  height: 100dvh; max-height: 100dvh; padding: 24px; border: 0;
-  background: var(--flow-bg); color: var(--flow-ink); box-shadow: -8px 0 30px #0002;
+  height: 100dvh; max-height: 100dvh; padding: 24px; border: 0; border-left: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); box-shadow: -8px 0 30px rgba(0, 0, 0, 0.28);
 }
 .flow-menu[open] { display: flex; flex-direction: column; gap: 12px; animation: flow-forward .18s ease-out; }
-.flow-menu::backdrop { background: #0003; }
+.flow-menu::backdrop { background: rgba(0, 0, 0, 0.45); }
 .flow-menu a { display: block; min-height: 44px; padding: 10px 0; color: inherit; font-size: 19px; text-decoration: none; }
 .flow-menu-status { margin-top: auto; font-size: 14px; line-height: 1.8; }
 .flow-menu-status .sync-status { font: inherit; color: inherit; }
@@ -321,13 +301,6 @@ body.is-flow .btn-secondary { background: transparent; color: var(--flow-ink); }
 .review-card { padding: 0; }
 .review-input { width: 8em; max-width: 100%; font: inherit; color: var(--flow-ink); background: transparent; border: 0; border-bottom: 1px solid var(--flow-line); }
 
-body.is-flow {
-  --bg: var(--flow-bg); --panel: var(--flow-bg); --fg: var(--flow-ink); --ink-2: var(--flow-muted);
-  --ok: var(--flow-accent); --bad: var(--flow-wrong); --warn: var(--flow-muted);
-  --lamp-read: var(--flow-accent); --lamp-done: var(--flow-accent); --lamp-pass: var(--flow-accent);
-  --font-display: "Iowan Old Style", "Songti SC", serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-}
 body.is-flow .page:not(#page-flow) { font-size: 19px; }
 body.is-flow .small, body.is-flow .label, body.is-flow .q-meta { font-size: 14px; }
 body.is-flow .panel { padding-inline: 0; }
@@ -342,8 +315,7 @@ body.is-flow .page :is(.small, .label, .q-meta, .flow-count, .flow-notes, .flow-
 .flow-lesson-label, .flow-lesson-citation, .flow-provenance,
 .qa-answer-meta, .qa-image-note, .qa-quote, .qa-quote-text, .qa-footnote, .qa-error, .qa-insufficient, .qa-anchor, .qa-count, .qa-badge, .qa-status, .qa-waiting, .qa-empty, .qa-still-hint, .qa-old-context, .qa-legacy-note, .qa-diagram-note) { font-size: 14px; }
 body.is-flow .page .flow-option, body.is-flow .page .flow-result { font-size: 19px; }
-body.is-flow .qa-button-primary { color: var(--flow-bg); }
-body.is-flow { --accent-ink: var(--flow-bg); }
+body.is-flow .qa-button-primary { color: var(--accent-ink); }
 
 body.is-flow .page { border: 0; border-radius: 0; box-shadow: none; margin: 0; }
 .flow-top-tools { display: flex; gap: 12px; }

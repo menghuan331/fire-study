@@ -14,7 +14,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="消考学习台">
-<meta name="theme-color" content="#F6F3EC">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F3EC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171614">
 <style>
 
 :root {
@@ -32,6 +33,7 @@
   --lamp-pass: #1F5E4B;
   --ok: #1F5E4B;
   --warn: #C25E00;
+  --warn-ink: #FFFFFF;
   --bad: #C25E00;
   --hit-bg: #FEF5E7;
   --hit-line: #E9C89B;
@@ -42,6 +44,11 @@
   --font-body: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
   --r: 8px;
+  color-scheme: light;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -60,6 +67,7 @@
     --lamp-pass: #4DA88B;
     --ok: #4DA88B;
     --warn: #E5984B;
+    --warn-ink: #171614;
     --bad: #E5984B;
     --hit-bg: #352718;
     --hit-line: #6E4B23;
@@ -85,6 +93,7 @@
   --lamp-pass: #4DA88B;
   --ok: #4DA88B;
   --warn: #E5984B;
+  --warn-ink: #171614;
   --bad: #E5984B;
   --hit-bg: #352718;
   --hit-line: #6E4B23;
@@ -92,6 +101,26 @@
   --muted: #B7B0A4;
   --rx-n: #D4CEC3;
   color-scheme: dark;
+}
+
+.theme-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.theme-seg button {
+  min-height: 44px;
+  padding: 6px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-seg button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .sw-update-toast {
@@ -524,6 +553,23 @@ button.sync-status {
   }
 }
 </style>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("study-theme");
+    if (t === "light" || t === "dark") {
+      document.documentElement.dataset.theme = t;
+      var m = document.createElement("meta");
+      m.name = "theme-color";
+      m.id = "theme-color-override";
+      m.content = t === "dark" ? "#171614" : "#F6F3EC";
+      document.head.appendChild(m);
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <div class="app-shell">
@@ -1682,7 +1728,39 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
 </script>
 
 <script>
-const APP_VERSION = "2026-12-21.1";
+const APP_VERSION = "2026-12-21.2";
+const THEME_KEY = "study-theme";
+
+function getThemePref() {
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    return (v === "light" || v === "dark") ? v : "system";
+  } catch (_) {
+    return "system";
+  }
+}
+
+function applyThemePref(pref) {
+  const next = (pref === "light" || pref === "dark") ? pref : "system";
+  try {
+    if (next === "system") localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, next);
+  } catch (_) {}
+  if (next === "system") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = next;
+  let override = document.getElementById("theme-color-override");
+  if (next === "system") {
+    if (override) override.remove();
+  } else {
+    if (!override) {
+      override = document.createElement("meta");
+      override.name = "theme-color";
+      override.id = "theme-color-override";
+      document.head.appendChild(override);
+    }
+    override.content = next === "dark" ? "#171614" : "#F6F3EC";
+  }
+}
 const QA_DIRECT_KEY = "study-qa-direct-v1";
 const QA_DIRECT_PROVIDERS = [
   ["deepseek", "DeepSeek"],
@@ -3061,8 +3139,18 @@ function renderSettings() {
   const preview = app.ui.importPreview;
   const testMessage = app.ui.settingsTestMessage || "";
   const importError = app.ui.importError || "";
+  const themePref = getThemePref();
   root.innerHTML = `
     <h1 class="h1">设置</h1>
+    <section class="panel">
+      <h2 class="h2">外观</h2>
+      <div class="theme-seg" role="group" aria-label="外观模式">
+        <button type="button" data-theme-pref="system" aria-pressed="${themePref === "system"}">跟随系统</button>
+        <button type="button" data-theme-pref="light" aria-pressed="${themePref === "light"}">浅色</button>
+        <button type="button" data-theme-pref="dark" aria-pressed="${themePref === "dark"}">深色</button>
+      </div>
+      <p class="small">深色模式下，扫描原书页默认开启护眼暗底，可随时切回原图白底。</p>
+    </section>
     <section class="panel">
       <h2 class="h2">GitHub</h2>
       <form id="gh-form" autocomplete="on">
@@ -3144,6 +3232,15 @@ function renderSettings() {
 }
 
 function wireSettings() {
+  const root = document.getElementById("page-settings");
+  if (root) {
+    root.querySelectorAll("[data-theme-pref]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyThemePref(btn.dataset.themePref);
+        renderSettings();
+      });
+    });
+  }
   const form = document.getElementById("gh-form");
   if (form) {
     form.addEventListener("submit", (event) => {

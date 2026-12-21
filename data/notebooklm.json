@@ -4,25 +4,25 @@
       "id": "M1",
       "title": "01-建筑防火",
       "units": ["U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11"],
-      "url": ""
+      "url": "https://notebook.google.com/notebook/803ad894-493c-446c-b8f6-7ed3f287e023"
     },
     {
       "id": "M2",
       "title": "02-报警与防排烟",
       "units": ["U01", "U02", "U03", "U13"],
-      "url": ""
+      "url": "https://notebook.google.com/notebook/04e9bcdc-97b7-4be4-a51f-232b330b5b18"
     },
     {
       "id": "M3",
       "title": "03-水系统与气体泡沫",
       "units": ["U14", "U15", "U16", "U17", "U18", "U19"],
-      "url": ""
+      "url": "https://notebook.google.com/notebook/6e726893-17cc-48da-b561-8eb3d1997e47"
     },
     {
       "id": "M4",
       "title": "04-特殊建筑与法规评估管理",
       "units": ["U12", "U20", "U21", "U22", "U23", "U24"],
-      "url": ""
+      "url": "https://notebook.google.com/notebook/6e33a5bc-47c3-496e-8fa8-d587b1a276d8"
     }
   ]
 }
