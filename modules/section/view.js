@@ -139,7 +139,7 @@ class SectionPage extends HTMLElement {
       return { ...q, blocks, page, label };
     });
     this.exams = exams;
-    this.questions = new Map([...exams, ...data.extra].map(q => [q.id, q]));
+    this.questions = new Map(exams.map(q => [q.id, q]));
     this.localChoices = new Map();
     let savedMode = "focus";
     try { savedMode = localStorage.getItem(MODE_KEY) || "focus"; } catch {}
@@ -187,7 +187,6 @@ class SectionPage extends HTMLElement {
           <div class="sec-q-pills" data-q-pills></div>
         </div>
         ${exams.map(questionHtml).join("")}` : "<p class=\"sec-empty\">这一节没出过真题。</p>"}
-        ${exams.length && data.extra.length ? `<details class="sec-extra"><summary>补充练习（自编题，不计进度）</summary>${data.extra.map(questionHtml).join("")}</details>` : ""}
         <div class="sec-foot-nav">
           <button type="button" data-prev-q hidden>上一题</button>
           <button type="button" data-finish hidden></button>
