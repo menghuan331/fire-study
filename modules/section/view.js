@@ -303,7 +303,10 @@ class SectionPage extends HTMLElement {
 
   renderEvidenceCard(q, blockId, pageInfo, resolved) {
     const verify = q?.verify || {};
-    const excerpt = verify.excerpt || "";
+    const extraMatch = blockId != null
+      ? (verify.extra_anchors || []).find(ea => String(ea?.anchor || "").endsWith(`:b${blockId}`))
+      : null;
+    const excerpt = (extraMatch && extraMatch.excerpt) ? extraMatch.excerpt : (verify.excerpt || "");
     const pageLabel = pageInfo?.page?.label || (q?.page ? `第 ${q.page} 页` : "教材依据");
     const regionName = pageInfo?.region?.name || "";
     const scanBtn = pageInfo
