@@ -1,9 +1,9 @@
 .qa-panel {
-  --qa-ink: var(--ink, #202a33);
-  --qa-muted: var(--ink-2, #59636d);
-  --qa-line: var(--line, #ccd4db);
-  --qa-bg: var(--panel, #f8f9fa);
-  --qa-accent: var(--accent, #326957);
+  --qa-ink: var(--ink, #1A1917);
+  --qa-muted: var(--ink-2, #57534C);
+  --qa-line: var(--line, #DFD8C8);
+  --qa-bg: var(--panel, #FFFFFF);
+  --qa-accent: var(--accent, #1F5E4B);
   min-width: 0;
   max-width: 100%;
   margin: 12px 0;

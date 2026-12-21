@@ -12,75 +12,117 @@
 <link rel="stylesheet" href="modules/section/section.css">
 <link rel="stylesheet" href="modules/home/home.css">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#c4271d">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="消考学习台">
+<meta name="theme-color" content="#F6F3EC">
 <style>
 
 :root {
-  --bg: #eef0f2;
-  --panel: #f8f9fa;
-  --ink: #1d2329;
-  --ink-2: #56606b;
-  --line: #d3d8dd;
-  --accent: #c4271d;
-  --accent-ink: #ffffff;
-  --lamp-off: #b9c0c7;
-  --lamp-read: #3d7fb8;
-  --lamp-done: #d39a12;
-  --lamp-pass: #2f9a5d;
-  --ok: #2f9a5d;
-  --warn: #b7791f;
-  --bad: #c4271d;
-  --fg: #1d2329;
-  --muted: #56606b;
-  --rx-n: #3d4148;
-  --font-display: "Iowan Old Style", "Songti SC", serif;
-  --font-body: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --bg: #F6F3EC;
+  --panel: #FFFFFF;
+  --panel-soft: #FDFBF7;
+  --ink: #1A1917;
+  --ink-2: #57534C;
+  --line: #DFD8C8;
+  --accent: #1F5E4B;
+  --accent-ink: #FFFFFF;
+  --lamp-off: #C5BDB0;
+  --lamp-read: #1F5E4B;
+  --lamp-done: #C25E00;
+  --lamp-pass: #1F5E4B;
+  --ok: #1F5E4B;
+  --warn: #C25E00;
+  --bad: #C25E00;
+  --hit-bg: #FEF5E7;
+  --hit-line: #E9C89B;
+  --fg: #1A1917;
+  --muted: #57534C;
+  --rx-n: #3D3933;
+  --font-display: "Songti SC", "STSong", "Iowan Old Style", Georgia, serif;
+  --font-body: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --r: 6px;
+  --r: 8px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #15191d;
-    --panel: #1c2126;
-    --ink: #e4e8ec;
-    --ink-2: #98a2ad;
-    --line: #2c333a;
-    --accent: #e5483c;
-    --accent-ink: #ffffff;
-    --lamp-off: #3a424a;
-    --lamp-read: #5b9bd5;
-    --lamp-done: #e3ad2e;
-    --lamp-pass: #45b878;
-    --ok: #45b878;
-    --warn: #e3ad2e;
-    --bad: #e5483c;
-    --fg: #e4e8ec;
-    --muted: #98a2ad;
-    --rx-n: #c9ccd2;
+    --bg: #171614;
+    --panel: #211F1C;
+    --panel-soft: #1C1A17;
+    --ink: #F2EEE6;
+    --ink-2: #B7B0A4;
+    --line: #36322B;
+    --accent: #4DA88B;
+    --accent-ink: #0F1C17;
+    --lamp-off: #443F37;
+    --lamp-read: #4DA88B;
+    --lamp-done: #E5984B;
+    --lamp-pass: #4DA88B;
+    --ok: #4DA88B;
+    --warn: #E5984B;
+    --bad: #E5984B;
+    --hit-bg: #352718;
+    --hit-line: #6E4B23;
+    --fg: #F2EEE6;
+    --muted: #B7B0A4;
+    --rx-n: #D4CEC3;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #15191d;
-  --panel: #1c2126;
-  --ink: #e4e8ec;
-  --ink-2: #98a2ad;
-  --line: #2c333a;
-  --accent: #e5483c;
-  --accent-ink: #ffffff;
-  --lamp-off: #3a424a;
-  --lamp-read: #5b9bd5;
-  --lamp-done: #e3ad2e;
-  --lamp-pass: #45b878;
-  --ok: #45b878;
-  --warn: #e3ad2e;
-  --bad: #e5483c;
-  --fg: #e4e8ec;
-  --muted: #98a2ad;
-  --rx-n: #c9ccd2;
+  --bg: #171614;
+  --panel: #211F1C;
+  --panel-soft: #1C1A17;
+  --ink: #F2EEE6;
+  --ink-2: #B7B0A4;
+  --line: #36322B;
+  --accent: #4DA88B;
+  --accent-ink: #0F1C17;
+  --lamp-off: #443F37;
+  --lamp-read: #4DA88B;
+  --lamp-done: #E5984B;
+  --lamp-pass: #4DA88B;
+  --ok: #4DA88B;
+  --warn: #E5984B;
+  --bad: #E5984B;
+  --hit-bg: #352718;
+  --hit-line: #6E4B23;
+  --fg: #F2EEE6;
+  --muted: #B7B0A4;
+  --rx-n: #D4CEC3;
   color-scheme: dark;
+}
+
+.sw-update-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgba(26, 25, 23, 0.16);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sw-update-toast button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sw-update-toast .btn-refresh {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 * {
@@ -783,12 +825,25 @@ function mergeStates(local, remote) {
   else if (!startedRight) startedAt = startedLeft;
   else startedAt = startedLeft <= startedRight ? startedLeft : startedRight;
 
+  const lLastAt = stamp(left, "lastRowAt") || 0;
+  const rLastAt = stamp(right, "lastRowAt") || 0;
+  const lLast = left.lastRow ? String(left.lastRow) : "";
+  const rLast = right.lastRow ? String(right.lastRow) : "";
+  let lastRow = lLast;
+  let lastRowAt = lLastAt;
+  if (rLast && (!lLast || rLastAt > lLastAt)) {
+    lastRow = rLast;
+    lastRowAt = rLastAt;
+  }
+
   return {
     sections,
     sectionsAt,
     baselineDone,
     baselineAt,
     startedAt,
+    lastRow,
+    lastRowAt,
     weeks: mergeMaps(left.weeks, right.weeks),
     cards: mergeMaps(left.cards, right.cards),
     attempts: mergeMaps(left.attempts, right.attempts),
@@ -1157,6 +1212,8 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
       baselineDone: false,
       baselineAt: 0,
       startedAt: "",
+      lastRow: "",
+      lastRowAt: 0,
       weeks: {},
       cards: {},
       attempts: {},
@@ -1272,6 +1329,8 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
       baselineDone: !!src.baselineDone,
       baselineAt: Number(src.baselineAt) || 0,
       startedAt: src.startedAt || "",
+      lastRow: src.lastRow ? String(src.lastRow) : "",
+      lastRowAt: Number(src.lastRowAt) || 0,
       weeks: src.weeks || {},
       chunks: src.chunks || {},
       flow: src.flow && typeof src.flow === "object" && !Array.isArray(src.flow) ? src.flow : {},
@@ -1358,6 +1417,8 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
         if (Object.prototype.hasOwnProperty.call(json, "baselineDone")) remote.baselineDone = !!json.baselineDone;
         if (Object.prototype.hasOwnProperty.call(json, "baselineAt")) remote.baselineAt = Number(json.baselineAt) || 0;
         if (json.startedAt) remote.startedAt = String(json.startedAt);
+        if (json.lastRow) remote.lastRow = String(json.lastRow);
+        if (Object.prototype.hasOwnProperty.call(json, "lastRowAt")) remote.lastRowAt = Number(json.lastRowAt) || 0;
         remote.weeks = json.weeks || {};
         remote.chunks = json.chunks && typeof json.chunks === "object" && !Array.isArray(json.chunks) ? json.chunks : {};
         if (json.flow && typeof json.flow === "object" && !Array.isArray(json.flow)) remote.flow = json.flow;
@@ -1443,7 +1504,7 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
     return data;
   }
 
-  async function loadSnapshot() {
+  async function loadSnapshot(knownHead) {
     const cfg = config || {};
     const ref = await request("GET", `/git/ref/heads/${encodeURIComponent(cfg.branch || "")}`);
     const headSha = ref && ref.object && ref.object.sha;
@@ -1451,6 +1512,7 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
       const err = new Error("找不到分支");
       throw err;
     }
+    if (knownHead && headSha === knownHead) return { headSha, unchanged: true };
     if (snapshot && snapshot.headSha === headSha) return snapshot;
     const commit = await request("GET", `/git/commits/${headSha}`);
     const treeSha = commit && commit.tree && commit.tree.sha;
@@ -1458,23 +1520,39 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
       const err = new Error("找不到目录树");
       throw err;
     }
-    const tree = await request("GET", `/git/trees/${treeSha}?recursive=1`);
-    if (tree && tree.truncated) {
+    // 只读根树 + 进度子树，避免每次冷启动拉全仓 3600+ 文件的递归树。
+    const rootTree = await request("GET", `/git/trees/${treeSha}`);
+    if (rootTree && rootTree.truncated) {
       const err = new Error("远端文件没读全");
       throw err;
     }
+    const progressDir = ((rootTree && rootTree.tree) || []).find(
+      (item) => item && item.type === "tree" && item.path === "进度"
+    );
     const texts = new Map();
-    const blobs = ((tree && tree.tree) || []).filter((item) => item && item.type === "blob" && isProgressJson(item.path));
-    for (const item of blobs) {
-      const blob = await request("GET", `/git/blobs/${item.sha}`);
-      texts.set(item.path, decodeBlob(blob));
+    if (progressDir && progressDir.sha) {
+      const subTree = await request("GET", `/git/trees/${progressDir.sha}?recursive=1`);
+      if (subTree && subTree.truncated) {
+        const err = new Error("远端文件没读全");
+        throw err;
+      }
+      const blobs = ((subTree && subTree.tree) || [])
+        .filter((item) => item && item.type === "blob" && String(item.path || "").endsWith(".json"))
+        .map((item) => ({ path: `${PROGRESS_PREFIX}${item.path}`, sha: item.sha }));
+      const fetched = await Promise.all(blobs.map(async (item) => {
+        const blob = await request("GET", `/git/blobs/${item.sha}`);
+        return [item.path, decodeBlob(blob)];
+      }));
+      for (const [filePath, text] of fetched) texts.set(filePath, text);
     }
     snapshot = { headSha, treeSha, texts, state: stateFromTexts(texts) };
     return snapshot;
   }
 
-  async function pull() {
-    const current = await loadSnapshot();
+  async function pull(opts) {
+    const knownHead = opts && typeof opts.knownHeadSha === "string" ? opts.knownHeadSha : "";
+    const current = await loadSnapshot(knownHead);
+    if (current && current.unchanged) return { headSha: current.headSha, unchanged: true };
     return { headSha: current.headSha, state: publicState(current.state) };
   }
 
@@ -1604,7 +1682,7 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
 </script>
 
 <script>
-const APP_VERSION = "2026-12-07.2";
+const APP_VERSION = "2026-12-21.1";
 const QA_DIRECT_KEY = "study-qa-direct-v1";
 const QA_DIRECT_PROVIDERS = [
   ["deepseek", "DeepSeek"],
@@ -1846,6 +1924,8 @@ function createDefaultState() {
     startedAt: shanghaiToday(),
     baselineDone: false,
     baselineAt: 0,
+    lastRow: "",
+    lastRowAt: 0,
     cards: {},
     attempts: {},
     weeks: {},
@@ -2003,6 +2083,8 @@ function coerceState(input, options) {
     baselineDone: !!src.baselineDone,
     baselineAt: src.baselineAt == null || src.baselineAt === "" ? 0 : (Number(src.baselineAt) || 0),
     startedAt: src.startedAt ? String(src.startedAt) : (fillStarted ? shanghaiToday() : ""),
+    lastRow: src.lastRow ? String(src.lastRow) : "",
+    lastRowAt: Number(src.lastRowAt) || 0,
     cards: {},
     attempts: {},
     weeks: {},
@@ -2801,8 +2883,14 @@ async function pullOnly() {
   try {
     flushEditors();
     const client = getSync();
-    const pulled = await client.pull();
+    const pulled = await client.pull({ knownHeadSha: !app.sync.dirty ? app.sync.remoteSha : "" });
     app.sync.initialPullSettled = true;
+    if (pulled.unchanged) {
+      app.sync.remoteSha = pulled.headSha || app.sync.remoteSha;
+      persistSyncMeta();
+      markSynced(false);
+      return;
+    }
     applyMerge(pulled.state);
     app.sync.remoteSha = pulled.headSha || "";
     persistSyncMeta();
@@ -3032,6 +3120,21 @@ function renderSettings() {
       </div>
     </section>
     <section class="panel">
+      <h2 class="h2">配对新设备（iPhone / Mac）</h2>
+      <p class="small">把 GitHub 令牌和答疑模型配置打包成一次性链接，发到自己的另一台设备点开即配好。<strong>含你的私密令牌，切勿转发他人。</strong></p>
+      <div class="button-row">
+        <button id="settings-pair-copy" class="btn btn-secondary tap-target" type="button">复制配对链接</button>
+      </div>
+      <div class="field">
+        <label for="settings-pair-input" class="label">导入配对码 / 链接</label>
+        <input id="settings-pair-input" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴 #pair=... 链接">
+      </div>
+      <div class="button-row">
+        <button id="settings-pair-import" class="btn btn-secondary tap-target" type="button">导入配置</button>
+      </div>
+      <p id="settings-pair-msg" class="small" ${app.ui.pairMessage ? "" : "hidden"}>${escapeHtml(app.ui.pairMessage || "")}</p>
+    </section>
+    <section class="panel">
       <p class="settings-note">令牌只存在这台设备上。生成方法见 <a href="./令牌设置.html">令牌设置说明</a>。</p>
     </section>
     <p class="app-version mono">版本 ${escapeHtml(APP_VERSION)}</p>
@@ -3139,6 +3242,36 @@ function wireSettings() {
       requestPush("manual");
     });
   }
+  const pairCopyBtn = document.getElementById("settings-pair-copy");
+  if (pairCopyBtn) {
+    pairCopyBtn.addEventListener("click", async () => {
+      const payload = { github: loadGithubConfig(), qa: loadDirectConfig() };
+      const link = `${location.origin}${location.pathname}#pair=${encodePairPayload(payload)}`;
+      try {
+        await navigator.clipboard.writeText(link);
+        app.ui.pairMessage = "已复制配对链接（含私密令牌，仅发给自己设备）。";
+      } catch (_) {
+        app.ui.pairMessage = `请手动复制：${link}`;
+      }
+      render();
+    });
+  }
+  const pairImportBtn = document.getElementById("settings-pair-import");
+  if (pairImportBtn) {
+    pairImportBtn.addEventListener("click", () => {
+      const input = document.getElementById("settings-pair-input");
+      const raw = input ? input.value.trim() : "";
+      if (!raw) {
+        app.ui.pairMessage = "请先粘贴配对链接。";
+        render();
+        return;
+      }
+      const ok = applyPairHash(raw);
+      app.ui.pairMessage = ok ? "已导入配对配置，正在同步…" : "配对链接格式不正确。";
+      render();
+      if (ok) initialSync();
+    });
+  }
   const exportBtn = document.getElementById("settings-export");
   if (exportBtn) exportBtn.addEventListener("click", () => exportProgress());
   const importInput = document.getElementById("settings-import");
@@ -3190,13 +3323,25 @@ function wireSettings() {
   }
 }
 
+function showSwUpdateToast() {
+  if (document.getElementById("sw-update-toast")) return;
+  const bar = document.createElement("div");
+  bar.id = "sw-update-toast";
+  bar.className = "sw-update-toast";
+  bar.setAttribute("role", "status");
+  bar.innerHTML = '<span>学习台已准备好新版本</span><button type="button" class="btn-refresh" id="sw-refresh-now">立即刷新</button><button type="button" id="sw-refresh-later">稍后</button>';
+  document.body.appendChild(bar);
+  bar.querySelector("#sw-refresh-now").addEventListener("click", () => location.reload());
+  bar.querySelector("#sw-refresh-later").addEventListener("click", () => bar.remove());
+}
+
 function registerServiceWorker() {
   if (!navigator.serviceWorker) return;
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!hadController || swControllerReload) return;
     swControllerReload = true;
-    location.reload();
+    showSwUpdateToast();
   });
   navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((registration) => {
     const check = () => registration.update().catch(() => {});
@@ -3652,15 +3797,8 @@ async function loadStudyBlobUrl(repoPath, filename) {
   };
   const cached = await cachedStudyResponse(repoPath);
   if (cached) {
-    await remember(cached);
-    fetchStudyResponse(repoPath).then(async (res) => {
-      const clone = res.clone();
-      await cacheStudyResponse(repoPath, clone);
-      const previous = app.study.imageUrls[filename];
-      await remember(res);
-      if (previous !== app.study.imageUrls[filename] && app.ui.tab === "flow") render();
-    }).catch(() => {});
-    return app.study.imageUrls[filename];
+    // 教材原页扫描图属于不可变静态资源：命中本地缓存后直接返回，避免重复联网。
+    return remember(cached);
   }
   const res = await fetchStudyResponse(repoPath);
   const clone = res.clone();
@@ -3829,12 +3967,128 @@ function completeLearnChunk(meta) {
 }
 
 function hashRoute() {
-  let key = (location.hash || "").replace(/^#/, "");
+  let raw = (location.hash || "").replace(/^#/, "");
+  if (raw.startsWith("pair=")) return { tab: "home", chunkId: "", pair: raw.slice(5) };
+  const qIndex = raw.indexOf("?");
+  let key = qIndex >= 0 ? raw.slice(0, qIndex) : raw;
+  const query = qIndex >= 0 ? raw.slice(qIndex + 1) : "";
   try { key = decodeURIComponent(key); } catch (_) {}
-  if (key === "review") return { tab: "flow", review: true, chunkId: "" };
-  if (key.startsWith("sec-")) return { tab: "flow", row: key.slice(4), chunkId: "" };
+  const params = {};
+  if (query) {
+    for (const part of query.split("&")) {
+      if (!part) continue;
+      const eq = part.indexOf("=");
+      const k = eq >= 0 ? part.slice(0, eq) : part;
+      const v = eq >= 0 ? part.slice(eq + 1) : "";
+      try { params[decodeURIComponent(k)] = decodeURIComponent(v); } catch (_) { params[k] = v; }
+    }
+  }
+  if (key === "review") {
+    const lim = Number(params.limit) || 0;
+    return { tab: "flow", review: true, reviewLimit: lim > 0 ? lim : 0, chunkId: "" };
+  }
+  if (key.startsWith("sec-")) {
+    return { tab: "flow", row: key.slice(4), focusQid: params.q || "", chunkId: "" };
+  }
   if (key === "settings") return { tab: key, chunkId: "" };
   return { tab: "home", chunkId: "" };
+}
+
+function encodePairPayload(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodePairPayload(raw) {
+  try {
+    let token = String(raw || "").trim();
+    const idx = token.indexOf("#pair=");
+    if (idx >= 0) token = token.slice(idx + 6);
+    if (token.startsWith("pair=")) token = token.slice(5);
+    token = token.replace(/-/g, "+").replace(/_/g, "/");
+    while (token.length % 4) token += "=";
+    const bin = atob(token);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  } catch (_) {
+    return null;
+  }
+}
+
+function applyPairHash(raw) {
+  const data = decodePairPayload(raw);
+  if (!data || typeof data !== "object") return false;
+  if (data.github && typeof data.github === "object") saveGithubConfig(data.github);
+  if (data.qa && typeof data.qa === "object" && data.qa.provider) {
+    try { localStorage.setItem(QA_DIRECT_KEY, JSON.stringify(data.qa)); } catch (_) {}
+  }
+  return true;
+}
+
+const OFFLINE_UNITS_KEY = "study-offline-units";
+function loadOfflineUnits() {
+  try { return new Set(JSON.parse(localStorage.getItem(OFFLINE_UNITS_KEY) || "[]")); } catch (_) { return new Set(); }
+}
+function saveOfflineUnits(set) {
+  try { localStorage.setItem(OFFLINE_UNITS_KEY, JSON.stringify([...set])); } catch (_) {}
+}
+const cachingUnits = new Map();
+async function cacheUnitOffline(unitId) {
+  if (!unitId || !canReadRepo() || cachingUnits.has(unitId)) return;
+  const unit = app.data?.sections?.units?.find((u) => u.id === unitId);
+  if (!unit) return;
+  const paths = [`教材/${unitId}/index.json`];
+  for (const s of unit.sections || []) {
+    paths.push(`教材/${unitId}/sections/${s.row}.json`);
+    for (const cid of s.chunks || []) paths.push(`教材/${unitId}/chunks/${cid}.json`);
+  }
+  cachingUnits.set(unitId, { done: 0, total: paths.length });
+  render();
+  let done = 0;
+  for (let i = 0; i < paths.length; i += 4) {
+    const batch = paths.slice(i, i + 4);
+    await Promise.all(batch.map(async (p) => {
+      try { await loadStudyText(p); } catch (_) {}
+      done += 1;
+    }));
+    cachingUnits.set(unitId, { done, total: paths.length });
+    render();
+  }
+  cachingUnits.delete(unitId);
+  const offline = loadOfflineUnits();
+  offline.add(unitId);
+  saveOfflineUnits(offline);
+  render();
+}
+
+const prefetchedSections = new Set();
+function prefetchSection(unitId, row) {
+  // mockrepo=1 模式下不预拉私有教材，避免首页请求任何私有文件。
+  if (mockRepoOn() || !hasToken() || !unitId || !row) return;
+  const key = `${unitId}:${row}`;
+  if (prefetchedSections.has(key) || app.study.sections[row]) return;
+  prefetchedSections.add(key);
+  setTimeout(() => {
+    Promise.all([
+      loadStudyText(`教材/${unitId}/sections/${row}.json`),
+      app.study.indexes[unitId] ? null : loadStudyText(`教材/${unitId}/index.json`)
+    ]).catch(() => {});
+  }, 600);
+}
+
+function notebookLmForUnit(unitId) {
+  const mods = app.data?.notebooklm?.modules || [];
+  return mods.find((m) => Array.isArray(m.units) && m.units.includes(unitId)) || null;
+}
+
+async function loadSectionChunk(unitId, chunkId) {
+  if (!unitId || !chunkId) return null;
+  if (app.study.bodies[chunkId]) return app.study.bodies[chunkId];
+  await loadStudyText(`教材/${unitId}/chunks/${chunkId}.json`);
+  return app.study.bodies[chunkId] || null;
 }
 
 function renderTex(tex, display) {
@@ -5274,7 +5528,7 @@ function sectionNotice(root, message, retry) {
   }
 }
 
-function renderSectionPage(root, row) {
+function renderSectionPage(root, row, focusQid = "") {
   const catalog = app.data?.sections;
   const unit = catalog?.units.find(unit => unit.sections.some(s => s.row === row));
   if (!unit) {
@@ -5290,6 +5544,16 @@ function renderSectionPage(root, row) {
   try {
     if (localStorage.getItem("study-last-row") !== row) localStorage.setItem("study-last-row", row);
   } catch {}
+  if (app.state && app.state.lastRow !== row) {
+    app.state.lastRow = row;
+    app.state.lastRowAt = Date.now();
+    saveStateToLocal();
+    if (hasToken()) {
+      app.sync.dirty = true;
+      clearTimeout(app.sync.debounce);
+      app.sync.debounce = setTimeout(() => requestPush("debounce"), 20000);
+    }
+  }
   const data = app.study.sections[row];
   const status = sectionLoads.get(row);
   if (status || !sectionView || !data || !app.study.indexes[unit.id]) {
@@ -5314,12 +5578,25 @@ function renderSectionPage(root, row) {
     return;
   }
   const next = unit.sections[unit.sections.findIndex(s => s.row === row) + 1];
+  if (next) prefetchSection(unit.id, next.row);
   sectionView.renderSection(root, data, {
+    unitId: unit.id,
     unitTitle: unit.title,
+    focusQid,
+    notebooklm: notebookLmForUnit(unit.id),
     question: id => app.derived.questionById.get(id),
     latestTry, onMenu: openFlowMenu,
     onAnswer: (id, choice) => submitAnswer(app.derived.questionById.get(id), choice),
     loadImage: path => loadStudyBlobUrl(path, path),
+    loadChunk: (chunkId) => loadSectionChunk(unit.id, chunkId),
+    chunkForBlock(blockId) {
+      for (const cid of data.chunks) {
+        const body = app.study.bodies[cid];
+        if (body?.blocks?.some(b => Number(b.id) === Number(blockId))) return { chunkId: cid, body };
+      }
+      return null;
+    },
+    chunkMeta: findChunkMeta,
     mountQa: (slot, block, page, name) => mountSectionQa(slot, data, block, page, name),
     askedBlocks() {
       const ids = new Set();
@@ -5336,10 +5613,10 @@ function renderSectionPage(root, row) {
   });
 }
 
-function renderFlowPage(row) {
+function renderFlowPage(row, focusQid = "", reviewLimit = 0) {
   const root = document.getElementById("page-flow");
   if (!root || app.ui.tab !== "flow") return;
-  if (row !== undefined) return renderSectionPage(root, row);
+  if (row !== undefined) return renderSectionPage(root, row, focusQid);
   const today = shanghaiToday();
   if (flowReviewDate !== today) {
     flowReviewDate = today;
@@ -5370,7 +5647,12 @@ function renderFlowPage(row) {
     loadFlowModules();
     return;
   }
-  if (!app.ui.flowReviewBatch) app.ui.forceReview = true;
+  if (!app.ui.flowReviewBatch) {
+    app.ui.forceReview = true;
+    if (reviewLimit > 0) {
+      saveFlowReviewBatch({ date: today, size: reviewLimit, manual: true, extra: reviewExtraCount(today) });
+    }
+  }
   if (!renderFlowReview(root, today)) {
     history.replaceState(null, "", "#home");
     render();
@@ -5405,9 +5687,33 @@ function renderDirectory(entering) {
       .then(render);
     return;
   }
-  homeView.renderHome(root, { entering, units: app.data.sections.units, bank: app.data.questions.questions,
-    latestTry, chunkDone, reviewCount: getReviewQueue(shanghaiToday()).length,
-    onReview: startFlowReview, onMenu: openFlowMenu, escapeHtml });
+  let localLastRow = "";
+  try { localLastRow = localStorage.getItem("study-last-row") || ""; } catch {}
+  const effectiveLastRow = app.state.lastRow || localLastRow;
+  const units = app.data.sections.units;
+  const resumeUnit = units.find(u => u.sections.some(s => s.row === effectiveLastRow))
+    || units.find(u => u.sections.some(s => s.questions.some(id => !latestTry(id))));
+  const resumeSec = resumeUnit && (resumeUnit.sections.find(s => s.row === effectiveLastRow)
+    || resumeUnit.sections.find(s => s.questions.some(id => !latestTry(id))));
+  if (resumeUnit && resumeSec) prefetchSection(resumeUnit.id, resumeSec.row);
+  homeView.renderHome(root, {
+    entering,
+    units,
+    bank: app.data.questions.questions,
+    lastRow: effectiveLastRow,
+    latestTry,
+    chunkDone,
+    reviewCount: getReviewQueue(shanghaiToday()).length,
+    examDays: Math.max(0, diffDaysYmd(shanghaiToday(), EXAM_DATE)),
+    canCache: canReadRepo(),
+    offlineUnits: loadOfflineUnits(),
+    cachingUnits,
+    onCacheUnit: cacheUnitOffline,
+    notebookLmForUnit,
+    onReview: startFlowReview,
+    onMenu: openFlowMenu,
+    escapeHtml
+  });
 }
 
 function renderPages() {
@@ -5447,14 +5753,14 @@ function render() {
     const countdown = document.getElementById("exam-countdown");
     if (countdown) countdown.innerHTML = `距考试 <span class="mono">--</span> 天`;
     renderSyncStatus();
-    renderFlowPage(route.row);
+    renderFlowPage(route.row, route.focusQid, route.reviewLimit);
     return;
   }
   if (shouldActivateSkeletons(hasToken(), app.sync.initialPullSettled)) {
     ensureSkeletonActivation(today);
   }
   renderStatusBar(today);
-  renderFlowPage(route.row);
+  renderFlowPage(route.row, route.focusQid, route.reviewLimit);
 }
 
 function wireRouting() {
@@ -5484,6 +5790,12 @@ function wireRouting() {
 
 async function boot() {
   app.githubConfig = loadGithubConfig();
+  const pairMatch = /^#pair=(.+)$/.exec(location.hash || "");
+  if (pairMatch) {
+    applyPairHash(pairMatch[1]);
+    history.replaceState(null, "", "#home");
+    app.ui.pairMessage = "已通过配对链接导入配置。";
+  }
   loadSyncMeta();
   await loadStateFromLocal();
   loadQaModule();
@@ -5496,14 +5808,15 @@ async function boot() {
   render();
 
   try {
-    const [map, schedule, cards, questions, sections] = await Promise.all([
+    const [map, schedule, cards, questions, sections, notebooklm] = await Promise.all([
       fetchJson("data/map.json", "data/map.json"),
       fetchJson("data/schedule.json", "data/schedule.json"),
       fetchJson("data/cards.json", "data/cards.json"),
       fetchJson("data/questions.json", "data/questions.json"),
-      loadSectionCatalog()
+      loadSectionCatalog(),
+      fetch("data/notebooklm.json").then(r => r.ok ? r.json() : { modules: [] }).catch(() => ({ modules: [] }))
     ]);
-    app.data = { map, schedule, cards, questions, sections };
+    app.data = { map, schedule, cards, questions, sections, notebooklm };
     buildIndexes();
     render();
   } catch (err) {

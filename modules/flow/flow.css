@@ -1,10 +1,10 @@
 body.is-flow {
-  --flow-bg: #f7f3ea;
-  --flow-ink: #1c1915;
-  --flow-muted: #5c564c;
-  --flow-line: #e4dccf;
-  --flow-accent: #326957;
-  --flow-wrong: #8c5e55;
+  --flow-bg: var(--bg);
+  --flow-ink: var(--ink);
+  --flow-muted: var(--ink-2);
+  --flow-line: var(--line);
+  --flow-accent: var(--accent);
+  --flow-wrong: var(--bad);
   background: var(--flow-bg);
   color: var(--flow-ink);
 }
@@ -39,22 +39,22 @@ body.is-flow .main-column {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body.is-flow {
-    --flow-bg: #1a1814;
-    --flow-ink: #f3efe6;
-    --flow-muted: #c3bbae;
-    --flow-line: #3a342c;
-    --flow-accent: #9bc8b4;
-    --flow-wrong: #c3968c;
+    --flow-bg: var(--bg);
+    --flow-ink: var(--ink);
+    --flow-muted: var(--ink-2);
+    --flow-line: var(--line);
+    --flow-accent: var(--accent);
+    --flow-wrong: var(--bad);
   }
 }
 
 :root[data-theme="dark"] body.is-flow {
-  --flow-bg: #1a1814;
-  --flow-ink: #f3efe6;
-  --flow-muted: #c3bbae;
-  --flow-line: #3a342c;
-  --flow-accent: #9bc8b4;
-  --flow-wrong: #c3968c;
+  --flow-bg: var(--bg);
+  --flow-ink: var(--ink);
+  --flow-muted: var(--ink-2);
+  --flow-line: var(--line);
+  --flow-accent: var(--accent);
+  --flow-wrong: var(--bad);
 }
 
 body.is-flow .app-shell {

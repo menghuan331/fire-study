@@ -1,4 +1,4 @@
-const CACHE_VERSION = "study-v57";
+const CACHE_VERSION = "study-v58";
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE = [
@@ -9,6 +9,7 @@ const PRECACHE = [
   "./data/schedule.json",
   "./data/cards.json",
   "./data/questions.json",
+  "./data/notebooklm.json",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
