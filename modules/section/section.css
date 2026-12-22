@@ -288,6 +288,44 @@ study-section [data-source] {
   color: var(--ink-2);
   font-size: 14px;
 }
+.sec-done-card {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sec-done-head {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.sec-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#page-flow .sec-done-actions button,
+#page-flow .sec-done-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+#page-flow .sec-done-next {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
 .sec-foot-nav {
   margin-top: auto;
   padding-top: 10px;

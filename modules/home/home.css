@@ -177,11 +177,39 @@ body:has(#page-home:not([hidden])) .app-shell {
 }
 #page-home .home-nav-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  padding: 14px 20px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 12px 20px;
   border-bottom: 1px solid var(--line);
   background: var(--panel-soft, var(--panel));
+}
+#page-home .home-nav-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+#page-home .home-filter-btn {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#page-home .home-filter-btn[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--accent);
+  font-weight: 600;
+}
+#page-home .home-empty-unit {
+  margin: 4px 12px;
+  font-size: 13px;
+  color: var(--ink-2);
 }
 #page-home .home-nav-head h2 {
   margin: 0;

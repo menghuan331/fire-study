@@ -1728,7 +1728,7 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
 </script>
 
 <script>
-const APP_VERSION = "2026-12-21.4";
+const APP_VERSION = "2026-12-22.1";
 const THEME_KEY = "study-theme";
 
 function getThemePref() {
@@ -5674,8 +5674,16 @@ function renderSectionPage(root, row, focusQid = "") {
     }
     return;
   }
-  const next = unit.sections[unit.sections.findIndex(s => s.row === row) + 1];
-  if (next) prefetchSection(unit.id, next.row);
+  const allSections = app.data.sections.units.flatMap(u => u.sections.map(s => ({ unit: u, section: s })));
+  const curGlobalIdx = allSections.findIndex(item => item.section.row === row);
+  const startGlobal = curGlobalIdx >= 0 ? curGlobalIdx + 1 : 0;
+  const hasUnfinishedExam = item => item.section.questions.length > 0 && item.section.questions.some(id => !latestTry(id));
+  const hasExam = item => item.section.questions.length > 0;
+  const nextItem = allSections.slice(startGlobal).find(hasUnfinishedExam)
+    || allSections.slice(startGlobal).find(hasExam)
+    || allSections.slice(0, startGlobal).find(hasUnfinishedExam)
+    || null;
+  if (nextItem) prefetchSection(nextItem.unit.id, nextItem.section.row);
   sectionView.renderSection(root, data, {
     unitId: unit.id,
     unitTitle: unit.title,
@@ -5706,7 +5714,8 @@ function renderSectionPage(root, row, focusQid = "") {
     finish() {
       for (const id of data.chunks) if (!chunkDone(id)) markChunkDone(findChunkMeta(id));
     },
-    nextHash: next ? `#sec-${encodeURIComponent(next.row)}` : "#home"
+    nextHash: nextItem ? `#sec-${encodeURIComponent(nextItem.section.row)}` : "#home",
+    nextLabel: nextItem ? `下一节：${nextItem.unit.id} · ${nextItem.section.title}（${nextItem.section.questions.length} 题）` : "回目录"
   });
 }
 

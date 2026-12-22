@@ -1,5 +1,6 @@
 // 展开状态和滚动位置只在当前标签页保留，最近学习的节由学习页同步到 state.lastRow。
 const placeKey = "study-home-place";
+const ONLY_EXAM_KEY = "study-home-only-exam";
 let place = {};
 try { place = JSON.parse(sessionStorage.getItem(placeKey)) || {}; } catch {}
 let previousHtml;
@@ -39,11 +40,26 @@ export function renderHome(root, {
   escapeHtml
 }) {
   let localLastRow = "";
-  try { localLastRow = localStorage.getItem("study-last-row") || ""; } catch {}
+  let onlyExam = true;
+  try {
+    localLastRow = localStorage.getItem("study-last-row") || "";
+    if (localStorage.getItem(ONLY_EXAM_KEY) === "0") onlyExam = false;
+  } catch {}
   const lastRow = syncedLastRow || localLastRow;
   const sections = units.flatMap(unit => unit.sections);
-  const resume = sections.find(s => s.row === lastRow)
-    || sections.find(s => s.questions.some(id => !latestTry(id)));
+  const emptyCount = sections.filter(s => !s.questions.length).length;
+  const isActionable = s => s.questions.length > 0 && s.questions.some(id => !latestTry(id));
+  const lastIdx = sections.findIndex(s => s.row === lastRow);
+  let resume = null;
+  if (lastIdx >= 0 && isActionable(sections[lastIdx])) {
+    resume = sections[lastIdx];
+  } else {
+    const start = lastIdx >= 0 ? lastIdx + 1 : 0;
+    resume = sections.slice(start).find(isActionable)
+      || sections.slice(0, start).find(isActionable)
+      || sections.find(s => s.row === lastRow)
+      || sections[0];
+  }
   const resumeUnit = resume && units.find(unit => unit.sections.includes(resume));
   const openUnits = new Set(place.units || (resumeUnit ? [resumeUnit.id] : []));
   const score = ids => count(new Set(ids), latestTry);
@@ -77,6 +93,10 @@ export function renderHome(root, {
     const nlmLink = nlm && nlm.url
       ? `<a class="home-nlm-link" href="${escapeHtml(nlm.url)}" target="_blank" rel="noopener">NotebookLM</a>`
       : "";
+    const visibleSections = onlyExam ? unit.sections.filter(s => s.questions.length > 0) : unit.sections;
+    const bodyContent = visibleSections.length
+      ? visibleSections.map(rowHtml).join("")
+      : `<p class="home-empty-unit">本单元暂无历年真题节</p>`;
     return `<div class="home-unit">
       <div class="home-unit-head">
         <button type="button" data-unit="${escapeHtml(unit.id)}"
@@ -87,7 +107,7 @@ export function renderHome(root, {
         </button>
         ${(nlmLink || cacheBtn) ? `<span class="home-unit-tools">${nlmLink}${cacheBtn}</span>` : ""}
       </div>
-      <div class="home-unit-body" id="home-${escapeHtml(unit.id)}"${open ? "" : " hidden"}>${unit.sections.map(rowHtml).join("")}</div>
+      <div class="home-unit-body" id="home-${escapeHtml(unit.id)}"${open ? "" : " hidden"}>${bodyContent}</div>
     </div>`;
   }).join("");
 
@@ -143,7 +163,10 @@ export function renderHome(root, {
       <nav class="home-nav" aria-label="教材目录">
         <div class="home-nav-head">
           <h2>教材目录 · ${units.length} 个单元</h2>
-          <small>共 ${sections.length} 节</small>
+          <div class="home-nav-tools">
+            ${emptyCount ? `<button type="button" class="home-filter-btn" data-toggle-empty aria-pressed="${!onlyExam}">${onlyExam ? `显示无题节 (${emptyCount})` : "只看真题节"}</button>` : ""}
+            <small>共 ${sections.length - (onlyExam ? emptyCount : 0)} 节</small>
+          </div>
         </div>
         ${unitHtml}
       </nav>
@@ -165,6 +188,17 @@ export function renderHome(root, {
     if (!button) return;
     if (button.hasAttribute("data-menu")) return onMenu();
     if (button.hasAttribute("data-review")) return onReview();
+    if (button.hasAttribute("data-toggle-empty")) {
+      onlyExam = !onlyExam;
+      try { localStorage.setItem(ONLY_EXAM_KEY, onlyExam ? "1" : "0"); } catch {}
+      renderHome(root, {
+        entering: false,
+        units, bank, lastRow: syncedLastRow, latestTry, chunkDone, reviewCount,
+        examDays, canCache, offlineUnits, cachingUnits, onCacheUnit,
+        notebookLmForUnit, onReview, onMenu, escapeHtml
+      });
+      return;
+    }
     if (button.hasAttribute("data-cache-unit")) {
       return onCacheUnit && onCacheUnit(button.dataset.cacheUnit);
     }

@@ -96,6 +96,69 @@ function parseHtmlTable(md) {
   return { tableTitle, headers, keyCol, groups };
 }
 
+function listStyleFor(md) {
+  const s = String(md || "").replace(/^\s*\*\*/, "").trim();
+  if (/^（\d+）/.test(s)) return "cn-paren";
+  if (/^\d+）/.test(s)) return "paren";
+  if (/^[①-⑩]/.test(s)) return "circle";
+  if (/^\d+[\.、](?!\d)/.test(s)) return "dot";
+  return "";
+}
+
+function stripMdBold(md) {
+  return String(md || "").replace(/\*\*([^*]+)\*\*/g, "$1").trim();
+}
+
+function collectContiguousList(blocks, blockId) {
+  if (!Array.isArray(blocks) || blockId == null) return null;
+  const idx = blocks.findIndex(b => Number(b.id) === Number(blockId));
+  if (idx < 0) return null;
+  const cur = blocks[idx];
+  const curPlain = stripMdBold(cur.md);
+  let style = cur.kind === "para" ? listStyleFor(curPlain) : "";
+  let start = idx;
+  let end = idx;
+  let leadIn = "";
+  let leadIdx = -1;
+
+  if (style) {
+    while (start > 0 && blocks[start - 1].kind === "para" && listStyleFor(stripMdBold(blocks[start - 1].md)) === style && (end - start + 1) < 12) {
+      start -= 1;
+    }
+    while (end + 1 < blocks.length && blocks[end + 1].kind === "para" && listStyleFor(stripMdBold(blocks[end + 1].md)) === style && (end - start + 1) < 12) {
+      end += 1;
+    }
+    leadIdx = start - 1;
+  } else if (cur.kind === "para" && /[：:]\s*$/.test(curPlain) && idx + 1 < blocks.length && blocks[idx + 1].kind === "para") {
+    style = listStyleFor(stripMdBold(blocks[idx + 1].md));
+    if (style) {
+      leadIn = curPlain;
+      start = idx + 1;
+      end = idx + 1;
+      while (end + 1 < blocks.length && blocks[end + 1].kind === "para" && listStyleFor(stripMdBold(blocks[end + 1].md)) === style && (end - start + 1) < 12) {
+        end += 1;
+      }
+      leadIdx = idx - 1;
+    }
+  }
+
+  if (!style || end - start + 1 < 2) return null;
+  const items = blocks.slice(start, end + 1).map(b => ({ id: b.id, text: stripMdBold(b.md) }));
+  const heads = [];
+  for (let i = leadIdx, n = 0; i >= 0 && n < 2; i -= 1, n += 1) {
+    const b = blocks[i];
+    const p = stripMdBold(b.md);
+    if (!p || p.startsWith("#")) break;
+    if (b.kind === "bold" || (b.kind === "para" && /[：:]\s*$/.test(p))) {
+      heads.unshift(p.replace(/[。．]$/, ""));
+    } else {
+      break;
+    }
+  }
+  if (leadIn) heads.push(leadIn);
+  return { title: heads.join(" · "), items };
+}
+
 function splitClauses(text) {
   return String(text || "")
     .split(/\n+|(?=(?:^|[。；;！!\s])\d+[\.、](?!\d))/)
@@ -187,6 +250,7 @@ class SectionPage extends HTMLElement {
           <div class="sec-q-pills" data-q-pills></div>
         </div>
         ${exams.map(questionHtml).join("")}` : "<p class=\"sec-empty\">这一节没出过真题。</p>"}
+        <div class="sec-done-card" data-done-card hidden></div>
         <div class="sec-foot-nav">
           <button type="button" data-prev-q hidden>上一题</button>
           <button type="button" data-finish hidden></button>
@@ -424,8 +488,23 @@ class SectionPage extends HTMLElement {
 
     // 段落类或尚未加载 chunk 时的 instant Layer 1 卡片
     let bodyHtml = "";
-    if (block?.md) {
-      const plain = String(block.md).replace(/\*\*([^*]+)\*\*/g, "$1").trim();
+    let cardTitle = regionName || "命中原文";
+    let pillLabel = "精炼摘录";
+    const listGroup = block ? collectContiguousList(resolved?.body?.blocks, blockId) : null;
+    if (listGroup && listGroup.items.length >= 2) {
+      const exNorm = normText(excerpt);
+      if (listGroup.title) cardTitle = listGroup.title;
+      pillLabel = `同组 ${listGroup.items.length} 条`;
+      bodyHtml = `<div class="sec-ev-clauses">${listGroup.items.map((item, idx) => {
+        const cNorm = normText(item.text);
+        const isKey = Number(item.id) === Number(blockId) || (exNorm && cNorm && (exNorm.includes(cNorm.slice(0, 14)) || cNorm.includes(exNorm.slice(0, 14))));
+        return `<div class="sec-ev-clause${isKey ? " is-key" : ""}">
+          <span class="sec-ev-num">${idx + 1}</span>
+          <div class="sec-ev-text">${isKey ? '<span class="sec-ev-tag">本题考点</span>' : ""}${escapeText(item.text)}</div>
+        </div>`;
+      }).join("")}</div>`;
+    } else if (block?.md) {
+      const plain = stripMdBold(block.md);
       const shortEx = excerpt.replace(/…$/, "").trim().slice(0, 48);
       const hitAt = shortEx ? plain.indexOf(shortEx) : -1;
       if (hitAt >= 0) {
@@ -446,11 +525,11 @@ class SectionPage extends HTMLElement {
     this.evPanel.innerHTML = `<div class="sec-ev-stack">
       <div class="sec-ev-meta">
         <span>${escapeText(pageLabel)}${regionName ? ` · ${escapeText(regionName)}` : ""}</span>
-        <span class="sec-ev-pill">精炼摘录</span>
+        <span class="sec-ev-pill">${escapeText(pillLabel)}</span>
       </div>
       <section class="sec-ev-card">
         <div class="sec-ev-card-head">
-          <strong>${escapeText(regionName || "命中原文")}</strong>
+          <strong>${escapeText(cardTitle)}</strong>
           ${askBtn}
         </div>
         ${bodyHtml}
@@ -503,7 +582,12 @@ class SectionPage extends HTMLElement {
     if (firstMark) {
       this.select(firstMark);
       if (!targetPage) targetPage = firstMark.closest("[data-page]");
-      if (this.cropZoom) {
+    }
+    for (const p of this.pageNodes) {
+      if (p !== targetPage) p.classList.remove("is-crop");
+    }
+    if (targetPage) {
+      if (this.cropZoom && firstMark) {
         const page = this.data.pages[this.pageNodes.indexOf(targetPage)];
         const region = page?.regions?.find(r => r.id === firstMark.dataset.region);
         const centerPct = region ? Math.round((region.top + region.bottom) / 2) : 50;
@@ -512,9 +596,11 @@ class SectionPage extends HTMLElement {
       } else {
         targetPage.classList.remove("is-crop");
       }
-      this.source.scrollTop += firstMark.getBoundingClientRect().top - this.source.getBoundingClientRect().top - 36;
+      const anchorEl = (!this.cropZoom && firstMark && firstMark.getBoundingClientRect().height > 0) ? firstMark : targetPage;
+      const offset = anchorEl === firstMark ? 36 : 12;
+      this.source.scrollTop += anchorEl.getBoundingClientRect().top - this.source.getBoundingClientRect().top - offset;
+      this.loadPage(targetPage);
     }
-    if (targetPage) this.loadPage(targetPage);
   }
 
   highlightScanBlocks(blocks) {
@@ -725,10 +811,22 @@ class SectionPage extends HTMLElement {
     const copyBtn = this.querySelector("[data-copy-prompt]");
     if (copyBtn) copyBtn.hidden = wrong === 0 && !this.activeEvQ;
     const counts = { "未做": total - done, "错题": wrong, "全部": total };
-    for (const btn of this.querySelectorAll("[data-filter]")) {
+    for (const btn of this.querySelectorAll(".sec-filters [data-filter]")) {
       const f = btn.dataset.filter;
       btn.textContent = `${f} ${counts[f]}`;
       btn.setAttribute("aria-pressed", String(this.filter === f));
+    }
+    const doneCard = this.querySelector("[data-done-card]");
+    if (doneCard) {
+      const showDone = total > 0 && done === total;
+      doneCard.hidden = !showDone;
+      if (showDone) {
+        const wrongActions = wrong > 0
+          ? `<button type="button" data-filter="错题">只看错题</button><button type="button" data-copy-prompt>复制难点去 NotebookLM</button>`
+          : "";
+        doneCard.innerHTML = `<div class="sec-done-head">本节 ${total} 道真题已全部做完${wrong ? `（错 ${wrong} 题）` : "（全对）"}</div>
+          <div class="sec-done-actions">${wrongActions}<a class="sec-done-next" href="${escapeText(this.model.nextHash || "#home")}">${escapeText(this.model.nextLabel || "下一节")}</a></div>`;
+      }
     }
     const finish = this.querySelector("[data-finish]");
     const complete = this.model.done();
@@ -783,10 +881,27 @@ class SectionPage extends HTMLElement {
     }
     if (button.hasAttribute("data-crop-toggle")) {
       this.cropZoom = button.dataset.cropToggle === "crop";
-      for (const p of this.pageNodes) p.classList.toggle("is-crop", this.cropZoom && p.querySelector(".highlight"));
+      for (const p of this.pageNodes) {
+        const hi = p.querySelector(".highlight");
+        if (this.cropZoom && hi) {
+          const page = this.data.pages[this.pageNodes.indexOf(p)];
+          const region = page?.regions?.find(r => r.id === hi.dataset.region);
+          const centerPct = region ? Math.round((region.top + region.bottom) / 2) : 50;
+          p.querySelector(".sec-paper").style.setProperty("--crop-origin", `50% ${centerPct}%`);
+          p.classList.add("is-crop");
+        } else {
+          p.classList.remove("is-crop");
+        }
+      }
       this.updatePanel();
-      if (!this.cropZoom && this.selected && !this.source.hidden) {
-        this.source.scrollTop += this.selected.getBoundingClientRect().top - this.source.getBoundingClientRect().top - 36;
+      if (this.selected && !this.source.hidden) {
+        const target = (!this.cropZoom && this.selected.getBoundingClientRect().height > 0)
+          ? this.selected
+          : this.selected.closest("[data-page]");
+        if (target) {
+          const offset = target === this.selected ? 36 : 12;
+          this.source.scrollTop += target.getBoundingClientRect().top - this.source.getBoundingClientRect().top - offset;
+        }
       }
       return;
     }
@@ -893,7 +1008,13 @@ export function renderSection(root, data, model) {
     root.dataset.mode = "section";
     delete root.dataset.chunk;
     page.mount(data, model);
+  } else if (model.focusQid && model.focusQid !== page.lastAppliedFocus && page.questions.has(model.focusQid)) {
+    page.focusId = model.focusQid;
+    page.filter = model.latestTry(model.focusQid) ? "全部" : "未做";
+    const q = page.questions.get(model.focusQid);
+    if (q) page.showEvidenceFor(q, q.blocks);
   }
+  page.lastAppliedFocus = model.focusQid || "";
   page.model = model;
   page.update();
 }
