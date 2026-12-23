@@ -1728,7 +1728,7 @@ function createGithubSync({ fetch: fetchImpl, config, now = () => Date.now() } =
 </script>
 
 <script>
-const APP_VERSION = "2026-12-22.1";
+const APP_VERSION = "2026-12-23.1";
 const THEME_KEY = "study-theme";
 
 function getThemePref() {
@@ -3612,7 +3612,14 @@ function ensureSkeletonActivation(today) {
 function reviewCardVisible(card, map) {
   if (!card) return false;
   if (card.src === "lesson") return !!app.state.lessons?.[card.lessonId]?.validated && !app.state.lessons[card.lessonId].disabled;
-  if (card.src === "wrong") return !billyFlaggedQuestion(card.qid);
+  if (card.src === "wrong") {
+    const qMap = app.derived?.questionById;
+    if (qMap && qMap.size > 0) {
+      const q = qMap.get(card.qid);
+      if (!q || q.verify?.status === "doubt") return false;
+    }
+    return !billyFlaggedQuestion(card.qid);
+  }
   const chunkId = map.get(card.id);
   if (!chunkId) return false;
   return chunkDone(chunkId);
@@ -4808,7 +4815,7 @@ function renderFlowReview(root, today) {
     const card = app.state.cards[id];
     return card && card.src !== "kaokao" &&
       (id === revealedId || (!card.cleared && card.due && card.due <= today)) &&
-      !(card.src === "wrong" && billyFlaggedQuestion(card.qid)) &&
+      !(card.src === "wrong" && (billyFlaggedQuestion(card.qid) || (app.derived?.questionById?.size > 0 && (!app.derived.questionById.get(card.qid) || app.derived.questionById.get(card.qid).verify?.status === "doubt")))) &&
       !(card.src === "lesson" && app.state.lessons?.[card.lessonId]?.disabled);
   });
   const countedAnswer = dueIds.includes(revealedId) && app.state.cards[revealedId].reviewedOn === today;
