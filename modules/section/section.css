@@ -521,6 +521,59 @@ study-section [data-source] {
 }
 .sec-ev-method-body p { margin: 0 0 6px; }
 .sec-ev-method-body p:last-child { margin-bottom: 0; }
+.sec-ev-more {
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+}
+.sec-ev-more > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  list-style: none;
+}
+.sec-ev-more > summary::-webkit-details-marker { display: none; }
+.sec-ev-more > summary::before {
+  content: "▸";
+  margin-right: 6px;
+  color: var(--accent);
+}
+.sec-ev-more[open] > summary::before { content: "▾"; }
+.sec-ev-more[open] > summary { border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent); }
+.sec-ev-more .sec-ev-acc {
+  border: 0;
+  border-radius: 0;
+}
+.sec-ev-raw-table {
+  overflow-x: auto;
+  padding: 10px;
+  background: var(--panel);
+}
+.sec-ev-raw-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.sec-ev-raw-table th,
+.sec-ev-raw-table td {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  vertical-align: top;
+  text-align: left;
+}
+.sec-ev-raw-table tr:first-child td,
+.sec-ev-raw-table th {
+  background: var(--panel-soft, var(--bg));
+  font-weight: 600;
+}
 .sec-ev-subhead {
   font-size: 12.5px;
   font-weight: 600;
@@ -617,7 +670,8 @@ study-section [data-ask-page] { margin-left: auto; }
 .sec-paper {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 1600 / 2310;
+  aspect-ratio: var(--page-ratio, 1600 / 2310);
+  width: 100%;
   overflow: hidden;
   border-radius: 6px;
   background: #FFFFFF;
@@ -631,11 +685,16 @@ study-section [data-ask-page] { margin-left: auto; }
   transition: transform 0.2s;
 }
 .sec-page.is-crop .sec-paper {
-  max-height: 520px;
+  aspect-ratio: 0.92 / 1;
+  width: 100%;
+  max-height: 580px;
 }
 .sec-page.is-crop .sec-paper img {
-  transform: scale(1.65);
-  transform-origin: var(--crop-origin, 50% 50%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--crop-y, 50%);
+  transform: none;
 }
 .sec-page.is-crop .sec-region {
   display: none;

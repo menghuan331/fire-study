@@ -79,21 +79,37 @@ function parseHtmlTable(md) {
   const titleMatch = String(md).match(/\*\*([^*]+表[^*]*)\*\*/);
   const tableTitle = titleMatch ? titleMatch[1].trim() : "";
   const bodyRows = matrix.slice(1).map(r => r.concat(Array(Math.max(0, maxCols - r.length)).fill("")));
-  // 按首列合并成逻辑条目（如果第 0 列是分类大组且第 1 列有更细项目名，优先按第 1 列拆成细条目）
-  const distinctCol0 = new Set(bodyRows.map(r => r[0]).filter(Boolean)).size;
-  const keyCol = (distinctCol0 === 1 && maxCols >= 3 && new Set(bodyRows.map(r => r[1]).filter(Boolean)).size > 1) ? 1 : 0;
+  // 识别多级 colspan 表头的前导层级列（如「项目」跨 3 列：敷设 › 管线敷设 › 防护措施）
+  let labelEnd = 0;
+  while (labelEnd + 1 < maxCols - 1 && !headers[labelEnd + 1]) labelEnd += 1;
+  if (labelEnd === 0) {
+    const distinctCol0 = new Set(bodyRows.map(r => r[0]).filter(Boolean)).size;
+    if (distinctCol0 === 1 && maxCols >= 3 && new Set(bodyRows.map(r => r[1]).filter(Boolean)).size > 1) {
+      labelEnd = 1;
+    }
+  }
+  const keyCol = labelEnd;
   const groups = [];
   const byKey = new Map();
   for (const r of bodyRows) {
-    const key = (r[keyCol] || r[0] || "条目").replace(/\n/g, " ").trim();
+    const parts = [];
+    for (let i = 0; i <= keyCol; i += 1) {
+      const val = String(r[i] || "").replace(/\n/g, " ").trim();
+      if (val && parts[parts.length - 1] !== val) parts.push(val);
+    }
+    const key = parts.join(" › ") || "条目";
     if (!byKey.has(key)) {
-      const g = { title: key, rows: [] };
+      const g = { title: key, leaf: parts[parts.length - 1] || key, parent: parts[0] || "", rows: [] };
       byKey.set(key, g);
       groups.push(g);
     }
     byKey.get(key).rows.push(r);
   }
-  return { tableTitle, headers, keyCol, groups };
+  return { tableTitle, headers, keyCol, groups, rawTableHtml: m[0] };
+}
+
+function hasLeadingMarker(text) {
+  return /^\s*(?:\d+[\.、）\)]|（\d+）|[①-⑩])/.test(String(text || ""));
 }
 
 function listStyleFor(md) {
@@ -208,11 +224,12 @@ class SectionPage extends HTMLElement {
     try { savedMode = localStorage.getItem(MODE_KEY) || "focus"; } catch {}
     this.viewMode = (exams.length && savedMode === "list") ? "list" : "focus";
     this.evTab = "card";
-    this.cropZoom = true;
+    this.cropZoom = false;
     this.rawPaper = false;
     this.expandedSibling = "";
     this.activeEvQ = null;
     this.activeBlocks = [];
+    this.activeFocusTitle = "";
     this.evSeq = 0;
 
     if (model.focusQid && exams.some(q => q.id === model.focusQid)) {
@@ -389,6 +406,7 @@ class SectionPage extends HTMLElement {
         });
         const focused = parsed.groups[bestIdx];
         const siblings = parsed.groups.filter((_, idx) => idx !== bestIdx);
+        this.activeFocusTitle = focused.title || "";
 
         // 区分主要要求列 vs 次要操作/方法列（自动折叠）
         const reqCols = [];
@@ -419,8 +437,9 @@ class SectionPage extends HTMLElement {
         const clausesHtml = clauses.map((text, idx) => {
           const cNorm = normText(text);
           const isKey = exNorm && cNorm && (exNorm.includes(cNorm.slice(0, 14)) || cNorm.includes(exNorm.slice(0, 14)));
+          const numHtml = hasLeadingMarker(text) ? "" : `<span class="sec-ev-num">${idx + 1}</span>`;
           return `<div class="sec-ev-clause${isKey ? " is-key" : ""}">
-            <span class="sec-ev-num">${idx + 1}</span>
+            ${numHtml}
             <div class="sec-ev-text">${isKey ? '<span class="sec-ev-tag">本题考点</span>' : ""}${escapeText(text)}</div>
           </div>`;
         }).join("");
@@ -441,12 +460,9 @@ class SectionPage extends HTMLElement {
           ? `<details class="sec-ev-method"><summary>展开检查方法与细则</summary><div class="sec-ev-method-body">${methodParts.join("")}</div></details>`
           : "";
 
-        const parentTitle = parsed.keyCol > 0 ? String(focused.rows[0]?.[0] || "").replace(/\n/g, " ").trim() : "";
-        const parentSuffix = parentTitle && normText(parentTitle) !== normText(focused.title) ? ` · ${escapeText(parentTitle)}` : "";
-
         const siblingsHtml = siblings.length
-          ? `<section class="sec-ev-siblings">
-              <div class="sec-ev-subhead">同表其余条目（默认折叠，想对比再点开）</div>
+          ? `<details class="sec-ev-more">
+              <summary>同表其余 ${siblings.length} 项（需要对比再展开）</summary>
               <div class="sec-ev-acc">${siblings.map((g, idx) => {
                 const sid = `sib-${idx}`;
                 const expanded = this.expandedSibling === sid;
@@ -459,7 +475,11 @@ class SectionPage extends HTMLElement {
                   <div class="sec-ev-acc-body"${expanded ? "" : " hidden"}>${escapeText(brief || "无更多文字").replace(/\n/g, "<br>")}</div>
                 </div>`;
               }).join("")}</div>
-            </section>`
+            </details>`
+          : "";
+
+        const rawTableHtml = parsed.rawTableHtml
+          ? `<details class="sec-ev-more"><summary>查看本表完整原文排布</summary><div class="sec-ev-raw-table">${parsed.rawTableHtml}</div></details>`
           : "";
 
         const askBtn = (blockId != null && pageInfo)
@@ -468,8 +488,8 @@ class SectionPage extends HTMLElement {
 
         this.evPanel.innerHTML = `<div class="sec-ev-stack">
           <div class="sec-ev-meta">
-            <span>${escapeText(pageLabel)}${parsed.tableTitle ? ` · ${escapeText(parsed.tableTitle)}` : ""}${parentSuffix}</span>
-            <span class="sec-ev-pill">仅抽命中行</span>
+            <span>${escapeText(pageLabel)}${parsed.tableTitle ? ` · ${escapeText(parsed.tableTitle)}` : ""}</span>
+            <span class="sec-ev-pill">仅抽命中项</span>
           </div>
           <section class="sec-ev-card">
             <div class="sec-ev-card-head">
@@ -479,6 +499,7 @@ class SectionPage extends HTMLElement {
             <div class="sec-ev-clauses">${clausesHtml || `<p class="sec-ev-text">${escapeText(excerpt)}</p>`}</div>
             ${methodHtml}
           </section>
+          ${rawTableHtml}
           ${siblingsHtml}
           ${scanBtn}
         </div>`;
@@ -486,6 +507,7 @@ class SectionPage extends HTMLElement {
       }
     }
 
+    this.activeFocusTitle = "";
     // 段落类或尚未加载 chunk 时的 instant Layer 1 卡片
     let bodyHtml = "";
     let cardTitle = regionName || "命中原文";
@@ -498,8 +520,9 @@ class SectionPage extends HTMLElement {
       bodyHtml = `<div class="sec-ev-clauses">${listGroup.items.map((item, idx) => {
         const cNorm = normText(item.text);
         const isKey = Number(item.id) === Number(blockId) || (exNorm && cNorm && (exNorm.includes(cNorm.slice(0, 14)) || cNorm.includes(exNorm.slice(0, 14))));
+        const numHtml = hasLeadingMarker(item.text) ? "" : `<span class="sec-ev-num">${idx + 1}</span>`;
         return `<div class="sec-ev-clause${isKey ? " is-key" : ""}">
-          <span class="sec-ev-num">${idx + 1}</span>
+          ${numHtml}
           <div class="sec-ev-text">${isKey ? '<span class="sec-ev-tag">本题考点</span>' : ""}${escapeText(item.text)}</div>
         </div>`;
       }).join("")}</div>`;
@@ -542,6 +565,7 @@ class SectionPage extends HTMLElement {
     this.activeEvQ = q;
     this.activeBlocks = blocks || q?.blocks || [];
     this.expandedSibling = "";
+    this.activeFocusTitle = "";
     const blockId = this.activeBlocks.length ? this.activeBlocks[0] : null;
     const pageInfo = this.findPageForBlock(blockId);
     const seq = ++this.evSeq;
@@ -552,8 +576,37 @@ class SectionPage extends HTMLElement {
       if (seq === this.evSeq && resolved && this.isConnected) {
         this.activeResolved = resolved;
         this.renderEvidenceCard(q, blockId, pageInfo, resolved);
+        if (this.evTab === "scan" && (this.wide.matches || this.opened)) {
+          this.openScanAt(pageInfo?.page?.page ?? null, this.activeBlocks);
+        }
       }
+    } else if (this.evTab === "scan" && (this.wide.matches || this.opened)) {
+      this.openScanAt(null, this.activeBlocks);
     }
+  }
+
+  matchingRegionsFor(blocks, scope = this.source) {
+    if (!blocks?.length || !scope) return [];
+    const rawMarks = [...scope.querySelectorAll("[data-block]")].filter(m => blocks.includes(Number(m.dataset.block)));
+    if (rawMarks.length <= 1) return rawMarks;
+    const focusNorm = normText(this.activeFocusTitle || "");
+    const exNorm = normText(this.activeEvQ?.verify?.excerpt || "");
+    const byRegion = rawMarks.map(mark => {
+      const pageNode = mark.closest("[data-page]");
+      const page = pageNode ? this.data.pages[this.pageNodes.indexOf(pageNode)] : null;
+      const region = page?.regions?.find(r => r.id === mark.dataset.region);
+      const rName = normText(region?.name || "");
+      let score = 0;
+      if (rName && focusNorm) {
+        if (focusNorm.startsWith(rName)) score += 40;
+        else if (focusNorm.includes(rName)) score += 25;
+      }
+      if (rName && exNorm && exNorm.includes(rName)) score += 10;
+      return { mark, score };
+    });
+    const maxScore = Math.max(...byRegion.map(item => item.score));
+    if (maxScore > 0) return byRegion.filter(item => item.score === maxScore).map(item => item.mark);
+    return rawMarks;
   }
 
   openSource(blocks, q = null) {
@@ -574,11 +627,9 @@ class SectionPage extends HTMLElement {
     this.evTab = "scan";
     this.updatePanel();
     const targets = blocks || this.activeBlocks || [];
-    this.highlightScanBlocks(targets);
+    const matched = this.highlightScanBlocks(targets);
     let targetPage = pageNum != null ? this.pageNodes.find(n => Number(n.dataset.page) === Number(pageNum)) : null;
-    const firstMark = targets.length
-      ? [...this.source.querySelectorAll("[data-block]")].find(m => targets.includes(Number(m.dataset.block)))
-      : null;
+    const firstMark = (targetPage ? matched.find(m => m.closest("[data-page]") === targetPage) : null) || matched[0] || null;
     if (firstMark) {
       this.select(firstMark);
       if (!targetPage) targetPage = firstMark.closest("[data-page]");
@@ -591,7 +642,9 @@ class SectionPage extends HTMLElement {
         const page = this.data.pages[this.pageNodes.indexOf(targetPage)];
         const region = page?.regions?.find(r => r.id === firstMark.dataset.region);
         const centerPct = region ? Math.round((region.top + region.bottom) / 2) : 50;
-        targetPage.querySelector(".sec-paper").style.setProperty("--crop-origin", `50% ${centerPct}%`);
+        const paper = targetPage.querySelector(".sec-paper");
+        paper.style.setProperty("--crop-y", `${centerPct}%`);
+        paper.style.setProperty("--crop-origin", `50% ${centerPct}%`);
         targetPage.classList.add("is-crop");
       } else {
         targetPage.classList.remove("is-crop");
@@ -604,14 +657,13 @@ class SectionPage extends HTMLElement {
   }
 
   highlightScanBlocks(blocks) {
-    if (!blocks?.length) return;
-    let first;
+    const matched = this.matchingRegionsFor(blocks);
+    const matchedSet = new Set(matched);
     for (const mark of this.source.querySelectorAll("[data-block]")) {
-      const hit = blocks.includes(Number(mark.dataset.block));
-      mark.classList.toggle("highlight", hit);
-      if (hit && !first) first = mark;
+      mark.classList.toggle("highlight", matchedSet.has(mark));
     }
-    if (first) this.select(first);
+    if (matched.length) this.select(matched[0]);
+    return matched;
   }
 
   select(region) {
@@ -719,7 +771,7 @@ class SectionPage extends HTMLElement {
     try {
       img.src = await this.model.loadImage(path);
       await img.decode();
-      img.parentElement.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      img.parentElement.style.setProperty("--page-ratio", `${img.naturalWidth} / ${img.naturalHeight}`);
       this.observer.unobserve(node);
     } catch {
       img.removeAttribute("src");
@@ -887,7 +939,9 @@ class SectionPage extends HTMLElement {
           const page = this.data.pages[this.pageNodes.indexOf(p)];
           const region = page?.regions?.find(r => r.id === hi.dataset.region);
           const centerPct = region ? Math.round((region.top + region.bottom) / 2) : 50;
-          p.querySelector(".sec-paper").style.setProperty("--crop-origin", `50% ${centerPct}%`);
+          const paper = p.querySelector(".sec-paper");
+          paper.style.setProperty("--crop-y", `${centerPct}%`);
+          paper.style.setProperty("--crop-origin", `50% ${centerPct}%`);
           p.classList.add("is-crop");
         } else {
           p.classList.remove("is-crop");
